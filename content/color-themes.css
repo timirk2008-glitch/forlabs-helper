@@ -1,7 +1,7 @@
 /**
  * Forlabs Helper — Color Themes Engine
  * Provides independent color palette switching across the entire portal.
- * Seamlessly cooperates with Dark/Light themes, UI Fixes, Menu Styles, Rounded Interface, and Glassmorphism.
+ * Seamlessly cooperates with Dark/Light themes, UI Fixes, Menu Styles, and Rounded Interface.
  */
 
 /* ==========================================================================
@@ -24,10 +24,6 @@ html.forlabs-theme-default {
   --fl-theme-sidebar-header: #002832;
   --fl-theme-sidebar-sub: #023643;
   --fl-theme-sidebar-footer: #035063;
-  --fl-theme-glass-sidebar: rgba(3, 80, 99, 0.6);
-  --fl-theme-glass-sidebar-dark: rgba(2, 65, 80, 0.58);
-  --fl-theme-glass-header: rgba(0, 40, 50, 0.6);
-  --fl-theme-glass-sub: rgba(0, 30, 40, 0.45);
   --fl-theme-link-dark: #38bdf8;
   --fl-theme-link-light: #0c7087;
 }
@@ -47,10 +43,6 @@ html.forlabs-theme-purple {
   --fl-theme-sidebar-header: #1e0a3c;
   --fl-theme-sidebar-sub: #240b52;
   --fl-theme-sidebar-footer: #2e1065;
-  --fl-theme-glass-sidebar: rgba(67, 24, 150, 0.62);
-  --fl-theme-glass-sidebar-dark: rgba(46, 16, 101, 0.58);
-  --fl-theme-glass-header: rgba(30, 10, 60, 0.65);
-  --fl-theme-glass-sub: rgba(24, 8, 50, 0.5);
   --fl-theme-link-dark: #a78bfa;
   --fl-theme-link-light: #7c3aed;
   --fl-theme-scrollbar-thumb: #8b5cf6;
@@ -72,10 +64,6 @@ html.forlabs-theme-vkusno {
   --fl-theme-sidebar-header: #102b1e;
   --fl-theme-sidebar-sub: #143526;
   --fl-theme-sidebar-footer: #193f2d;
-  --fl-theme-glass-sidebar: rgba(25, 63, 45, 0.72);
-  --fl-theme-glass-sidebar-dark: rgba(18, 46, 33, 0.75);
-  --fl-theme-glass-header: rgba(16, 38, 27, 0.80);
-  --fl-theme-glass-sub: rgba(14, 34, 24, 0.60);
   --fl-theme-link-dark: #ffffff;
   --fl-theme-link-light: #111827;
   --fl-theme-burger-red: #e8410f;
@@ -100,52 +88,154 @@ html.forlabs-theme-vkusno.forlabs-dark-theme {
   --fl-link: #ffffff !important;
 }
 
-/* Tailored Light Theme Backgrounds for Vkusno i tochka (Internal App Pages Only) */
+/* 1.4 Forlabs PH Black & Orange Theme (obsidian)
+   Authentic PH brand orange (#f7971d), pure black canvas (#000000),
+   unified #1b1b1b gray sidebar & header, PH Arial/Helvetica Bold typography,
+   always-dark enforcement even if light mode is toggled. */
+html.forlabs-theme-obsidian {
+  --fl-theme-name: "obsidian";
+  --fl-theme-primary: #f7971d;
+  --fl-theme-primary-hover: #ffa834;
+  --fl-theme-primary-active: #de810e;
+  --fl-theme-primary-gradient: none;
+  --fl-theme-accent: #f7971d;
+  --fl-theme-accent-hover: #ffb147;
+  --fl-theme-accent-light: rgba(247, 151, 29, 0.16);
+  --fl-theme-accent-glow: rgba(247, 151, 29, 0.32);
+  --fl-theme-sidebar-bg: #1b1b1b;
+  --fl-theme-sidebar-header: #1b1b1b;
+  --fl-theme-sidebar-sub: #141414;
+  --fl-theme-sidebar-footer: #1b1b1b;
+  --fl-theme-link-dark: #f7971d;
+  --fl-theme-link-light: #f7971d;
+  --fl-theme-scrollbar-thumb: #f7971d;
+  --fl-theme-scrollbar-thumb-hover: #ffa834;
+
+  /* Always-dark surface palette even if .forlabs-dark-theme were ever absent */
+  --fl-bg-page: #000000 !important;
+  --fl-bg-card: #151515 !important;
+  --fl-bg-card-alt: #1b1b1b !important;
+  --fl-bg-header: #1b1b1b !important;
+  --fl-bg-hover: #242424 !important;
+  --fl-bg-active: #292014 !important;
+  --fl-border-card: #2b2b2b !important;
+  --fl-border-table: #222222 !important;
+  --fl-border-grid: #2b2b2b !important;
+  --fl-text-main: #d8d8d8 !important;
+  --fl-text-bright: #ffffff !important;
+  --fl-text-muted: #969696 !important;
+  --fl-link: #f7971d !important;
+}
+
+/* Signature Forlabs Cap Logo + "For[labs]" PH Brand Lockup in Sidebar Header */
+html.forlabs-theme-obsidian .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible svg,
+html.forlabs-theme-obsidian .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible svg {
+  display: none !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible,
+html.forlabs-theme-obsidian .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible,
+html.forlabs-theme-obsidian.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible,
+html.forlabs-theme-obsidian.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible,
+html.forlabs-theme-obsidian.forlabs-menu-compact .lm-panel.lm-menu-mobile-collapsed .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible {
+  display: flex !important;
+  align-items: center !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20112%20100%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M245.548%2C453.218a2.337%2C2.337%2C0%2C0%2C1-1.157%2C2.02l-32.189%2C18.8a2.344%2C2.344%2C0%2C0%2C1-2.354%2C0l-32.189-18.8a2.338%2C2.338%2C0%2C0%2C1-1.159-2.02l.051-27.708%2C33.173%2C19.374a2.582%2C2.582%2C0%2C0%2C0%2C2.6%2C0L245.5%2C425.51Z%22%20transform%3D%22translate%28-155.548%20-374.996%29%22/%3E%3Cpath%20fill%3D%22%23ffffff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M110.953%2C33.374a2.337%2C2.337%2C0%2C0%2C1-1.159%2C2.017L56.653%2C66.429a2.344%2C2.344%2C0%2C0%2C1-2.354%2C0L1.159%2C35.391a2.336%2C2.336%2C0%2C0%2C1%2C0-4.035L54.3.32a2.338%2C2.338%2C0%2C0%2C1%2C2.354%2C0l53.141%2C31.036a2.338%2C2.338%2C0%2C0%2C1%2C1.159%2C2.018h0Z%22/%3E%3Ccircle%20fill%3D%22%23f7971d%22%20cx%3D%226.771%22%20cy%3D%226.771%22%20r%3D%226.771%22%20transform%3D%22translate%2893.7%2048.555%29%22/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: 13px center !important;
+  background-size: 24px 20px !important;
+  padding-left: 46px !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible::before,
+html.forlabs-theme-obsidian .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible::before {
+  content: "For" !important;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 18px !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  line-height: 1 !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible::after,
+html.forlabs-theme-obsidian .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible::after {
+  content: "labs" !important;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+  background: #f7971d !important;
+  color: #000000 !important;
+  font-weight: 800 !important;
+  font-size: 18px !important;
+  padding: 1px 5px 2px 5px !important;
+  margin-left: 2px !important;
+  border-radius: 4px !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.05 !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-collapsed svg {
+  color: #ffffff !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-collapsed svg circle {
+  fill: #f7971d !important;
+}
+
+/* 1.5 Custom User Palette Theme (forlabs-theme-custom)
+   CSS variables (--fl-theme-*) are dynamically injected on <html> by CustomPaletteModule.
+   Optional custom page background variables are applied strictly on non-landing pages. */
+html.forlabs-theme-custom.forlabs-custom-bg-enabled.forlabs-dark-theme {
+  --fl-bg-page: var(--fl-custom-dark-page, #141619) !important;
+  --fl-bg-card: var(--fl-custom-dark-card, #1c1f24) !important;
+  --fl-bg-header: var(--fl-custom-dark-header, #20242a) !important;
+  --fl-bg-hover: var(--fl-custom-dark-hover, #262b33) !important;
+  --fl-bg-active: var(--fl-custom-dark-active, #2b313a) !important;
+  --fl-border-card: var(--fl-custom-dark-border, #2e343d) !important;
+  --fl-border-table: var(--fl-custom-dark-border, #2a2f38) !important;
+  --fl-border-grid: var(--fl-custom-dark-grid, #373e49) !important;
+}
+
+html.forlabs-theme-custom.forlabs-custom-bg-enabled:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-container,
+html.forlabs-theme-custom.forlabs-custom-bg-enabled:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-container-body,
+html.forlabs-theme-custom.forlabs-custom-bg-enabled:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-content,
+html.forlabs-theme-custom.forlabs-custom-bg-enabled:not(.forlabs-dark-theme):not(.forlabs-landing-page):not(:has(.bg-pale)):not(:has(.big-logo)) body:not(.forlabs-landing-body) {
+  background-color: var(--fl-custom-light-page, #f5f7fa) !important;
+}
+
+/* Tailored Light Theme Backgrounds for Vkusno i tochka (Warm Packaging Paper — Internal App Pages Only) */
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-container,
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-container-body,
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-content {
-  background-color: #fbf9f5 !important;
+  background-color: #f8f5ed !important;
   --fl-link: #111827 !important;
 }
 
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page):not(:has(.bg-pale)):not(:has(.big-logo)) body:not(.forlabs-landing-body):not(:has(.bg-pale)):not(:has(.big-logo)) {
-  background-color: #fbf9f5 !important;
+  background-color: #f8f5ed !important;
 }
 
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-container-header,
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-card,
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-details,
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .card,
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .panel,
-html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .table {
-  background-color: #ffffff;
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .list-group-item,
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .table,
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-dialog-content {
+  background-color: #fdfaf2;
+  border-color: #d6d1c4;
+}
+
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-grid > .table th,
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-tabs_classic .lm-tab-item.active,
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) .lm-dialog-footer {
+  background-color: #ece8dd;
+  border-color: #d6d1c4;
 }
 
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) th,
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme):not(.forlabs-landing-page) thead td {
   color: #111827 !important;
-}
-
-/* Landing Page & Logo Protection: Strictly transparent backing (no white box) */
-.bg-pale,
-.bg-pale .content,
-.bg-pale .content > a,
-.bg-pale .big-logo,
-.forlabs-landing-page .content,
-.forlabs-landing-page .content > a,
-.forlabs-landing-page .big-logo,
-html.forlabs-theme-vkusno .content,
-html.forlabs-theme-vkusno .content > a,
-html.forlabs-theme-vkusno .big-logo,
-html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .content,
-html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .content > a,
-html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .big-logo,
-html.forlabs-theme-vkusno.forlabs-dark-theme .content,
-html.forlabs-theme-vkusno.forlabs-dark-theme .content > a,
-html.forlabs-theme-vkusno.forlabs-dark-theme .big-logo {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
 }
 
 /* ==========================================================================
@@ -361,9 +451,9 @@ html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .lm-menu .lm-menu-inne
   background-color: var(--fl-theme-sidebar-sub) !important;
 }
 
-/* Active Menu Item Indicator */
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a,
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a {
+/* Active Menu Item Indicator (flat left bar only when Rounded Interface is OFF so it never curves around rounded pills) */
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default):not(.forlabs-rounded-interface) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default):not(.forlabs-rounded-interface) .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a {
   box-shadow: inset 3px 0 0 0 var(--fl-theme-accent) !important;
 }
 
@@ -638,39 +728,78 @@ html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-no-choice.d
   color: var(--fl-theme-accent) !important;
 }
 
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-bootstrap .ui-select-choices-row.active > a {
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-no-choice.dropdown-menu > li > span.ui-select-action:hover {
   background-color: var(--fl-theme-accent) !important;
   color: #ffffff !important;
 }
 
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-highlight {
+/* ui-select dropdown border, open search input, focused match button & active choice row (eliminates native #66afe9 blue) */
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-choices.dropdown-menu,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-no-choice.dropdown-menu,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-bootstrap > .ui-select-choices,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-bootstrap.open .form-control.ui-select-search,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-bootstrap > .ui-select-match > .btn:focus,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ta-root.focussed,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .form-control:focus-within {
+  border-color: var(--fl-theme-accent) !important;
+}
+
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-bootstrap .ui-select-choices-row.active > a,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-bootstrap .ui-select-choices-row.active > span,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-bootstrap .ui-select-choices-row.active > span:hover,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-bootstrap .ui-select-choices-row.active > span:focus,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-choices-row.active > a,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-choices-row.active > span {
+  background-color: var(--fl-theme-accent) !important;
+  color: #ffffff !important;
+}
+
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ui-select-highlight,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .ta-editor .--lm-shortcode {
   color: var(--fl-theme-accent) !important;
 }
 
 /* ==========================================================================
-   6. Testing, Course Program & Task Responses
+   6. Testing, Exams, Course Program & Task Responses
    ========================================================================== */
 
-/* Selected answer option in tests */
+/* Selected answer option in tests & exams */
 html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .passing-item__answer .answer-items .answer-item.selected {
   border-color: var(--fl-theme-accent) !important;
+  background-color: var(--fl-theme-accent-light) !important;
 }
 
 html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .passing-item__answer label.active {
   color: var(--fl-theme-accent) !important;
 }
 
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .passing-item__answer input.form-control:focus {
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .passing-item__answer input.form-control:focus,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .passing-item__answer select.form-control:focus,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .passing-item__answer textarea.form-control:focus {
   border-color: var(--fl-theme-accent) !important;
+  box-shadow: 0 0 0 2px var(--fl-theme-accent-glow) !important;
 }
 
-/* Test progress boxes: current question indicator */
+/* Exam timer & block progress bars (recolors native blue bar!) */
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .lm-dialog-exam .progress-bar:not(.progress-bar-warning):not(.progress-bar-danger):not(.progress-bar-success),
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .progress-bar:not(.progress-bar-warning):not(.progress-bar-danger):not(.progress-bar-success) {
+  background-color: var(--fl-theme-accent) !important;
+}
+
+/* Test progress boxes: current & completed question indicators */
 html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .passing-boxes .passing-box.current {
   border-color: var(--fl-theme-accent) !important;
 }
 
 html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .passing-boxes .passing-box.current:before {
   background: var(--fl-theme-accent) !important;
+}
+
+/* Active Course Program chapter block button */
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .fl-blocks__list > li > .btn-primary,
+html[class*="forlabs-theme-"]:not(.forlabs-theme-default) .fl-blocks__list > li > .btn.active {
+  background-color: var(--fl-theme-primary) !important;
+  border-color: var(--fl-theme-primary) !important;
 }
 
 /* Task response answer toolbar menu */
@@ -776,59 +905,12 @@ html[class*="forlabs-theme-"]:not(.forlabs-theme-default):not(.forlabs-theme-vku
   color: var(--fl-theme-accent) !important;
 }
 
-/* 10.2 Glassmorphism Module */
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-glassmorphism .lm-panel .lm-menu,
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-glassmorphism .lm-menu {
-  background: var(--fl-theme-glass-sidebar) !important;
-  background-color: var(--fl-theme-glass-sidebar) !important;
-}
-
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-glassmorphism.forlabs-dark-theme .lm-panel .lm-menu,
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-glassmorphism.forlabs-dark-theme .lm-menu {
-  background: var(--fl-theme-glass-sidebar-dark) !important;
-  background-color: var(--fl-theme-glass-sidebar-dark) !important;
-}
-
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-glassmorphism .lm-panel .lm-menu .lm-menu-header,
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-glassmorphism .lm-menu .lm-menu-header {
-  background: var(--fl-theme-glass-header) !important;
-  background-color: var(--fl-theme-glass-header) !important;
-}
-
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-glassmorphism .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.with-sub-menu .lm-menu-sub-list,
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-glassmorphism .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.with-sub-menu .lm-menu-sub-list {
-  background: var(--fl-theme-glass-sub) !important;
-  background-color: var(--fl-theme-glass-sub) !important;
-}
-
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-glassmorphism #global-search-input-control:focus,
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-glassmorphism .lm-container .lm-container-header .lm-global-search .lm-search-control .form-control:focus {
-  border-color: var(--fl-theme-accent) !important;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.25), 0 0 12px var(--fl-theme-accent-glow) !important;
-}
-
-/* 10.3 Theme Toggle Button in Header */
+/* 10.2 Theme Toggle Button in Header */
 html[class*="forlabs-theme-"]:not(.forlabs-theme-default) #forlabs-theme-toggle-btn:hover {
   color: var(--fl-theme-accent) !important;
 }
 
-/* 10.4 Custom Scrollbar Module Compatibility */
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-custom-scrollbar::-webkit-scrollbar-thumb,
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-custom-scrollbar *::-webkit-scrollbar-thumb {
-  background-color: var(--fl-theme-scrollbar-thumb, var(--fl-theme-accent)) !important;
-}
-
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-custom-scrollbar::-webkit-scrollbar-thumb:hover,
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-custom-scrollbar *::-webkit-scrollbar-thumb:hover {
-  background-color: var(--fl-theme-scrollbar-thumb-hover, var(--fl-theme-accent-hover)) !important;
-}
-
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-custom-scrollbar,
-html[class*="forlabs-theme-"]:not(.forlabs-theme-default).forlabs-custom-scrollbar * {
-  scrollbar-color: var(--fl-theme-scrollbar-thumb, var(--fl-theme-accent)) transparent !important;
-}
-
-/* Explicit high-specificity rule for "Я хочу Вкусно и точка" (Logo Circle Color #e8410f) */
+/* 10.3 Custom Scrollbar Module Compatibility (Vkusno logo red dot #e8410f) */
 html.forlabs-theme-vkusno.forlabs-custom-scrollbar::-webkit-scrollbar-thumb,
 html.forlabs-theme-vkusno.forlabs-custom-scrollbar *::-webkit-scrollbar-thumb,
 html.forlabs-theme-vkusno.forlabs-dark-theme.forlabs-custom-scrollbar::-webkit-scrollbar-thumb,
@@ -1112,4 +1194,606 @@ html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .lm-panel .lm-menu .lm-menu-l
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .lm-menu .lm-menu-list-item.active > a .lm-menu-list-item-icon,
 html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .lm-menu .lm-menu-list-item.active > a .lm-menu-list-item-icon .fa {
   color: #ffffff !important;
+}
+
+/* ==========================================================================
+   12.5 "Я хочу Вкусно и точка" — Modernization & Branded Details
+   - Login screen (.lm-login) with IWent.png backdrop, brand header & orange bar
+   - Landing page vignette + sleek dark-green pill nav links (logo stays transparent)
+   - Branded status pills (light & dark compatible)
+   ========================================================================== */
+
+/* Landing page subtle dark vignette & translucent green pill nav links */
+html.forlabs-theme-vkusno .bg-pale,
+html.forlabs-theme-vkusno.forlabs-dark-theme .bg-pale,
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .bg-pale {
+  background: linear-gradient(180deg, rgba(16, 22, 18, 0.64) 0%, rgba(16, 22, 18, 0.18) 46%, rgba(16, 22, 18, 0.7) 100%) !important;
+}
+
+html.forlabs-theme-vkusno .bg-pale .nav .links > a,
+html.forlabs-theme-vkusno.forlabs-landing-page .nav .links > a {
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  background: rgba(16, 45, 33, 0.76) !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  text-decoration: none !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease !important;
+}
+
+html.forlabs-theme-vkusno .bg-pale .nav .links > a:hover,
+html.forlabs-theme-vkusno.forlabs-landing-page .nav .links > a:hover {
+  background: #193f2d !important;
+  border-color: #ee7203 !important;
+  text-decoration: none !important;
+}
+
+/* Login Screen (.lm-login) — Branded Experience in Both Light & Dark Modes */
+html.forlabs-theme-vkusno .lm-login {
+  background: #102b1e var(--fl-vkusno-landing-bg, url('IWent.png')) center center / cover no-repeat !important;
+}
+
+html.forlabs-theme-vkusno .lm-login .lm-login-container {
+  background-color: rgba(16, 43, 30, 0.62) !important;
+}
+
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .lm-login-modal .lm-login-modal-content {
+  background: #fdfaf2 !important;
+  color: #111827 !important;
+  border: 1px solid #d6d1c4 !important;
+}
+
+html.forlabs-theme-vkusno.forlabs-dark-theme .lm-login-modal .lm-login-modal-content {
+  background: #1a201c !important;
+  color: #ffffff !important;
+  border: 1px solid #28332c !important;
+}
+
+html.forlabs-theme-vkusno .lm-login-modal .lm-login-modal-header {
+  min-height: 70px !important;
+  background-color: #102b1e !important;
+  background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20230%2036%22%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%2217.5%22%20fill%3D%22%23193f2d%22/%3E%3Cg%20transform%3D%22translate%284%2C%205.5%29%20scale%280.07%29%22%3E%3Ccircle%20cx%3D%2273.7%22%20cy%3D%22241.2%22%20r%3D%2273.7%22%20fill%3D%22%23e8410f%22/%3E%3Cpath%20fill%3D%22%23ef7403%22%20d%3D%22M%20144.2%2C2.9%20A%205.86%2C5.86%200%200%200%20135.9%2C0.95%20A%2073.1%2C73.1%200%200%200%20107.3%2C36.1%20Q%20106.9%2C37.2%20106.5%2C38.4%20A%2070.3%2C70.3%200%200%200%20112.6%2C96.1%20Q%20174.4%2C203.1%20236.2%2C310.1%20A%205.86%2C5.86%200%200%200%20244.2%2C312.2%20A%2066.5%2C66.5%200%200%200%20266.9%2C290.7%20C%20275.8%2C276.8%20277.7%2C262%20276.9%2C249.5%20A%2084.2%2C84.2%200%200%200%20265.5%2C212.9%20Q%20204.8%2C107.9%20144.2%2C2.9%20Z%22/%3E%3Cpath%20fill%3D%22%23ef7403%22%20d%3D%22m%20267.1%2C2.9%20a%205.86%2C5.86%200%200%200%20-8.27%2C-1.97%20a%2073.1%2C73.1%200%200%200%20-28.58%2C35.17%20q%20-0.42%2C1.1%20-0.8%2C2.2%20a%2070.3%2C70.3%200%200%200%206.1%2C57.75%20q%2061.78%2C107%20123.56%2C214%20a%205.86%2C5.86%200%200%200%208.03%2C2.12%20a%2066.5%2C66.5%200%200%200%2022.72%2C-21.47%20c%208.9%2C-13.88%2010.75%2C-28.7%209.95%2C-41.14%20a%2084.2%2C84.2%200%200%200%20-11.35%2C-36.63%20Q%20327.8%2C107.9%20267.1%2C2.9%20Z%22/%3E%3C/g%3E%3Ctext%20x%3D%2244%22%20y%3D%2224%22%20fill%3D%22%23ffffff%22%20font-family%3D%22system-ui%2C%20-apple-system%2C%20sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2214.5%22%20letter-spacing%3D%220.5%22%3E%D0%92%D0%9A%D0%A3%D0%A1%D0%9D%D0%9E%20%E2%80%94%20%D0%98%20%D0%A2%D0%9E%D0%A7%D0%9A%D0%90%3C/text%3E%3C/svg%3E') !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: min(215px, 78%) auto !important;
+  border-bottom: 3px solid #ee7203 !important;
+}
+
+html.forlabs-theme-vkusno .lm-login-modal .lm-login-modal-header > svg {
+  visibility: hidden !important;
+}
+
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .lm-login-modal .fl-login-actions {
+  background: #ece8dd !important;
+  border-color: #d6d1c4 !important;
+}
+
+html.forlabs-theme-vkusno.forlabs-dark-theme .lm-login-modal .fl-login-actions {
+  background: #141916 !important;
+  border-color: #28332c !important;
+}
+
+/* Branded Status Pills (Clear real text + cohesive brand green/orange/red) */
+html.forlabs-theme-vkusno .lm-system-status-finished,
+html.forlabs-theme-vkusno .lm-system-status-loading,
+html.forlabs-theme-vkusno .lm-system-status-failed {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .lm-system-status-finished {
+  background-color: rgba(25, 63, 45, 0.11);
+  color: #193f2d !important;
+}
+
+html.forlabs-theme-vkusno.forlabs-dark-theme .lm-system-status-finished {
+  background-color: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7 !important;
+}
+
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .lm-system-status-loading {
+  background-color: rgba(238, 114, 3, 0.12);
+  color: #b54c04 !important;
+}
+
+html.forlabs-theme-vkusno.forlabs-dark-theme .lm-system-status-loading {
+  background-color: rgba(238, 114, 3, 0.18);
+  color: #ffb057 !important;
+}
+
+html.forlabs-theme-vkusno:not(.forlabs-dark-theme) .lm-system-status-failed {
+  background-color: rgba(232, 65, 15, 0.12);
+  color: #b82c0a !important;
+}
+
+html.forlabs-theme-vkusno.forlabs-dark-theme .lm-system-status-failed {
+  background-color: rgba(232, 65, 15, 0.2);
+  color: #ff8566 !important;
+}
+
+/* ==========================================================================
+   13. Forlabs PH Theme — Authentic Full Interface Imitation (Overrides all UI toggles)
+   - Typography: Arial / Helvetica Neue Bold (exact PH font stack)
+   - Surfaces: Pure Black #000000 page, Unified Gray #1b1b1b Sidebar & Header,
+               #151515 Cards/Tables, #252525 Inputs & Secondary Controls
+   - Geometry: Crisp PH 4px-6px buttons/cards/tiles, 20px pill search bar,
+               flat 3px #f7971d tab underline, bold #000000 text on #f7971d
+   ========================================================================== */
+
+/* PH Typography (preserves .fa icons) */
+html.forlabs-theme-obsidian,
+html.forlabs-theme-obsidian body,
+html.forlabs-theme-obsidian button,
+html.forlabs-theme-obsidian input,
+html.forlabs-theme-obsidian select,
+html.forlabs-theme-obsidian textarea,
+html.forlabs-theme-obsidian .lm-container,
+html.forlabs-theme-obsidian .lm-menu,
+html.forlabs-theme-obsidian .lm-dialog,
+html.forlabs-theme-obsidian .fl-schedule,
+html.forlabs-theme-obsidian table,
+html.forlabs-theme-obsidian #fl-sc-popover,
+html.forlabs-theme-obsidian #forlabs-notifications-panel {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif !important;
+}
+
+html.forlabs-theme-obsidian h1,
+html.forlabs-theme-obsidian h2,
+html.forlabs-theme-obsidian h3,
+html.forlabs-theme-obsidian h4,
+html.forlabs-theme-obsidian .lm-breadcrumbs,
+html.forlabs-theme-obsidian .lm-header,
+html.forlabs-theme-obsidian .lm-card-title,
+html.forlabs-theme-obsidian .lm-dialog-title,
+html.forlabs-theme-obsidian .fl-week-name,
+html.forlabs-theme-obsidian .lm-tabs .lm-tab-item {
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+}
+
+/* Pure Black Page Canvas + Unified #1b1b1b Gray Sidebar & Header */
+html.forlabs-theme-obsidian:not(.forlabs-landing-page) body,
+html.forlabs-theme-obsidian:not(.forlabs-landing-page) .lm-container,
+html.forlabs-theme-obsidian:not(.forlabs-landing-page) .lm-container-body,
+html.forlabs-theme-obsidian:not(.forlabs-landing-page) .lm-container-content {
+  background-color: #000000 !important;
+  background-image: none !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-menu,
+html.forlabs-theme-obsidian.forlabs-ui-fixes .lm-panel .lm-menu,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .lm-panel .lm-menu,
+html.forlabs-theme-obsidian.forlabs-menu-compact .lm-panel .lm-menu,
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-container-header,
+html.forlabs-theme-obsidian.forlabs-ui-fixes .lm-panel .lm-container .lm-container-header,
+html.forlabs-theme-obsidian.forlabs-ui-fixes.forlabs-dark-theme .lm-panel .lm-container .lm-container-header,
+html.forlabs-theme-obsidian.forlabs-ui-fixes.forlabs-dark-theme[class*="forlabs-sched-style-"] .lm-panel .lm-container .lm-container-header {
+  background: #1b1b1b !important;
+  background-color: #1b1b1b !important;
+  border-color: #2b2b2b !important;
+  --fl-bg-header: #1b1b1b;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-menu,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu:hover {
+  border-right: 1px solid #2b2b2b !important;
+  border-radius: 0 !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-container-header,
+html.forlabs-theme-obsidian.forlabs-ui-fixes .lm-panel .lm-container .lm-container-header {
+  border-bottom: 1px solid #2b2b2b !important;
+  box-shadow: none !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-theme-obsidian.forlabs-dark-theme .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-theme-obsidian.forlabs-ui-fixes .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-theme-obsidian.forlabs-ui-fixes.forlabs-dark-theme .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-theme-obsidian.forlabs-ui-fixes.forlabs-dark-theme:not([class*="forlabs-sched-style-"]) .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-theme-obsidian.forlabs-ui-fixes.forlabs-dark-theme.forlabs-sched-style-default .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-theme-obsidian.forlabs-ui-fixes.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-panel .lm-container .lm-container-header .lm-control-bar {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* PH Sidebar Menu Style — Original & Compact cleanly separated, generous icon clearance & 6px gaps */
+html.forlabs-theme-obsidian:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list,
+html.forlabs-theme-obsidian.forlabs-rounded-interface:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list {
+  padding: 10px 10px !important;
+}
+
+html.forlabs-theme-obsidian:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item,
+html.forlabs-theme-obsidian.forlabs-rounded-interface:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item {
+  width: auto !important;
+  border-bottom: none !important;
+  margin-bottom: 6px !important;
+}
+
+html.forlabs-theme-obsidian:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-obsidian.forlabs-rounded-interface:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-ui-fixes:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 42px !important;
+  padding: 10px 14px 10px 52px !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+
+html.forlabs-theme-obsidian:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon {
+  position: absolute !important;
+  left: 17px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 22px !important;
+  height: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* PH Compact Hover Sidebar — Exact centered 40px tiles collapsed, generous orange-bar clearance expanded */
+html.forlabs-theme-obsidian.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list {
+  padding: 8px 0 !important;
+}
+
+html.forlabs-theme-obsidian.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item {
+  border-bottom: none !important;
+  width: 100% !important;
+  height: 42px !important;
+  margin-bottom: 6px !important;
+}
+
+html.forlabs-theme-obsidian.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 5px !important;
+  width: 40px !important;
+  height: 42px !important;
+  line-height: 42px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), padding 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.16s ease !important;
+}
+
+html.forlabs-theme-obsidian.forlabs-menu-compact .lm-panel .lm-menu:hover .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu:hover .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu:hover .lm-menu-inner .lm-menu-list .lm-menu-list-item > a {
+  width: 240px !important;
+  padding: 0 14px 0 52px !important;
+}
+
+html.forlabs-theme-obsidian.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 40px !important;
+  height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: left 0.22s ease !important;
+}
+
+/* Give extra breathing space between the 3px orange stripe and the icon when expanded */
+html.forlabs-theme-obsidian.forlabs-menu-compact .lm-panel .lm-menu:hover .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon {
+  left: 4px !important;
+}
+
+html.forlabs-theme-obsidian.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon img {
+  max-width: 19px !important;
+  max-height: 19px !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a:hover,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a:hover {
+  background: #252525 !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-ui-fixes .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a {
+  background: #262626 !important;
+  box-shadow: inset 3px 0 0 0 #f7971d !important;
+  color: #ffffff !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-menu .lm-menu-list-item.active > a .lm-menu-list-item-icon,
+html.forlabs-theme-obsidian .lm-panel .lm-menu .lm-menu-list-item.active > a .lm-menu-list-item-icon .fa {
+  color: #f7971d !important;
+}
+
+/* Real PH Top Header Search Bar: Dark #252525 full pill + signature solid #f7971d right search button with black magnifier */
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control,
+html.forlabs-theme-obsidian.forlabs-ui-fixes .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control {
+  position: relative !important;
+  padding-top: 8px !important;
+  height: 50px !important;
+  width: 400px !important;
+  max-width: calc(100vw - 240px) !important;
+}
+
+html.forlabs-theme-obsidian.forlabs-menu-header .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control,
+html.forlabs-theme-obsidian.forlabs-ui-fixes.forlabs-menu-header .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control {
+  width: 280px !important;
+}
+
+html.forlabs-theme-obsidian #global-search-input-control,
+html.forlabs-theme-obsidian.forlabs-ui-fixes #global-search-input-control,
+html.forlabs-theme-obsidian.forlabs-rounded-interface #global-search-input-control,
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control .form-control,
+html.forlabs-theme-obsidian.forlabs-ui-fixes .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control .form-control,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control .form-control,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-ui-fixes .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control .form-control {
+  height: 34px !important;
+  min-height: 34px !important;
+  width: 100% !important;
+  opacity: 1 !important;
+  padding: 6px 82px 6px 16px !important;
+  background-color: #252525 !important;
+  border: 1px solid #363636 !important;
+  border-radius: 9999px !important;
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  line-height: 20px !important;
+  box-shadow: none !important;
+}
+
+html.forlabs-theme-obsidian #global-search-input-control::placeholder {
+  color: #8f8f8f !important;
+}
+
+html.forlabs-theme-obsidian #global-search-input-control:focus,
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control .form-control:focus {
+  background-color: #1f1f1f !important;
+  border-color: #f7971d !important;
+  box-shadow: none !important;
+}
+
+/* Signature PH solid orange search button pinned cleanly on the right end of the pill */
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control label:not(.lm-search-remover) {
+  left: auto !important;
+  right: 0 !important;
+  top: 8px !important;
+  width: 48px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #f7971d !important;
+  color: #000000 !important;
+  border-radius: 0 9999px 9999px 0 !important;
+  font-size: 15px !important;
+  transition: background-color 0.15s ease !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control label:not(.lm-search-remover):hover {
+  background-color: #ffa834 !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control label:not(.lm-search-remover) .fa {
+  color: #000000 !important;
+}
+
+/* Clear (×) button positioned cleanly to the left of the orange search button */
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control label.lm-search-remover {
+  left: auto !important;
+  right: 50px !important;
+  top: 8px !important;
+  width: 30px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  color: #969696 !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control label.lm-search-remover:hover {
+  color: #ffffff !important;
+}
+
+/* PH Search Results Dropdown */
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-search-results {
+  width: 400px !important;
+  background-color: #1b1b1b !important;
+  border: 1px solid #2e2e2e !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75) !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-search-results .lm-search-result-group .lm-search-result-header {
+  background-color: #141414 !important;
+  color: #f7971d !important;
+  font-weight: 700 !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-search-results .lm-search-result-group .lm-search-result-items .lm-search-result-item {
+  width: 100% !important;
+  color: #ffffff !important;
+}
+
+html.forlabs-theme-obsidian .lm-panel .lm-container .lm-search-results .lm-search-result-group .lm-search-result-items .lm-search-result-item:hover {
+  background-color: #262626 !important;
+}
+
+/* PH Crisp 4px-6px Geometry Overriding Rounded Interface & UI Fixes */
+html.forlabs-theme-obsidian[class*="forlabs-sched-style-"] {
+  --fl-sched-r: 5px;
+  --fl-sched-pill: 5px;
+  --fl-sched-inner-r: 4px;
+  --fl-sched-item-r: 4px;
+}
+
+html.forlabs-theme-obsidian .btn,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .btn,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-ui-fixes .btn,
+html.forlabs-theme-obsidian .btn-default,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .btn-default,
+html.forlabs-theme-obsidian .btn-primary,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .btn-primary,
+html.forlabs-theme-obsidian .form-control:not(#global-search-input-control),
+html.forlabs-theme-obsidian.forlabs-rounded-interface .form-control:not(#global-search-input-control),
+html.forlabs-theme-obsidian .ui-select-bootstrap > .ui-select-match > .btn,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .ui-select-bootstrap > .ui-select-match > .btn,
+html.forlabs-theme-obsidian .ui-select-bootstrap .form-control.ui-select-search,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .ui-select-bootstrap .form-control.ui-select-search,
+html.forlabs-theme-obsidian .badge,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .badge,
+html.forlabs-theme-obsidian .label,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .label {
+  border-radius: 4px !important;
+}
+
+html.forlabs-theme-obsidian .btn-group,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .btn-group,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-ui-fixes .btn-group {
+  border-radius: 5px !important;
+}
+
+html.forlabs-theme-obsidian .btn-group > .btn:first-child,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .btn-group > .btn:first-child,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-ui-fixes .btn-group > .btn:first-child {
+  border-radius: 4px 0 0 4px !important;
+}
+
+html.forlabs-theme-obsidian .btn-group > .btn:last-child,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .btn-group > .btn:last-child,
+html.forlabs-theme-obsidian.forlabs-rounded-interface.forlabs-ui-fixes .btn-group > .btn:last-child {
+  border-radius: 0 4px 4px 0 !important;
+}
+
+html.forlabs-theme-obsidian .lm-card,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .lm-card,
+html.forlabs-theme-obsidian .lm-index,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .lm-index,
+html.forlabs-theme-obsidian .lm-grid,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .lm-grid,
+html.forlabs-theme-obsidian .lm-details,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .lm-details,
+html.forlabs-theme-obsidian .schedule-grid,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .schedule-grid,
+html.forlabs-theme-obsidian .dropdown-menu,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .dropdown-menu,
+html.forlabs-theme-obsidian .ui-select-choices.dropdown-menu,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .ui-select-choices.dropdown-menu,
+html.forlabs-theme-obsidian .lm-search-results,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .lm-search-results,
+html.forlabs-theme-obsidian .alert,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .alert,
+html.forlabs-theme-obsidian table.table-bordered,
+html.forlabs-theme-obsidian.forlabs-rounded-interface table.table-bordered,
+html.forlabs-theme-obsidian pre,
+html.forlabs-theme-obsidian.forlabs-rounded-interface pre,
+html.forlabs-theme-obsidian .passing-item,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .passing-item,
+html.forlabs-theme-obsidian .fl-sc-toolbar,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .fl-sc-toolbar {
+  border-radius: 6px !important;
+}
+
+html.forlabs-theme-obsidian .modal-content,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .modal-content,
+html.forlabs-theme-obsidian .lm-dialog-content,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .lm-dialog-content,
+html.forlabs-theme-obsidian #fl-sc-popover,
+html.forlabs-theme-obsidian.forlabs-rounded-interface #fl-sc-popover,
+html.forlabs-theme-obsidian #forlabs-notifications-panel,
+html.forlabs-theme-obsidian.forlabs-rounded-interface #forlabs-notifications-panel {
+  border-radius: 8px !important;
+}
+
+html.forlabs-theme-obsidian table.table-bordered,
+html.forlabs-theme-obsidian.forlabs-rounded-interface table.table-bordered {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: hidden !important;
+  border-radius: 6px !important;
+}
+
+html.forlabs-theme-obsidian table.table-bordered > thead > tr > th,
+html.forlabs-theme-obsidian table.table-bordered > thead > tr > td,
+html.forlabs-theme-obsidian table.table-bordered > tbody > tr > th,
+html.forlabs-theme-obsidian table.table-bordered > tbody > tr > td,
+html.forlabs-theme-obsidian table.table-bordered > tfoot > tr > th,
+html.forlabs-theme-obsidian table.table-bordered > tfoot > tr > td {
+  border-top-width: 0 !important;
+  border-left-width: 0 !important;
+}
+
+html.forlabs-theme-obsidian table.table-bordered > thead > tr > :last-child,
+html.forlabs-theme-obsidian table.table-bordered > tbody > tr > :last-child,
+html.forlabs-theme-obsidian table.table-bordered > tfoot > tr > :last-child {
+  border-right-width: 0 !important;
+}
+
+html.forlabs-theme-obsidian table.table-bordered > thead:last-child > tr:last-child > th,
+html.forlabs-theme-obsidian table.table-bordered > thead:last-child > tr:last-child > td,
+html.forlabs-theme-obsidian table.table-bordered > tbody:last-child > tr:last-child > th,
+html.forlabs-theme-obsidian table.table-bordered > tbody:last-child > tr:last-child > td,
+html.forlabs-theme-obsidian table.table-bordered > tfoot:last-child > tr:last-child > th,
+html.forlabs-theme-obsidian table.table-bordered > tfoot:last-child > tr:last-child > td {
+  border-bottom-width: 0 !important;
+}
+
+/* PH Secondary Buttons & Category Tabs */
+html.forlabs-theme-obsidian .btn-default:not(.active) {
+  background-color: #252525 !important;
+  border-color: #383838 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+html.forlabs-theme-obsidian .btn-default:not(.active):hover {
+  background-color: #303030 !important;
+  border-color: #f7971d !important;
+  color: #ffffff !important;
+}
+
+html.forlabs-theme-obsidian .lm-tabs:not(.lm-tabs_classic) .lm-tab-item.active::after,
+html.forlabs-theme-obsidian.forlabs-rounded-interface .lm-tabs:not(.lm-tabs_classic) .lm-tab-item.active::after {
+  height: 3px !important;
+  border-radius: 0 !important;
+  background-color: #f7971d !important;
+}
+
+/* PH Master High-Contrast Black Ink on Solid #f7971d Orange Elements */
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .btn-primary,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .btn-primary:hover,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .btn-primary:focus,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .btn-primary:active,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .btn-default.active,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .btn.btn-default.active,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .btn.active,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .badge:not(.badge-danger):not(.badge-warning):not(.badge-success),
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .pagination > .active > a,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .nav-pills > li.active > a,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .lm-filters .lm-filter .lm-filter-select-item.active,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .ui-select-bootstrap .ui-select-choices-row.active > span,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .ui-select-bootstrap .ui-select-choices-row.active > a,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .list-group-item.active,
+html.forlabs-theme-obsidian[class*="forlabs-theme-"] .fl-notif-count-pill,
+html.forlabs-theme-obsidian.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active,
+html.forlabs-theme-obsidian.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active .fl-week-name,
+html.forlabs-theme-obsidian.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active .fl-week-day-date,
+html.forlabs-theme-obsidian.forlabs-page-studies.forlabs-sched-style-cards .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item.active,
+html.forlabs-theme-obsidian.forlabs-page-studies.forlabs-sched-style-bento .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item.active,
+html.forlabs-theme-obsidian.forlabs-page-studies.forlabs-sched-style-minimal .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item.active {
+  color: #000000 !important;
+  font-weight: 700 !important;
 }

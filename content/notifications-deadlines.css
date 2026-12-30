@@ -1,0 +1,466 @@
+/* ==========================================================================
+   Forlabs Helper — Notifications Bell & Schedule Deadlines Module
+   Features #2 (Teacher replies on F5), #3 (1-2 day deadlines in bell),
+   and #5 (1-2 day deadlines right on Schedule grid cells).
+   ========================================================================== */
+
+/* Header Bell Button (.lm-control-bar-item)
+   IMPORTANT: Never override `display` on #forlabs-notifications-btn!
+   Native Forlabs .lm-control-bar uses `display: table-row` (items are `table-cell`),
+   while Style 3 (header menu) switches it to `display: flex` (items are `inline-flex`).
+   Inheriting `display` from .lm-control-bar-item keeps all sibling buttons perfectly aligned. */
+#forlabs-notifications-btn {
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  text-align: center !important;
+}
+
+#forlabs-notifications-btn .fl-bell-inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  vertical-align: middle;
+}
+
+#forlabs-notifications-btn .fl-bell-svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: block;
+}
+
+#forlabs-notifications-btn.fl-bell-loading .fl-bell-svg {
+  animation: flBellSwing 1.1s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes flBellSwing {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(12deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(6deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+/* Theme-colored notification dot on the bell icon */
+.fl-bell-dot {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--fl-theme-burger-red, var(--fl-theme-accent, #0f8dad)) !important;
+  box-shadow:
+    0 0 0 2px var(--fl-bg-header, #ffffff),
+    0 0 8px var(--fl-theme-accent-glow, rgba(15, 141, 173, 0.55));
+  pointer-events: none;
+  animation: flDotPulse 2.2s ease-in-out infinite;
+}
+
+html.forlabs-dark-theme .fl-bell-dot {
+  box-shadow:
+    0 0 0 2px var(--fl-bg-header, #23272d),
+    0 0 10px var(--fl-theme-accent-glow, rgba(15, 141, 173, 0.65));
+}
+
+@keyframes flDotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.22); opacity: 0.88; }
+}
+
+/* ==========================================================================
+   Notifications Dropdown Panel
+   ========================================================================== */
+#forlabs-notifications-panel {
+  position: fixed;
+  top: 56px;
+  right: 16px;
+  width: 390px;
+  max-width: calc(100vw - 24px);
+  max-height: min(520px, calc(100vh - 80px));
+  display: flex;
+  flex-direction: column;
+  z-index: 10040;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: flNotifSlideIn 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes flNotifSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+html.forlabs-dark-theme #forlabs-notifications-panel {
+  background: var(--fl-bg-card, #1c1f24);
+  color: var(--fl-text-main, #e2e8f0);
+  border-color: var(--fl-border-card, #2e333b);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+}
+
+html.forlabs-rounded-interface #forlabs-notifications-panel {
+  border-radius: 18px !important;
+}
+
+.fl-notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  flex-shrink: 0;
+}
+
+html.forlabs-dark-theme .fl-notif-header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.fl-notif-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+html.forlabs-dark-theme .fl-notif-title {
+  color: #ffffff;
+}
+
+.fl-notif-count-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background: var(--fl-theme-accent, #0f8dad);
+  color: #ffffff;
+}
+
+.fl-notif-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fl-notif-icon-btn {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: transparent;
+  color: #475569;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+
+.fl-notif-icon-btn:hover {
+  border-color: var(--fl-theme-accent, #0f8dad);
+  color: var(--fl-theme-accent, #0f8dad);
+}
+
+html.forlabs-dark-theme .fl-notif-icon-btn {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+}
+
+html.forlabs-dark-theme .fl-notif-icon-btn:hover {
+  border-color: var(--fl-theme-accent, #0f8dad);
+  color: #ffffff;
+}
+
+html.forlabs-rounded-interface .fl-notif-icon-btn {
+  border-radius: 9999px !important;
+}
+
+.fl-notif-body {
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px;
+}
+
+.fl-notif-section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  padding: 6px 8px 4px 8px;
+}
+
+html.forlabs-dark-theme .fl-notif-section-label {
+  color: #8492a6;
+}
+
+.fl-notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  text-decoration: none !important;
+  color: inherit !important;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.fl-notif-item + .fl-notif-item {
+  margin-top: 4px;
+}
+
+.fl-notif-item:hover {
+  background: rgba(15, 141, 173, 0.09);
+  border-color: rgba(15, 141, 173, 0.22);
+  text-decoration: none !important;
+}
+
+html.forlabs-dark-theme .fl-notif-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.forlabs-rounded-interface .fl-notif-item {
+  border-radius: 13px !important;
+}
+
+.fl-notif-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  background: var(--fl-theme-accent-light, rgba(15, 141, 173, 0.15));
+  color: var(--fl-theme-accent, #0f8dad);
+}
+
+.fl-notif-avatar.deadline-urgent {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.fl-notif-avatar.deadline-soon {
+  background: rgba(245, 158, 11, 0.16);
+  color: #f59e0b;
+}
+
+html.forlabs-rounded-interface .fl-notif-avatar {
+  border-radius: 9999px !important;
+}
+
+.fl-notif-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.fl-notif-text {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+html.forlabs-dark-theme .fl-notif-text {
+  color: #f1f5f9;
+}
+
+.fl-notif-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+html.forlabs-dark-theme .fl-notif-meta {
+  color: #94a3b8;
+}
+
+.fl-notif-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.fl-notif-chip.urgent {
+  background: rgba(239, 68, 68, 0.16);
+  color: #dc2626;
+}
+
+html.forlabs-dark-theme .fl-notif-chip.urgent {
+  color: #f87171;
+}
+
+.fl-notif-chip.soon {
+  background: rgba(245, 158, 11, 0.18);
+  color: #b45309;
+}
+
+html.forlabs-dark-theme .fl-notif-chip.soon {
+  color: #fbbf24;
+}
+
+.fl-notif-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+html.forlabs-dark-theme .fl-notif-empty {
+  color: #94a3b8;
+}
+
+.fl-notif-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 8px;
+  opacity: 0.55;
+}
+
+.fl-notif-empty-icon .fl-bell-svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fl-notif-footer {
+  padding: 8px 14px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 11px;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+html.forlabs-dark-theme .fl-notif-footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
+  color: #8492a6;
+}
+
+/* ==========================================================================
+   Schedule Cell Deadline Badges (Feature #5)
+   High specificity to preserve crisp semantic warning/urgent colors across all themes
+   ========================================================================== */
+html .fl-schedule .schedule-entry a.fl-dl-cell-badge,
+html[class*="forlabs-theme-"] .fl-schedule .schedule-entry a.fl-dl-cell-badge,
+html[class*="forlabs-theme-"]:not(.forlabs-dark-theme) .fl-schedule .schedule-entry a.fl-dl-cell-badge,
+.fl-dl-cell-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin-top: 5px !important;
+  padding: 3px 7px !important;
+  border-radius: 6px !important;
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+  max-width: 100% !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  border: 1px solid rgba(245, 158, 11, 0.42) !important;
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #92400e !important;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+html .fl-schedule .schedule-entry a.fl-dl-cell-badge:hover,
+html[class*="forlabs-theme-"] .fl-schedule .schedule-entry a.fl-dl-cell-badge:hover,
+.fl-dl-cell-badge:hover {
+  transform: translateY(-1px) !important;
+  background: rgba(245, 158, 11, 0.24) !important;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, 0.22) !important;
+  text-decoration: none !important;
+}
+
+html.forlabs-dark-theme .fl-schedule .schedule-entry a.fl-dl-cell-badge,
+html.forlabs-dark-theme[class*="forlabs-theme-"] .fl-schedule .schedule-entry a.fl-dl-cell-badge,
+html.forlabs-dark-theme .fl-dl-cell-badge {
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.4) !important;
+  color: #fcd34d !important;
+}
+
+html .fl-schedule .schedule-entry a.fl-dl-cell-badge.fl-dl-urgent,
+html[class*="forlabs-theme-"] .fl-schedule .schedule-entry a.fl-dl-cell-badge.fl-dl-urgent,
+html[class*="forlabs-theme-"]:not(.forlabs-dark-theme) .fl-schedule .schedule-entry a.fl-dl-cell-badge.fl-dl-urgent,
+.fl-dl-cell-badge.fl-dl-urgent {
+  border-color: rgba(239, 68, 68, 0.48) !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: #b91c1c !important;
+}
+
+html .fl-schedule .schedule-entry a.fl-dl-cell-badge.fl-dl-urgent:hover,
+html[class*="forlabs-theme-"] .fl-schedule .schedule-entry a.fl-dl-cell-badge.fl-dl-urgent:hover,
+.fl-dl-cell-badge.fl-dl-urgent:hover {
+  background: rgba(239, 68, 68, 0.24) !important;
+  box-shadow: 0 3px 8px rgba(239, 68, 68, 0.24) !important;
+}
+
+html.forlabs-dark-theme .fl-schedule .schedule-entry a.fl-dl-cell-badge.fl-dl-urgent,
+html.forlabs-dark-theme[class*="forlabs-theme-"] .fl-schedule .schedule-entry a.fl-dl-cell-badge.fl-dl-urgent,
+html.forlabs-dark-theme .fl-dl-cell-badge.fl-dl-urgent {
+  background: rgba(239, 68, 68, 0.18) !important;
+  border-color: rgba(248, 113, 113, 0.48) !important;
+  color: #fca5a5 !important;
+}
+
+html.forlabs-rounded-interface .fl-dl-cell-badge {
+  border-radius: 9999px !important;
+  padding: 3px 9px;
+}
+
+.fl-dl-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: currentColor;
+  animation: flDotPulse 1.8s ease-in-out infinite;
+}
+
+.fl-dl-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

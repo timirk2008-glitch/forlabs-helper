@@ -25,9 +25,7 @@ html.forlabs-dark-theme.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .
 html.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu,
 html.forlabs-ui-fixes.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .lm-menu,
 html.forlabs-dark-theme.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu,
-html.forlabs-dark-theme.forlabs-ui-fixes.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .lm-menu,
-html.forlabs-glassmorphism.forlabs-menu-compact .lm-panel .lm-menu,
-html.forlabs-glassmorphism.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .lm-menu {
+html.forlabs-dark-theme.forlabs-ui-fixes.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .lm-menu {
   width: 50px !important;
   overflow: hidden !important;
   z-index: 1000 !important;
@@ -201,9 +199,7 @@ html.forlabs-dark-theme.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .
 html.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu:hover,
 html.forlabs-ui-fixes.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .lm-menu:hover,
 html.forlabs-dark-theme.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu:hover,
-html.forlabs-dark-theme.forlabs-ui-fixes.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .lm-menu:hover,
-html.forlabs-glassmorphism.forlabs-menu-compact .lm-panel .lm-menu:hover,
-html.forlabs-glassmorphism.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .lm-menu:hover {
+html.forlabs-dark-theme.forlabs-ui-fixes.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .lm-menu:hover {
   width: 250px !important;
   z-index: 1000 !important;
   box-shadow: 4px 0 20px rgba(0, 0, 0, 0.25) !important;
@@ -467,22 +463,22 @@ html.forlabs-dark-theme.forlabs-menu-header .forlabs-header-dropdown-item {
 }
 
 html.forlabs-menu-header .forlabs-header-dropdown-item:hover {
-  background: rgba(15, 141, 173, 0.12) !important;
-  color: #0f8dad !important;
+  background: var(--fl-theme-accent-light, rgba(15, 141, 173, 0.12)) !important;
+  color: var(--fl-theme-accent, #0f8dad) !important;
 }
 
 html.forlabs-dark-theme.forlabs-menu-header .forlabs-header-dropdown-item:hover {
-  background: rgba(56, 139, 253, 0.15) !important;
-  color: #58a6ff !important;
+  background: var(--fl-theme-accent-light, rgba(56, 139, 253, 0.15)) !important;
+  color: var(--fl-link, #58a6ff) !important;
 }
 
 html.forlabs-menu-header .forlabs-header-dropdown-item.active {
   font-weight: 600 !important;
-  color: #0f8dad !important;
+  color: var(--fl-theme-accent, #0f8dad) !important;
 }
 
 html.forlabs-dark-theme.forlabs-menu-header .forlabs-header-dropdown-item.active {
-  color: #58a6ff !important;
+  color: var(--fl-link, #58a6ff) !important;
 }
 
 html.forlabs-menu-header .forlabs-header-dropdown-icon {

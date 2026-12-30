@@ -1,0 +1,1329 @@
+/* ==========================================================================
+   Forlabs Helper — CYBERPUNK 2077 HUD Theme (html.forlabs-theme-cyberpunk)
+   Authentic Night City / Cyberpunk 2077 Settings, Journal & Netrunner HUD:
+   - Offline OFL Cyrillic+Latin geometric tech fonts: Tektur (display) & Play (body)
+   - True CP2077 Triad: Cyber Yellow (#fcee0a), HUD Crimson Red (#ff3c41), Holo Cyan (#00f0ff)
+   - 45-degree chamfered cuts (clip-path) on interactive controls & HUD corner notches on panels
+   - Always-dark enforcement + full override of soft rounded geometry (just like obsidian PH)
+   - Seamless compatibility with Sticky Headers, Schedule Styles, Customizer, Notifications & Tests
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Bundled Offline Cyrillic + Latin Tech Fonts (SIL OFL)
+   ========================================================================== */
+@font-face {
+  font-family: "CP2077 Body";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/play-400-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "CP2077 Body";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/play-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: "CP2077 Body";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/play-700-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "CP2077 Body";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/play-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: "CP2077 Display";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/tektur-600-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "CP2077 Display";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/tektur-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: "CP2077 Display";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/tektur-700-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "CP2077 Display";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/tektur-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215;
+}
+
+/* ==========================================================================
+   2. Core Theme Tokens & Always-Dark HUD Palette
+   ========================================================================== */
+html.forlabs-theme-cyberpunk {
+  --fl-theme-name: "cyberpunk";
+
+  /* CP2077 Core Palette */
+  --cp-void: #09090d;
+  --cp-header: #0d0a11;
+  --cp-panel: #100c14;
+  --cp-panel-alt: #16101c;
+  --cp-hover: #1e1320;
+  --cp-yellow: #fcee0a;
+  --cp-yellow-hover: #fff44f;
+  --cp-yellow-active: #d9cc00;
+  --cp-red: #ff3c41;
+  --cp-red-line: rgba(255, 60, 65, 0.42);
+  --cp-red-soft: rgba(255, 60, 65, 0.14);
+  --cp-cyan: #00f0ff;
+  --cp-cyan-soft: rgba(0, 240, 255, 0.13);
+  --cp-text: #e7e1ea;
+  --cp-bright: #ffffff;
+  --cp-muted: #9c8c9c;
+  --cp-ink: #09090d;
+
+  /* Extension Theme Contract */
+  --fl-theme-primary: #fcee0a;
+  --fl-theme-primary-hover: #fff44f;
+  --fl-theme-primary-active: #d9cc00;
+  --fl-theme-primary-gradient: none;
+  --fl-theme-accent: #fcee0a;
+  --fl-theme-accent-hover: #00f0ff;
+  --fl-theme-accent-light: rgba(252, 238, 10, 0.15);
+  --fl-theme-accent-glow: rgba(0, 240, 255, 0.35);
+  --fl-theme-sidebar-bg: #0c0910;
+  --fl-theme-sidebar-header: #0c0910;
+  --fl-theme-sidebar-sub: #08060b;
+  --fl-theme-sidebar-footer: #0c0910;
+  --fl-theme-link-dark: #00f0ff;
+  --fl-theme-link-light: #00f0ff;
+  --fl-theme-scrollbar-thumb: #ff3c41;
+  --fl-theme-scrollbar-thumb-hover: #fcee0a;
+
+  /* Dark Surface Overrides (Always Dark even if Light Mode is toggled) */
+  --fl-bg-page: #09090d !important;
+  --fl-bg-card: #100c14 !important;
+  --fl-bg-card-alt: #16101c !important;
+  --fl-bg-header: #0d0a11 !important;
+  --fl-bg-hover: #1e1320 !important;
+  --fl-bg-active: #25131b !important;
+  --fl-border-card: rgba(255, 60, 65, 0.38) !important;
+  --fl-border-table: rgba(255, 60, 65, 0.24) !important;
+  --fl-border-grid: rgba(255, 60, 65, 0.32) !important;
+  --fl-text-main: #e7e1ea !important;
+  --fl-text-bright: #ffffff !important;
+  --fl-text-muted: #9c8c9c !important;
+  --fl-link: #00f0ff !important;
+
+  /* Schedule & Subjects zero-radius geometry variables */
+  --fl-sched-r: 0px;
+  --fl-sched-pill: 0px;
+  --fl-sched-inner-r: 0px;
+  --fl-sched-item-r: 0px;
+}
+
+/* ==========================================================================
+   3. Typography (Preserves .fa FontAwesome icons cleanly!)
+   ========================================================================== */
+html.forlabs-theme-cyberpunk,
+html.forlabs-theme-cyberpunk body,
+html.forlabs-theme-cyberpunk button,
+html.forlabs-theme-cyberpunk input,
+html.forlabs-theme-cyberpunk select,
+html.forlabs-theme-cyberpunk textarea,
+html.forlabs-theme-cyberpunk .lm-container,
+html.forlabs-theme-cyberpunk .lm-menu,
+html.forlabs-theme-cyberpunk .lm-dialog,
+html.forlabs-theme-cyberpunk .fl-schedule,
+html.forlabs-theme-cyberpunk table,
+html.forlabs-theme-cyberpunk #fl-sc-popover,
+html.forlabs-theme-cyberpunk #forlabs-notifications-panel,
+html.forlabs-theme-cyberpunk .fl-ts-toast,
+html.forlabs-theme-cyberpunk .fl-ts-lightbox {
+  font-family: "CP2077 Body", "Segoe UI", Roboto, Arial, sans-serif !important;
+}
+
+html.forlabs-theme-cyberpunk h1,
+html.forlabs-theme-cyberpunk h2,
+html.forlabs-theme-cyberpunk h3,
+html.forlabs-theme-cyberpunk h4,
+html.forlabs-theme-cyberpunk .lm-header,
+html.forlabs-theme-cyberpunk .lm-index-header,
+html.forlabs-theme-cyberpunk .lm-card-title,
+html.forlabs-theme-cyberpunk .lm-dialog-header,
+html.forlabs-theme-cyberpunk .lm-dialog-title,
+html.forlabs-theme-cyberpunk .lm-breadcrumbs,
+html.forlabs-theme-cyberpunk .lm-tabs .lm-tab-item,
+html.forlabs-theme-cyberpunk .fl-week-name,
+html.forlabs-theme-cyberpunk .btn-primary,
+html.forlabs-theme-cyberpunk .lm-grid > .table > thead > tr > th,
+html.forlabs-theme-cyberpunk .fl-notif-title,
+html.forlabs-theme-cyberpunk .fl-sc-pop-title {
+  font-family: "CP2077 Display", "CP2077 Body", sans-serif !important;
+  letter-spacing: 0.03em !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-header,
+html.forlabs-theme-cyberpunk .lm-index-header,
+html.forlabs-theme-cyberpunk .lm-card-title,
+html.forlabs-theme-cyberpunk .lm-grid > .table > thead > tr > th,
+html.forlabs-theme-cyberpunk .fl-week-name {
+  text-transform: uppercase !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-header,
+html.forlabs-theme-cyberpunk .lm-index-header {
+  color: #fcee0a !important;
+  font-weight: 700 !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-breadcrumbs {
+  font-size: 12px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-breadcrumbs a {
+  color: #00f0ff !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-breadcrumbs .lm-breadcrumb-item.active {
+  color: #ff3c41 !important;
+}
+
+/* ==========================================================================
+   4. Ambient Night City HUD Canvas (Subtle Crimson Glow + Tech Grid)
+   ========================================================================== */
+html.forlabs-theme-cyberpunk:not(.forlabs-landing-page) body,
+html.forlabs-theme-cyberpunk:not(.forlabs-landing-page) .lm-container,
+html.forlabs-theme-cyberpunk:not(.forlabs-landing-page) .lm-container-body,
+html.forlabs-theme-cyberpunk:not(.forlabs-landing-page) .lm-container-content {
+  background-color: #09090d !important;
+  background-image:
+    radial-gradient(ellipse 85% 42% at 50% -10%, rgba(255, 60, 65, 0.13), transparent 70%),
+    radial-gradient(ellipse 60% 35% at 100% 100%, rgba(0, 240, 255, 0.05), transparent 65%),
+    linear-gradient(rgba(255, 60, 65, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 60, 65, 0.03) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px !important;
+  background-attachment: fixed !important;
+  color: #e7e1ea !important;
+}
+
+/* ==========================================================================
+   5. Zero-Radius Override + Signature 45-Degree Chamfered HUD Geometry
+   Overrides Rounded Interface so Cyberpunk 2077 always feels razor-sharp!
+   ========================================================================== */
+html.forlabs-theme-cyberpunk[class*="forlabs-sched-style-"] {
+  --fl-sched-r: 0px;
+  --fl-sched-pill: 0px;
+  --fl-sched-inner-r: 0px;
+  --fl-sched-item-r: 0px;
+}
+
+html.forlabs-theme-cyberpunk .lm-card,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-card,
+html.forlabs-theme-cyberpunk .lm-index,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-index,
+html.forlabs-theme-cyberpunk .lm-grid,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-grid,
+html.forlabs-theme-cyberpunk .lm-details,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-details,
+html.forlabs-theme-cyberpunk .lm-details > :first-child,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-details > :first-child,
+html.forlabs-theme-cyberpunk .lm-details > :last-child,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-details > :last-child,
+html.forlabs-theme-cyberpunk .lm-form,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-form,
+html.forlabs-theme-cyberpunk .lm-info-panel,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-info-panel,
+html.forlabs-theme-cyberpunk .panel,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .panel,
+html.forlabs-theme-cyberpunk .list-group,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .list-group,
+html.forlabs-theme-cyberpunk .list-group-item,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .list-group-item,
+html.forlabs-theme-cyberpunk .schedule-grid,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .schedule-grid,
+html.forlabs-theme-cyberpunk .dropdown-menu,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .dropdown-menu,
+html.forlabs-theme-cyberpunk .ui-select-choices.dropdown-menu,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .ui-select-choices.dropdown-menu,
+html.forlabs-theme-cyberpunk .lm-search-results,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-search-results,
+html.forlabs-theme-cyberpunk .modal-content,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .modal-content,
+html.forlabs-theme-cyberpunk .lm-dialog-content,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-dialog-content,
+html.forlabs-theme-cyberpunk .passing-item,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .passing-item,
+html.forlabs-theme-cyberpunk .passing-item__question,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .passing-item__question,
+html.forlabs-theme-cyberpunk .passing-item__answer,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .passing-item__answer,
+html.forlabs-theme-cyberpunk .answer-items,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .answer-items,
+html.forlabs-theme-cyberpunk .answer-item,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .answer-item,
+html.forlabs-theme-cyberpunk .alert,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .alert,
+html.forlabs-theme-cyberpunk .well,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .well,
+html.forlabs-theme-cyberpunk pre,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface pre,
+html.forlabs-theme-cyberpunk code,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface code,
+html.forlabs-theme-cyberpunk table.table-bordered,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface table.table-bordered,
+html.forlabs-theme-cyberpunk .form-control,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .form-control,
+html.forlabs-theme-cyberpunk textarea,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface textarea,
+html.forlabs-theme-cyberpunk .input-group-addon,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .input-group-addon,
+html.forlabs-theme-cyberpunk .ui-select-bootstrap > .ui-select-match > .btn,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .ui-select-bootstrap > .ui-select-match > .btn,
+html.forlabs-theme-cyberpunk .btn,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .btn,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface.forlabs-ui-fixes .btn,
+html.forlabs-theme-cyberpunk .btn-group,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .btn-group,
+html.forlabs-theme-cyberpunk .btn-group > .btn,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .btn-group > .btn,
+html.forlabs-theme-cyberpunk .badge,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .badge,
+html.forlabs-theme-cyberpunk .label,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .label,
+html.forlabs-theme-cyberpunk .lm-tabs_classic .lm-tab-item,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-tabs_classic .lm-tab-item,
+html.forlabs-theme-cyberpunk .fl-sc-toolbar,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-sc-toolbar,
+html.forlabs-theme-cyberpunk #fl-sc-popover,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface #fl-sc-popover,
+html.forlabs-theme-cyberpunk #forlabs-notifications-panel,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface #forlabs-notifications-panel,
+html.forlabs-theme-cyberpunk .fl-notif-item,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-notif-item,
+html.forlabs-theme-cyberpunk .fl-notif-icon-btn,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-notif-icon-btn,
+html.forlabs-theme-cyberpunk .fl-notif-count-pill,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-notif-count-pill,
+html.forlabs-theme-cyberpunk .fl-notif-avatar,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-notif-avatar,
+html.forlabs-theme-cyberpunk .fl-notif-chip,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-notif-chip,
+html.forlabs-theme-cyberpunk .fl-dl-cell-badge,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-dl-cell-badge,
+html.forlabs-theme-cyberpunk .fl-sc-note,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-sc-note,
+html.forlabs-theme-cyberpunk .fl-sc-toast,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-sc-toast,
+html.forlabs-theme-cyberpunk .fl-sc-toolbar-btn,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-sc-toolbar-btn,
+html.forlabs-theme-cyberpunk .fl-ts-toast,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-ts-toast,
+html.forlabs-theme-cyberpunk .fl-ts-toast-btn,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-ts-toast-btn,
+html.forlabs-theme-cyberpunk .fl-ts-lightbox-panel,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .fl-ts-lightbox-panel,
+html.forlabs-theme-cyberpunk .task-responses .task-response,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .task-responses .task-response,
+html.forlabs-theme-cyberpunk .task-responses .task-response__date,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .task-responses .task-response__date,
+html.forlabs-theme-cyberpunk .toast,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .toast {
+  border-radius: 0 !important;
+}
+
+/* Signature CP2077 HUD Panel Frame:
+   Razor crimson border + top accent bar + top-left Cyber Yellow & bottom-right Red corner notches
+   (Drawn via background-image gradients so overflow & position:sticky NEVER break!) */
+html.forlabs-theme-cyberpunk .lm-index,
+html.forlabs-theme-cyberpunk .lm-card,
+html.forlabs-theme-cyberpunk .lm-details,
+html.forlabs-theme-cyberpunk .lm-form,
+html.forlabs-theme-cyberpunk .lm-info-panel:not(.lm-index .lm-info-panel):not(.lm-grid .lm-info-panel),
+html.forlabs-theme-cyberpunk .panel,
+html.forlabs-theme-cyberpunk .lm-dialog-content,
+html.forlabs-theme-cyberpunk #forlabs-notifications-panel,
+html.forlabs-theme-cyberpunk #fl-sc-popover,
+html.forlabs-theme-cyberpunk .fl-ts-toast,
+html.forlabs-theme-cyberpunk .fl-ts-lightbox-panel {
+  background-color: #100c14 !important;
+  background-image:
+    linear-gradient(135deg, #fcee0a 0 7px, transparent 7.5px),
+    linear-gradient(-45deg, #ff3c41 0 7px, transparent 7.5px) !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid rgba(255, 60, 65, 0.42) !important;
+  border-top: 2px solid #ff3c41 !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 60, 65, 0.14) !important;
+}
+
+/* Avoid double framing when .lm-grid sits directly inside .lm-index */
+html.forlabs-theme-cyberpunk .lm-index > .lm-grid {
+  border: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   6. Sidebar Navigation — CP2077 Settings Category Rail & Brand Lockup
+   ========================================================================== */
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu,
+html.forlabs-theme-cyberpunk.forlabs-ui-fixes .lm-panel .lm-menu,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-panel .lm-menu,
+html.forlabs-theme-cyberpunk.forlabs-menu-compact .lm-panel .lm-menu {
+  background: #0c0910 !important;
+  background-color: #0c0910 !important;
+  border-right: 1px solid rgba(255, 60, 65, 0.45) !important;
+  border-radius: 0 !important;
+  box-shadow: inset -1px 0 0 rgba(0, 240, 255, 0.08) !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-header,
+html.forlabs-theme-cyberpunk .lm-menu .lm-menu-header {
+  background: #0c0910 !important;
+  border-bottom: 1px solid rgba(255, 60, 65, 0.42) !important;
+  box-shadow: inset 0 2px 0 0 #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-footer,
+html.forlabs-theme-cyberpunk .lm-menu .lm-menu-footer {
+  background: #09070d !important;
+  border-top: 1px solid rgba(255, 60, 65, 0.28) !important;
+  color: #847488 !important;
+}
+
+/* Brand Lockup: White/Yellow Cap + "FORLABS" in Cyber Yellow + "2077" Red Badge */
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible svg,
+html.forlabs-theme-cyberpunk .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible svg {
+  display: none !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible,
+html.forlabs-theme-cyberpunk .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible,
+html.forlabs-theme-cyberpunk.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible,
+html.forlabs-theme-cyberpunk.forlabs-menu-compact .lm-panel.lm-menu-desktop-visible .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible,
+html.forlabs-theme-cyberpunk.forlabs-menu-compact .lm-panel.lm-menu-mobile-collapsed .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible {
+  display: flex !important;
+  align-items: center !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20112%20100%22%3E%3Cpath%20fill%3D%22%2300f0ff%22%20fill-rule%3D%22evenodd%22%20d%3D%22M245.548%2C453.218a2.337%2C2.337%2C0%2C0%2C1-1.157%2C2.02l-32.189%2C18.8a2.344%2C2.344%2C0%2C0%2C1-2.354%2C0l-32.189-18.8a2.338%2C2.338%2C0%2C0%2C1-1.159-2.02l.051-27.708%2C33.173%2C19.374a2.582%2C2.582%2C0%2C0%2C0%2C2.6%2C0L245.5%2C425.51Z%22%20transform%3D%22translate%28-155.548%20-374.996%29%22/%3E%3Cpath%20fill%3D%22%23fcee0a%22%20fill-rule%3D%22evenodd%22%20d%3D%22M110.953%2C33.374a2.337%2C2.337%2C0%2C0%2C1-1.159%2C2.017L56.653%2C66.429a2.344%2C2.344%2C0%2C0%2C1-2.354%2C0L1.159%2C35.391a2.336%2C2.336%2C0%2C0%2C1%2C0-4.035L54.3.32a2.338%2C2.338%2C0%2C0%2C1%2C2.354%2C0l53.141%2C31.036a2.338%2C2.338%2C0%2C0%2C1%2C1.159%2C2.018h0Z%22/%3E%3Ccircle%20fill%3D%22%23ff3c41%22%20cx%3D%226.771%22%20cy%3D%226.771%22%20r%3D%226.771%22%20transform%3D%22translate%2893.7%2048.555%29%22/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: 13px center !important;
+  background-size: 24px 20px !important;
+  padding-left: 44px !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible::before,
+html.forlabs-theme-cyberpunk .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible::before {
+  content: "FORLABS" !important;
+  font-family: "CP2077 Display", "CP2077 Body", sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 16.5px !important;
+  letter-spacing: 0.06em !important;
+  color: #fcee0a !important;
+  text-shadow: 1px 0 0 rgba(0, 240, 255, 0.55) !important;
+  line-height: 1 !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible::after,
+html.forlabs-theme-cyberpunk .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-visible::after {
+  content: "2077" !important;
+  font-family: "CP2077 Display", "CP2077 Body", sans-serif !important;
+  background: #ff3c41 !important;
+  color: #09090d !important;
+  font-weight: 700 !important;
+  font-size: 10.5px !important;
+  letter-spacing: 0.08em !important;
+  padding: 2px 5px 1px 5px !important;
+  margin-left: 6px !important;
+  line-height: 1.15 !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%) !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-collapsed svg {
+  color: #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-header .lm-menu-header-title.lm-menu-collapsed svg circle {
+  fill: #ff3c41 !important;
+}
+
+/* Original Sidebar Items */
+html.forlabs-theme-cyberpunk:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list {
+  padding: 10px 8px !important;
+}
+
+html.forlabs-theme-cyberpunk:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item {
+  width: auto !important;
+  border-bottom: none !important;
+  margin-bottom: 6px !important;
+}
+
+html.forlabs-theme-cyberpunk:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface.forlabs-ui-fixes:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 40px !important;
+  padding: 9px 14px 9px 48px !important;
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 60, 65, 0.22) !important;
+  background: rgba(20, 14, 26, 0.65) !important;
+  font-family: "CP2077 Display", "CP2077 Body", sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: #cfc4d6 !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%) !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease !important;
+}
+
+html.forlabs-theme-cyberpunk:not(.forlabs-menu-compact) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon {
+  position: absolute !important;
+  left: 15px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 22px !important;
+  height: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ff3c41 !important;
+}
+
+/* Compact Hover Sidebar — Exact centered 40px tiles collapsed, chamfered expanded bars */
+html.forlabs-theme-cyberpunk.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list {
+  padding: 8px 0 !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item {
+  border-bottom: none !important;
+  width: 100% !important;
+  height: 42px !important;
+  margin-bottom: 6px !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 5px !important;
+  width: 40px !important;
+  height: 42px !important;
+  line-height: 42px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 60, 65, 0.22) !important;
+  background: rgba(20, 14, 26, 0.65) !important;
+  font-family: "CP2077 Display", "CP2077 Body", sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  color: #cfc4d6 !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%) !important;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), padding 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.14s ease !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-menu-compact .lm-panel .lm-menu:hover .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu:hover .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu:hover .lm-menu-inner .lm-menu-list .lm-menu-list-item > a {
+  width: 240px !important;
+  padding: 0 14px 0 50px !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 40px !important;
+  height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #ff3c41 !important;
+  transition: left 0.22s ease !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-menu-compact .lm-panel .lm-menu:hover .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon {
+  left: 4px !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon img {
+  max-width: 19px !important;
+  max-height: 19px !important;
+}
+
+/* Sidebar Hover & Active States (Cyan Hover / Crimson+Yellow Active HUD Tile) */
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a:hover,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a:hover {
+  background: rgba(0, 240, 255, 0.12) !important;
+  border-color: #00f0ff !important;
+  color: #00f0ff !important;
+  box-shadow: inset 3px 0 0 0 #00f0ff !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a:hover .lm-menu-list-item-icon,
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a:hover .lm-menu-list-item-icon .fa {
+  color: #00f0ff !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface.forlabs-ui-fixes .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a {
+  background: linear-gradient(90deg, rgba(255, 60, 65, 0.28), rgba(255, 60, 65, 0.08)) !important;
+  border-color: #ff3c41 !important;
+  box-shadow: inset 3px 0 0 0 #fcee0a !important;
+  color: #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-list-item.active > a .lm-menu-list-item-icon,
+html.forlabs-theme-cyberpunk .lm-panel .lm-menu .lm-menu-list-item.active > a .lm-menu-list-item-icon .fa {
+  color: #fcee0a !important;
+}
+
+/* ==========================================================================
+   7. Top Header Bar, Controls & Netrunner Terminal Search Bar
+   ========================================================================== */
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-container-header,
+html.forlabs-theme-cyberpunk.forlabs-ui-fixes .lm-panel .lm-container .lm-container-header,
+html.forlabs-theme-cyberpunk.forlabs-ui-fixes.forlabs-dark-theme .lm-panel .lm-container .lm-container-header,
+html.forlabs-theme-cyberpunk.forlabs-ui-fixes.forlabs-dark-theme[class*="forlabs-sched-style-"] .lm-panel .lm-container .lm-container-header {
+  background: #0d0a11 !important;
+  background-color: #0d0a11 !important;
+  border-bottom: 1px solid rgba(255, 60, 65, 0.45) !important;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.55) !important;
+  --fl-bg-header: #0d0a11;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-theme-cyberpunk.forlabs-dark-theme .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-theme-cyberpunk.forlabs-ui-fixes .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-theme-cyberpunk.forlabs-ui-fixes.forlabs-dark-theme .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-theme-cyberpunk.forlabs-ui-fixes.forlabs-dark-theme[class*="forlabs-sched-style-"] .lm-panel .lm-container .lm-container-header .lm-control-bar {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-container-header .lm-control-bar-item,
+html.forlabs-theme-cyberpunk .lm-container-header .lm-menu-toggle {
+  color: #cfc4d6 !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-container-header .lm-control-bar-item:hover,
+html.forlabs-theme-cyberpunk .lm-container-header .lm-menu-toggle:hover,
+html.forlabs-theme-cyberpunk #forlabs-theme-toggle-btn:hover,
+html.forlabs-theme-cyberpunk #forlabs-notifications-btn:hover {
+  background-color: rgba(255, 60, 65, 0.16) !important;
+  color: #fcee0a !important;
+}
+
+/* Header Navigation Style 3 HUD Bar */
+html.forlabs-theme-cyberpunk.forlabs-menu-header .forlabs-section-btn {
+  border-radius: 0 !important;
+  border: 1px solid transparent !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-menu-header .forlabs-section-btn:hover {
+  border-color: #00f0ff !important;
+  color: #00f0ff !important;
+  background: rgba(0, 240, 255, 0.1) !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-menu-header .forlabs-section-btn.active {
+  box-shadow: inset 0 -3px 0 0 #fcee0a !important;
+  color: #fcee0a !important;
+  background: rgba(255, 60, 65, 0.18) !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-menu-header .forlabs-header-dropdown {
+  background: #100c14 !important;
+  border: 1px solid rgba(255, 60, 65, 0.48) !important;
+  border-top: 2px solid #fcee0a !important;
+  border-radius: 0 !important;
+}
+
+/* Netrunner Terminal Search Bar (Angular Red Frame + Chamfered Cyber Yellow Search Button) */
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control,
+html.forlabs-theme-cyberpunk.forlabs-ui-fixes .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control {
+  position: relative !important;
+  padding-top: 8px !important;
+  height: 50px !important;
+  width: 390px !important;
+  max-width: calc(100vw - 240px) !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-menu-header .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control,
+html.forlabs-theme-cyberpunk.forlabs-ui-fixes.forlabs-menu-header .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control {
+  width: 270px !important;
+}
+
+html.forlabs-theme-cyberpunk #global-search-input-control,
+html.forlabs-theme-cyberpunk.forlabs-ui-fixes #global-search-input-control,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface #global-search-input-control,
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control .form-control,
+html.forlabs-theme-cyberpunk.forlabs-ui-fixes .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control .form-control,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control .form-control {
+  height: 34px !important;
+  min-height: 34px !important;
+  width: 100% !important;
+  opacity: 1 !important;
+  padding: 6px 80px 6px 14px !important;
+  background-color: #16101c !important;
+  border: 1px solid rgba(255, 60, 65, 0.52) !important;
+  border-radius: 0 !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+  letter-spacing: 0.02em !important;
+  box-shadow: none !important;
+}
+
+html.forlabs-theme-cyberpunk #global-search-input-control::placeholder {
+  color: #8e7b91 !important;
+  text-transform: uppercase !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.08em !important;
+}
+
+html.forlabs-theme-cyberpunk #global-search-input-control:focus,
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control .form-control:focus {
+  background-color: #130e1a !important;
+  border-color: #00f0ff !important;
+  box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.35) !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control label:not(.lm-search-remover) {
+  left: auto !important;
+  right: 0 !important;
+  top: 8px !important;
+  width: 44px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #fcee0a !important;
+  color: #09090d !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%) !important;
+  font-size: 14px !important;
+  transition: background-color 0.14s ease !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control label:not(.lm-search-remover):hover {
+  background-color: #00f0ff !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control label:not(.lm-search-remover) .fa {
+  color: #09090d !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-container-header .lm-global-search .lm-search-control label.lm-search-remover {
+  left: auto !important;
+  right: 46px !important;
+  top: 8px !important;
+  width: 30px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  color: #ff3c41 !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-search-results {
+  width: 390px !important;
+  background-color: #100c14 !important;
+  border: 1px solid #ff3c41 !important;
+  border-top: 2px solid #fcee0a !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.85) !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-search-results .lm-search-result-group .lm-search-result-header {
+  background-color: #19101f !important;
+  color: #fcee0a !important;
+  font-family: "CP2077 Display", sans-serif !important;
+  text-transform: uppercase !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.06em !important;
+  border-bottom: 1px solid rgba(255, 60, 65, 0.35) !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-search-results .lm-search-result-group .lm-search-result-items .lm-search-result-item {
+  width: 100% !important;
+  color: #e7e1ea !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-panel .lm-container .lm-search-results .lm-search-result-group .lm-search-result-items .lm-search-result-item:hover {
+  background-color: rgba(0, 240, 255, 0.12) !important;
+  color: #00f0ff !important;
+}
+
+/* ==========================================================================
+   8. Buttons, Form Controls, Checkboxes & Tabs (Authentic CP2077 Settings UI)
+   ========================================================================== */
+
+/* Primary CTA Buttons: Solid Cyber Yellow + Bold Black Ink + Bottom-Right 45deg Cut */
+html.forlabs-theme-cyberpunk .btn-primary,
+html.forlabs-theme-cyberpunk .btn-primary:focus,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .btn-primary {
+  background: #fcee0a !important;
+  background-image: none !important;
+  border: 1px solid #fcee0a !important;
+  color: #09090d !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.045em !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%) !important;
+  box-shadow: none !important;
+  transition: background-color 0.12s ease, border-color 0.12s ease !important;
+}
+
+html.forlabs-theme-cyberpunk .btn-primary:hover,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .btn-primary:hover {
+  background: #00f0ff !important;
+  border-color: #00f0ff !important;
+  color: #09090d !important;
+}
+
+html.forlabs-theme-cyberpunk .btn-primary:active,
+html.forlabs-theme-cyberpunk .btn-primary.active {
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+  color: #09090d !important;
+}
+
+/* Secondary / Default Buttons: Smoked Carbon + Crimson Frame + Chamfered Cut */
+html.forlabs-theme-cyberpunk .btn-default:not(.active),
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .btn-default:not(.active) {
+  background: #17101d !important;
+  border: 1px solid rgba(255, 60, 65, 0.52) !important;
+  color: #e7e1ea !important;
+  font-weight: 600 !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%) !important;
+  box-shadow: none !important;
+}
+
+html.forlabs-theme-cyberpunk .btn-default:not(.active):hover,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .btn-default:not(.active):hover {
+  background: rgba(0, 240, 255, 0.12) !important;
+  border-color: #00f0ff !important;
+  color: #00f0ff !important;
+}
+
+/* Remove clip-path on ui-select dropdown trigger buttons so carets/menus never clip oddly */
+html.forlabs-theme-cyberpunk .ui-select-bootstrap > .ui-select-match > .btn,
+html.forlabs-theme-cyberpunk .btn-group > .btn {
+  clip-path: none !important;
+}
+
+/* Active Toggle Buttons & High-Contrast Black Ink on Yellow Solid Fills */
+html.forlabs-theme-cyberpunk[class*="forlabs-theme-"] .btn-default.active,
+html.forlabs-theme-cyberpunk[class*="forlabs-theme-"] .btn.btn-default.active,
+html.forlabs-theme-cyberpunk[class*="forlabs-theme-"] .btn.active,
+html.forlabs-theme-cyberpunk[class*="forlabs-theme-"] .badge:not(.badge-danger):not(.badge-warning):not(.badge-success),
+html.forlabs-theme-cyberpunk[class*="forlabs-theme-"] .pagination > .active > a,
+html.forlabs-theme-cyberpunk[class*="forlabs-theme-"] .nav-pills > li.active > a,
+html.forlabs-theme-cyberpunk[class*="forlabs-theme-"] .lm-filters .lm-filter .lm-filter-select-item.active,
+html.forlabs-theme-cyberpunk[class*="forlabs-theme-"] .ui-select-bootstrap .ui-select-choices-row.active > span,
+html.forlabs-theme-cyberpunk[class*="forlabs-theme-"] .ui-select-bootstrap .ui-select-choices-row.active > a,
+html.forlabs-theme-cyberpunk[class*="forlabs-theme-"] .list-group-item.active,
+html.forlabs-theme-cyberpunk[class*="forlabs-theme-"] .fl-notif-count-pill {
+  background-color: #fcee0a !important;
+  border-color: #fcee0a !important;
+  color: #09090d !important;
+  font-weight: 700 !important;
+}
+
+html.forlabs-theme-cyberpunk .badge:not(.badge-danger):not(.badge-warning):not(.badge-success),
+html.forlabs-theme-cyberpunk .fl-notif-count-pill {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%) !important;
+}
+
+/* Danger / Warning / Success Buttons with CP2077 Chromatic Edge */
+html.forlabs-theme-cyberpunk .btn-danger {
+  background: #ff3c41 !important;
+  border-color: #ff3c41 !important;
+  color: #09090d !important;
+  font-weight: 700 !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%) !important;
+}
+
+/* Form Controls & Dropdowns */
+html.forlabs-theme-cyberpunk .form-control,
+html.forlabs-theme-cyberpunk select.form-control,
+html.forlabs-theme-cyberpunk textarea.form-control,
+html.forlabs-theme-cyberpunk .input-group-addon {
+  background-color: #16101c !important;
+  border-color: rgba(255, 60, 65, 0.42) !important;
+  color: #ffffff !important;
+}
+
+html.forlabs-theme-cyberpunk .form-control:focus,
+html.forlabs-theme-cyberpunk select:focus,
+html.forlabs-theme-cyberpunk textarea:focus,
+html.forlabs-theme-cyberpunk .ui-select-bootstrap.open .form-control.ui-select-search {
+  border-color: #00f0ff !important;
+  box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.45) !important;
+}
+
+/* Squared CP2077 Checkboxes & Radio Controls */
+html.forlabs-theme-cyberpunk input[type=checkbox]:after,
+html.forlabs-theme-cyberpunk .checkbox input[type=checkbox]:after,
+html.forlabs-theme-cyberpunk input[type=radio]:after,
+html.forlabs-theme-cyberpunk .radio input[type=radio]:after,
+html.forlabs-theme-cyberpunk input[type=radio]:before,
+html.forlabs-theme-cyberpunk .radio input[type=radio]:before {
+  border-radius: 0 !important;
+}
+
+html.forlabs-theme-cyberpunk input[type=checkbox]:checked:after,
+html.forlabs-theme-cyberpunk .checkbox input[type=checkbox]:checked:after {
+  background-color: #fcee0a !important;
+  border-color: #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk input[type=checkbox]:checked:before,
+html.forlabs-theme-cyberpunk .checkbox input[type=checkbox]:checked:before {
+  border-color: #09090d !important;
+}
+
+html.forlabs-theme-cyberpunk input[type=radio]:before,
+html.forlabs-theme-cyberpunk .radio input[type=radio]:before {
+  background-color: #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk input[type=radio]:checked:after,
+html.forlabs-theme-cyberpunk .radio input[type=radio]:checked:after {
+  border-color: #fcee0a !important;
+}
+
+/* CP2077 Top Category Tabs (JOURNAL / MAP / INVENTORY feel) */
+html.forlabs-theme-cyberpunk .lm-tabs:not(.lm-tabs_classic) {
+  border-bottom: 1px solid rgba(255, 60, 65, 0.35) !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-tabs:not(.lm-tabs_classic) .lm-tab-item {
+  color: #a896ad !important;
+  text-transform: uppercase !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  letter-spacing: 0.06em !important;
+  transition: color 0.14s ease, background-color 0.14s ease !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-tabs:not(.lm-tabs_classic) .lm-tab-item:hover {
+  color: #00f0ff !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-tabs:not(.lm-tabs_classic) .lm-tab-item.active,
+html.forlabs-theme-cyberpunk.forlabs-dark-theme .lm-tabs:not(.lm-tabs_classic) .lm-tab-container .lm-tab-item.active {
+  color: #fcee0a !important;
+  border-bottom-color: #fcee0a !important;
+  background: linear-gradient(0deg, rgba(252, 238, 10, 0.13) 0%, transparent 100%) !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-tabs:not(.lm-tabs_classic) .lm-tab-item.active::after,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface .lm-tabs:not(.lm-tabs_classic) .lm-tab-item.active::after {
+  height: 3px !important;
+  border-radius: 0 !important;
+  background-color: #fcee0a !important;
+}
+
+/* ==========================================================================
+   9. Schedule & Subjects Across ALL 4 Styles + Sliding Segmented Controls
+   ========================================================================== */
+html.forlabs-theme-cyberpunk .fl-schedule .schedule-grid {
+  border-color: rgba(255, 60, 65, 0.38) !important;
+  background-color: #0c0911 !important;
+}
+
+html.forlabs-theme-cyberpunk .fl-schedule .schedule-grid .fl-week-header,
+html.forlabs-theme-cyberpunk[class*="forlabs-sched-style-"] .fl-schedule .schedule-grid .fl-week-col.fl-week-header:not(.fl-week-active),
+html.forlabs-theme-cyberpunk[class*="forlabs-sched-style-"] .fl-schedule .schedule-grid .fl-time-col.fl-week-header {
+  background-color: #0d0a11 !important;
+  border-color: rgba(255, 60, 65, 0.38) !important;
+  color: #e7e1ea !important;
+}
+
+html.forlabs-theme-cyberpunk .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active {
+  border-top: 2px solid #fcee0a !important;
+  background-color: rgba(255, 60, 65, 0.16) !important;
+}
+
+html.forlabs-theme-cyberpunk .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active .fl-week-name {
+  color: #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active,
+html.forlabs-theme-cyberpunk.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active .fl-week-name,
+html.forlabs-theme-cyberpunk.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active .fl-week-day-date {
+  background-color: #fcee0a !important;
+  border-color: #fcee0a !important;
+  color: #09090d !important;
+  font-weight: 700 !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%) !important;
+}
+
+/* Bento & Cards Schedule Entries: Chamfered Data Shard Tiles */
+html.forlabs-theme-cyberpunk.forlabs-sched-style-cards .fl-schedule .schedule-grid .schedule-entry:not(.fl-sc-hidden),
+html.forlabs-theme-cyberpunk.forlabs-sched-style-bento .fl-schedule .schedule-grid .schedule-entry:not(.fl-sc-hidden) {
+  background-color: #130e19 !important;
+  border: 1px solid rgba(255, 60, 65, 0.32) !important;
+  border-left: 2px solid #ff3c41 !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%) !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-sched-style-cards .fl-schedule .schedule-grid .schedule-entry:not(.fl-sc-hidden):hover,
+html.forlabs-theme-cyberpunk.forlabs-sched-style-bento .fl-schedule .schedule-grid .schedule-entry:not(.fl-sc-hidden):hover {
+  border-color: #00f0ff !important;
+  border-left-color: #fcee0a !important;
+  background-color: #1a1222 !important;
+}
+
+/* Schedule Typography Hierarchy: Cyan Subject + Cyber Yellow Lesson Type */
+html.forlabs-theme-cyberpunk .schedule-entry__study-name,
+html.forlabs-theme-cyberpunk .schedule-entry__subject-name,
+html.forlabs-theme-cyberpunk .schedule-entry a {
+  color: #00f0ff !important;
+}
+
+html.forlabs-theme-cyberpunk .schedule-entry__type {
+  color: #fcee0a !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+
+html.forlabs-theme-cyberpunk .fl-schedule .schedule-grid .fl-position-active:after {
+  background: #fcee0a !important;
+  box-shadow: 0 0 8px rgba(252, 238, 10, 0.65) !important;
+}
+
+/* Segmented Switchers (Week & Course/Semester) with Chamfered Gliding Cyber Yellow Indicator */
+html.forlabs-theme-cyberpunk[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group,
+html.forlabs-theme-cyberpunk.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container {
+  background-color: #100c14 !important;
+  border: 1px solid rgba(255, 60, 65, 0.45) !important;
+  border-radius: 0 !important;
+}
+
+html.forlabs-theme-cyberpunk[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group.fl-has-slider::before,
+html.forlabs-theme-cyberpunk.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container.fl-has-slider::before {
+  background-color: #fcee0a !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%) !important;
+}
+
+html.forlabs-theme-cyberpunk[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn.active,
+html.forlabs-theme-cyberpunk.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item.active {
+  color: #09090d !important;
+  font-weight: 700 !important;
+  background-color: #fcee0a !important;
+  box-shadow: none !important;
+}
+
+html.forlabs-theme-cyberpunk[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group.fl-has-slider > .btn.active,
+html.forlabs-theme-cyberpunk.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container.fl-has-slider > .lm-tab-item.active {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #09090d !important;
+}
+
+/* Subjects Table Headers & Rows */
+html.forlabs-theme-cyberpunk .lm-grid > .table > thead > tr > th {
+  color: #ff3c41 !important;
+  border-bottom: 1px solid rgba(255, 60, 65, 0.45) !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.06em !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-grid > .table > tbody > tr > td {
+  border-color: rgba(255, 60, 65, 0.18) !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-grid > .table > tbody > tr:hover > td {
+  background-color: rgba(0, 240, 255, 0.05) !important;
+}
+
+/* ==========================================================================
+   10. Exams, Tests, Chat Dialogs, Notifications & Screenshot Tool
+   ========================================================================== */
+html.forlabs-theme-cyberpunk .lm-dialog-content .lm-dialog-header {
+  background-color: #140d1a !important;
+  background-image: linear-gradient(135deg, #fcee0a 0 7px, transparent 7.5px) !important;
+  background-repeat: no-repeat !important;
+  border-bottom: 1px solid rgba(255, 60, 65, 0.45) !important;
+  color: #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-dialog-content .lm-dialog-footer {
+  background-color: #0d0a11 !important;
+  background-image: linear-gradient(-45deg, #ff3c41 0 7px, transparent 7.5px) !important;
+  background-repeat: no-repeat !important;
+  border-top: 1px solid rgba(255, 60, 65, 0.35) !important;
+}
+
+html.forlabs-theme-cyberpunk table.table-bordered,
+html.forlabs-theme-cyberpunk.forlabs-rounded-interface table.table-bordered {
+  border: 1px solid rgba(255, 60, 65, 0.42) !important;
+  background-color: #130e19 !important;
+}
+
+html.forlabs-theme-cyberpunk table.table-bordered th,
+html.forlabs-theme-cyberpunk table.table-bordered td {
+  border-color: rgba(255, 60, 65, 0.28) !important;
+}
+
+html.forlabs-theme-cyberpunk .passing-item__question {
+  background: #130e19 !important;
+  border-color: rgba(255, 60, 65, 0.4) !important;
+  color: #ffffff !important;
+}
+
+html.forlabs-theme-cyberpunk .passing-item__sample,
+html.forlabs-theme-cyberpunk .passing-item__image {
+  background: #110c17 !important;
+  border-color: rgba(255, 60, 65, 0.35) !important;
+}
+
+html.forlabs-theme-cyberpunk .passing-item__answer {
+  background: #0c0910 !important;
+  border-color: rgba(255, 60, 65, 0.4) !important;
+}
+
+html.forlabs-theme-cyberpunk .passing-item__answer .answer-items .answer-item {
+  background: #150f1d !important;
+  border: 1px solid rgba(255, 60, 65, 0.3) !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%) !important;
+  transition: border-color 0.14s ease, background-color 0.14s ease !important;
+}
+
+html.forlabs-theme-cyberpunk .passing-item__answer .answer-items .answer-item:hover {
+  border-color: #00f0ff !important;
+  background: #1a1224 !important;
+}
+
+html.forlabs-theme-cyberpunk .passing-item__answer .answer-items .answer-item.selected {
+  background: rgba(0, 240, 255, 0.13) !important;
+  border-color: #00f0ff !important;
+  box-shadow: inset 3px 0 0 0 #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk .passing-boxes .passing-box {
+  border-radius: 0 !important;
+  border-color: rgba(255, 60, 65, 0.45) !important;
+}
+
+html.forlabs-theme-cyberpunk .passing-boxes .passing-box.filled {
+  background: #ff3c41 !important;
+  border-color: #ff3c41 !important;
+}
+
+html.forlabs-theme-cyberpunk .passing-boxes .passing-box.current {
+  border-color: #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk .passing-boxes .passing-box.current:before {
+  background: #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-dialog-exam .progress {
+  background: #1e1320 !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-dialog-exam .progress-bar:not(.progress-bar-warning):not(.progress-bar-danger):not(.progress-bar-success) {
+  background: linear-gradient(90deg, #ff3c41, #fcee0a) !important;
+}
+
+/* Task Chat Bubbles (CP2077 Holo-Call / SMS Feed) */
+html.forlabs-theme-cyberpunk .task-responses .task-response {
+  background: #16101e !important;
+  border: 1px solid rgba(255, 60, 65, 0.3) !important;
+  border-left: 3px solid #00f0ff !important;
+}
+
+html.forlabs-theme-cyberpunk .task-responses .task-response__user_own .task-response {
+  background: #1c141c !important;
+  border-color: rgba(252, 238, 10, 0.32) !important;
+  border-left: 3px solid #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk .task-responses .task-response__date {
+  background: #19101f !important;
+  border: 1px solid rgba(255, 60, 65, 0.42) !important;
+  color: #fcee0a !important;
+  font-family: "CP2077 Display", sans-serif !important;
+}
+
+/* Notifications Bell & Panel */
+html.forlabs-theme-cyberpunk .fl-bell-dot {
+  background-color: #fcee0a !important;
+  box-shadow: 0 0 0 2px #0d0a11, 0 0 8px rgba(252, 238, 10, 0.7) !important;
+}
+
+html.forlabs-theme-cyberpunk .fl-notif-header {
+  border-bottom-color: rgba(255, 60, 65, 0.38) !important;
+}
+
+html.forlabs-theme-cyberpunk .fl-notif-title {
+  color: #fcee0a !important;
+  text-transform: uppercase !important;
+}
+
+html.forlabs-theme-cyberpunk .fl-notif-item:hover {
+  background: rgba(0, 240, 255, 0.1) !important;
+  border-color: #00f0ff !important;
+}
+
+/* Schedule Customizer Mini-Buttons & Popover */
+html.forlabs-theme-cyberpunk .fl-sc-btn:not(.fl-sc-hidden .fl-sc-btn) {
+  border-radius: 0 !important;
+  background: #16101c !important;
+  border-color: rgba(255, 60, 65, 0.48) !important;
+  color: #cfc4d6 !important;
+}
+
+html.forlabs-theme-cyberpunk .fl-sc-btn:not(.fl-sc-hidden .fl-sc-btn):hover {
+  background: #fcee0a !important;
+  border-color: #fcee0a !important;
+  color: #09090d !important;
+}
+
+/* Test Screenshot Tool Integration */
+html.forlabs-theme-cyberpunk .fl-ts-capture-btn.is-success {
+  border-color: #00f0ff !important;
+  color: #00f0ff !important;
+}
+
+html.forlabs-theme-cyberpunk .fl-ts-toast-btn-primary {
+  background-color: #fcee0a !important;
+  border-color: #fcee0a !important;
+  color: #09090d !important;
+  font-weight: 700 !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%) !important;
+}
+
+/* ==========================================================================
+   11. Custom Scrollbar & Loading Bar (Razor Angular Cyberpunk Telemetry)
+   ========================================================================== */
+html.forlabs-theme-cyberpunk.forlabs-custom-scrollbar::-webkit-scrollbar-thumb,
+html.forlabs-theme-cyberpunk.forlabs-custom-scrollbar *::-webkit-scrollbar-thumb {
+  background-color: #ff3c41 !important;
+  border-radius: 0 !important;
+}
+
+html.forlabs-theme-cyberpunk.forlabs-custom-scrollbar::-webkit-scrollbar-thumb:hover,
+html.forlabs-theme-cyberpunk.forlabs-custom-scrollbar *::-webkit-scrollbar-thumb:hover {
+  background-color: #fcee0a !important;
+}
+
+html.forlabs-theme-cyberpunk #loading-bar .bar {
+  background: linear-gradient(90deg, #ff3c41, #fcee0a, #00f0ff) !important;
+}
+
+/* ==========================================================================
+   12. Login Screen (.lm-login) & Landing Page (/)
+   ========================================================================== */
+html.forlabs-theme-cyberpunk .lm-login {
+  background:
+    radial-gradient(ellipse 75% 50% at 50% 0%, rgba(255, 60, 65, 0.22), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 95%, rgba(0, 240, 255, 0.12), transparent 65%),
+    #09090d !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-login .lm-login-container {
+  background: transparent !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-login-modal .lm-login-modal-content {
+  background-color: #100c14 !important;
+  background-image:
+    linear-gradient(135deg, #fcee0a 0 8px, transparent 8.5px),
+    linear-gradient(-45deg, #ff3c41 0 8px, transparent 8.5px) !important;
+  background-repeat: no-repeat !important;
+  border: 1px solid #ff3c41 !important;
+  border-top: 3px solid #fcee0a !important;
+  border-radius: 0 !important;
+  color: #e7e1ea !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-login-modal .lm-login-modal-header {
+  background: #0c0910 !important;
+  border-bottom: 1px solid rgba(255, 60, 65, 0.45) !important;
+}
+
+html.forlabs-theme-cyberpunk .lm-login-modal .fl-login-actions {
+  background: #0b080f !important;
+  border-top: 1px solid rgba(255, 60, 65, 0.35) !important;
+}
+
+/* Landing Page */
+html.forlabs-theme-cyberpunk.forlabs-landing-page body,
+html.forlabs-theme-cyberpunk body.forlabs-landing-body,
+html.forlabs-theme-cyberpunk body:has(.bg-pale) {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 60, 65, 0.25), transparent 65%),
+    radial-gradient(ellipse 65% 45% at 50% 100%, rgba(0, 240, 255, 0.14), transparent 65%),
+    linear-gradient(rgba(255, 60, 65, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 60, 65, 0.04) 1px, transparent 1px),
+    #09090d !important;
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px, 100% 100% !important;
+}
+
+html.forlabs-theme-cyberpunk .bg-pale .nav .links > a,
+html.forlabs-theme-cyberpunk.forlabs-landing-page .nav .links > a {
+  padding: 8px 18px !important;
+  background: rgba(16, 12, 20, 0.85) !important;
+  border: 1px solid #ff3c41 !important;
+  color: #fcee0a !important;
+  font-family: "CP2077 Display", sans-serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  text-decoration: none !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%) !important;
+}
+
+html.forlabs-theme-cyberpunk .bg-pale .nav .links > a:hover,
+html.forlabs-theme-cyberpunk.forlabs-landing-page .nav .links > a:hover {
+  background: #fcee0a !important;
+  border-color: #fcee0a !important;
+  color: #09090d !important;
+  text-decoration: none !important;
+}

@@ -262,60 +262,6 @@ html.forlabs-rounded-interface.forlabs-ui-fixes .test-item {
   overflow: hidden !important;
 }
 
-/* Course Curriculum Test Window ("Тест программы курса"):
-   - Outer question card (.passing-item) holds the 16px corner radius
-   - Inner question and answer sections seamlessly conform to card boundaries
-   - Concentric 8-10px inner answer choices and code samples (R_inner = R_outer - padding) */
-html.forlabs-rounded-interface .passing-item__question,
-html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__question {
-  border-top-left-radius: 16px !important;
-  border-top-right-radius: 16px !important;
-}
-
-html.forlabs-rounded-interface .passing-item__answer,
-html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer {
-  border-bottom-left-radius: 16px !important;
-  border-bottom-right-radius: 16px !important;
-}
-
-html.forlabs-rounded-interface .passing-item__sample pre,
-html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__sample pre {
-  border-radius: 8px !important;
-}
-
-html.forlabs-rounded-interface .answer-items,
-html.forlabs-rounded-interface.forlabs-ui-fixes .answer-items {
-  border-radius: 10px !important;
-  overflow: hidden !important;
-}
-
-html.forlabs-rounded-interface .answer-item,
-html.forlabs-rounded-interface.forlabs-ui-fixes .answer-item {
-  border-radius: 8px !important;
-  margin-bottom: 4px !important;
-}
-
-html.forlabs-rounded-interface .passing-item__answer input.form-control,
-html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer input.form-control {
-  border-radius: 9999px !important;
-}
-
-html.forlabs-rounded-interface .passing-box,
-html.forlabs-rounded-interface.forlabs-ui-fixes .passing-box {
-  border-radius: 3px !important;
-}
-
-html.forlabs-rounded-interface .lm-dialog-exam .progress,
-html.forlabs-rounded-interface.forlabs-ui-fixes .lm-dialog-exam .progress {
-  border-radius: 9999px !important;
-  overflow: hidden !important;
-}
-
-html.forlabs-rounded-interface .lm-dialog-exam .progress-bar,
-html.forlabs-rounded-interface.forlabs-ui-fixes .lm-dialog-exam .progress-bar {
-  border-radius: 9999px !important;
-}
-
 html.forlabs-rounded-interface .lm-details > :first-child,
 html.forlabs-rounded-interface.forlabs-ui-fixes .lm-details > :first-child {
   border-top-left-radius: 16px !important;
@@ -328,13 +274,14 @@ html.forlabs-rounded-interface.forlabs-ui-fixes .lm-details > :last-child {
   border-bottom-right-radius: 16px !important;
 }
 
-/* Schedule Grid Outer Corners ("Расписание") */
+/* Schedule Grid Outer Corners ("Расписание")
+   Uses overflow: clip instead of overflow: hidden so position: sticky on weekday headers stays 100% functional! */
 html.forlabs-rounded-interface .schedule-grid,
 html.forlabs-rounded-interface.forlabs-ui-fixes .schedule-grid,
 html.forlabs-rounded-interface .schedule-grid .table,
 html.forlabs-rounded-interface.forlabs-ui-fixes .schedule-grid .table {
   border-radius: 16px !important;
-  overflow: hidden !important;
+  overflow: clip !important;
 }
 
 /* Profile Cards ("Пользователь", "Расписание звонков") & General Cards */
@@ -389,34 +336,24 @@ html.forlabs-rounded-interface.forlabs-ui-fixes .panel {
   overflow: hidden !important;
 }
 
-/* Tables inside container cards (.lm-index, .lm-grid):
-   Strictly conform to the concentric inner/outer radius principle (R_inner = R_outer - padding).
-   Since the table sits flush against the outer container edges, the container's overflow: hidden
-   smoothly and cleanly clips the header and footer corners.
-   The table headers (th) and rows (tr/td) must NOT have independent internal rounded corners,
-   which prevents corner gaps and disconnected floating capsule headers. */
-html.forlabs-rounded-interface .lm-index .table,
-html.forlabs-rounded-interface.forlabs-ui-fixes .lm-index .table,
-html.forlabs-rounded-interface .lm-grid .table,
-html.forlabs-rounded-interface.forlabs-ui-fixes .lm-grid .table,
-html.forlabs-rounded-interface .table {
+/* Flush full-width data grid tables directly inside .lm-grid:
+   The outer .lm-grid holds the 16px corner radius and clips content cleanly,
+   so flush grid tables do not get independent corner gaps. */
+html.forlabs-rounded-interface .lm-grid > .table:not(.table-bordered),
+html.forlabs-rounded-interface.forlabs-ui-fixes .lm-grid > .table:not(.table-bordered) {
   border-collapse: collapse !important;
   border-spacing: 0 !important;
   border-radius: 0 !important;
 }
 
-html.forlabs-rounded-interface .table > thead > tr > th,
-html.forlabs-rounded-interface.forlabs-ui-fixes .table > thead > tr > th,
-html.forlabs-rounded-interface .table > tbody > tr > td,
-html.forlabs-rounded-interface.forlabs-ui-fixes .table > tbody > tr > td,
-html.forlabs-rounded-interface .table > tfoot > tr > th,
-html.forlabs-rounded-interface.forlabs-ui-fixes .table > tfoot > tr > th,
-html.forlabs-rounded-interface .table > tfoot > tr > td,
-html.forlabs-rounded-interface.forlabs-ui-fixes .table > tfoot > tr > td,
-html.forlabs-rounded-interface .table-bordered > thead > tr > th,
-html.forlabs-rounded-interface.forlabs-ui-fixes .table-bordered > thead > tr > th,
-html.forlabs-rounded-interface .table-bordered > tbody > tr > td,
-html.forlabs-rounded-interface.forlabs-ui-fixes .table-bordered > tbody > tr > td {
+html.forlabs-rounded-interface .lm-grid > .table:not(.table-bordered) > thead > tr > th,
+html.forlabs-rounded-interface.forlabs-ui-fixes .lm-grid > .table:not(.table-bordered) > thead > tr > th,
+html.forlabs-rounded-interface .lm-grid > .table:not(.table-bordered) > tbody > tr > td,
+html.forlabs-rounded-interface.forlabs-ui-fixes .lm-grid > .table:not(.table-bordered) > tbody > tr > td,
+html.forlabs-rounded-interface .lm-grid > .table:not(.table-bordered) > tfoot > tr > th,
+html.forlabs-rounded-interface.forlabs-ui-fixes .lm-grid > .table:not(.table-bordered) > tfoot > tr > th,
+html.forlabs-rounded-interface .lm-grid > .table:not(.table-bordered) > tfoot > tr > td,
+html.forlabs-rounded-interface.forlabs-ui-fixes .lm-grid > .table:not(.table-bordered) > tfoot > tr > td {
   border-radius: 0 !important;
 }
 
@@ -448,12 +385,90 @@ html.forlabs-dark-theme.forlabs-rounded-interface.forlabs-ui-fixes .lm-grid tabl
   background-color: var(--fl-bg-hover) !important;
 }
 
-/* Standalone tables (outside .lm-index / .lm-grid): self-contained rounded card */
-html.forlabs-rounded-interface .table-bordered:not(.lm-index .table):not(.lm-grid .table) {
+/* Bordered & Inset Content Tables (Task metadata "Тема задания / Срок дедлайна",
+   chapters, rich-text descriptions, markdown tables, dialogs, standalone tables):
+   Uses border-collapse: separate + clean single-line internal dividers so border-radius
+   actually renders smoothly and concentrically (10px inside 16px .lm-index cards). */
+html.forlabs-rounded-interface table.table-bordered,
+html.forlabs-rounded-interface.forlabs-ui-fixes table.table-bordered,
+html.forlabs-rounded-interface .lm-details-value table:not(.lm-grid > table),
+html.forlabs-rounded-interface.forlabs-ui-fixes .lm-details-value table:not(.lm-grid > table),
+html.forlabs-rounded-interface [ng-bind-html] table,
+html.forlabs-rounded-interface.forlabs-ui-fixes [ng-bind-html] table {
   border-collapse: separate !important;
   border-spacing: 0 !important;
-  border-radius: 16px !important;
+  border-radius: 10px !important;
   overflow: hidden !important;
+}
+
+html.forlabs-rounded-interface table.table-bordered > thead > tr > th,
+html.forlabs-rounded-interface table.table-bordered > thead > tr > td,
+html.forlabs-rounded-interface table.table-bordered > tbody > tr > th,
+html.forlabs-rounded-interface table.table-bordered > tbody > tr > td,
+html.forlabs-rounded-interface table.table-bordered > tfoot > tr > th,
+html.forlabs-rounded-interface table.table-bordered > tfoot > tr > td,
+html.forlabs-rounded-interface .lm-details-value table:not(.lm-grid > table) th,
+html.forlabs-rounded-interface .lm-details-value table:not(.lm-grid > table) td,
+html.forlabs-rounded-interface [ng-bind-html] table th,
+html.forlabs-rounded-interface [ng-bind-html] table td {
+  border-top-width: 0 !important;
+  border-left-width: 0 !important;
+  border-radius: 0 !important;
+}
+
+html.forlabs-rounded-interface table.table-bordered > thead > tr > :last-child,
+html.forlabs-rounded-interface table.table-bordered > tbody > tr > :last-child,
+html.forlabs-rounded-interface table.table-bordered > tfoot > tr > :last-child,
+html.forlabs-rounded-interface .lm-details-value table:not(.lm-grid > table) tr > :last-child,
+html.forlabs-rounded-interface [ng-bind-html] table tr > :last-child {
+  border-right-width: 0 !important;
+}
+
+html.forlabs-rounded-interface table.table-bordered > thead:last-child > tr:last-child > th,
+html.forlabs-rounded-interface table.table-bordered > thead:last-child > tr:last-child > td,
+html.forlabs-rounded-interface table.table-bordered > tbody:last-child > tr:last-child > th,
+html.forlabs-rounded-interface table.table-bordered > tbody:last-child > tr:last-child > td,
+html.forlabs-rounded-interface table.table-bordered > tfoot:last-child > tr:last-child > th,
+html.forlabs-rounded-interface table.table-bordered > tfoot:last-child > tr:last-child > td,
+html.forlabs-rounded-interface .lm-details-value table:not(.lm-grid > table) > tbody:last-child > tr:last-child > th,
+html.forlabs-rounded-interface .lm-details-value table:not(.lm-grid > table) > tbody:last-child > tr:last-child > td,
+html.forlabs-rounded-interface [ng-bind-html] table > tbody:last-child > tr:last-child > th,
+html.forlabs-rounded-interface [ng-bind-html] table > tbody:last-child > tr:last-child > td {
+  border-bottom-width: 0 !important;
+}
+
+/* Corner cell radii so tinted cell backgrounds follow the 10px table curve cleanly */
+html.forlabs-rounded-interface table.table-bordered > :first-child > tr:first-child > :first-child,
+html.forlabs-rounded-interface [ng-bind-html] table > :first-child > tr:first-child > :first-child {
+  border-top-left-radius: 9px !important;
+}
+
+html.forlabs-rounded-interface table.table-bordered > :first-child > tr:first-child > :last-child,
+html.forlabs-rounded-interface [ng-bind-html] table > :first-child > tr:first-child > :last-child {
+  border-top-right-radius: 9px !important;
+}
+
+html.forlabs-rounded-interface table.table-bordered > :last-child > tr:last-child > :first-child,
+html.forlabs-rounded-interface [ng-bind-html] table > :last-child > tr:last-child > :first-child {
+  border-bottom-left-radius: 9px !important;
+}
+
+html.forlabs-rounded-interface table.table-bordered > :last-child > tr:last-child > :last-child,
+html.forlabs-rounded-interface [ng-bind-html] table > :last-child > tr:last-child > :last-child {
+  border-bottom-right-radius: 9px !important;
+}
+
+/* Code blocks, inline code & thumbnails across tasks, chapters & posts */
+html.forlabs-rounded-interface pre,
+html.forlabs-rounded-interface.forlabs-ui-fixes pre,
+html.forlabs-rounded-interface .thumbnail,
+html.forlabs-rounded-interface.forlabs-ui-fixes .thumbnail {
+  border-radius: 10px !important;
+}
+
+html.forlabs-rounded-interface code:not(pre code),
+html.forlabs-rounded-interface.forlabs-ui-fixes code:not(pre code) {
+  border-radius: 5px !important;
 }
 
 /* Alerts, Notifications & Score/Rating Banners ("Итоговый рейтинг: ... баллов", warning/success alerts) */
@@ -521,15 +536,30 @@ html.forlabs-rounded-interface.forlabs-ui-fixes .list-group-item:last-child {
    3. Modal Dialogs, Chat Messages & Task Responses
    ========================================================================== */
 
-/* Modal Dialog Window & Backdrops */
+/* Modal Dialog Window & Backdrops
+   CRITICAL: Never apply overflow: hidden on outer .lm-dialog!
+   .lm-dialog wraps .lm-dialog-content; overflow: hidden on .lm-dialog clips the
+   drop-shadow of .lm-dialog-content into a hard-edged gray bar! */
+html.forlabs-rounded-interface .lm-dialog,
+html.forlabs-rounded-interface.forlabs-ui-fixes .lm-dialog {
+  overflow: visible !important;
+  border-radius: 0 !important;
+}
+
 html.forlabs-rounded-interface .modal-content,
 html.forlabs-rounded-interface.forlabs-ui-fixes .modal-content,
-html.forlabs-rounded-interface .lm-dialog,
-html.forlabs-rounded-interface.forlabs-ui-fixes .lm-dialog,
 html.forlabs-rounded-interface .lm-dialog-content,
 html.forlabs-rounded-interface.forlabs-ui-fixes .lm-dialog-content {
   border-radius: 16px !important;
   overflow: hidden !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22), 0 4px 16px rgba(0, 0, 0, 0.10) !important;
+}
+
+html.forlabs-dark-theme.forlabs-rounded-interface .modal-content,
+html.forlabs-dark-theme.forlabs-rounded-interface.forlabs-ui-fixes .modal-content,
+html.forlabs-dark-theme.forlabs-rounded-interface .lm-dialog-content,
+html.forlabs-dark-theme.forlabs-rounded-interface.forlabs-ui-fixes .lm-dialog-content {
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.52), 0 6px 18px rgba(0, 0, 0, 0.30) !important;
 }
 
 /* Message Input Textarea & Multiline Form Controls */
@@ -665,4 +695,314 @@ html.forlabs-rounded-interface.forlabs-ui-fixes .lm-dialog-chat .lm-dialog-foote
 html.forlabs-rounded-interface .lm-dialog-footer textarea,
 html.forlabs-rounded-interface.forlabs-ui-fixes .lm-dialog-footer textarea {
   border-radius: 14px !important;
+}
+
+/* ==========================================================================
+   7. Exams & Course Program Tests (.passing-item, .answer-item, .passing-boxes)
+   Harmonious rounded geometry across all 8 question types, progress bar & blocks
+   ========================================================================== */
+html.forlabs-rounded-interface .passing-item,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+}
+
+html.forlabs-rounded-interface .passing-item__question,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__question {
+  border-top-left-radius: 16px !important;
+  border-top-right-radius: 16px !important;
+}
+
+html.forlabs-rounded-interface .passing-item__answer,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer {
+  border-bottom-left-radius: 16px !important;
+  border-bottom-right-radius: 16px !important;
+}
+
+html.forlabs-rounded-interface .passing-item__answer .answer-items,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer .answer-items {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+}
+
+html.forlabs-rounded-interface .passing-item__answer .answer-items > div[ng-sortable],
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer .answer-items > div[ng-sortable] {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+}
+
+html.forlabs-rounded-interface .passing-item__answer .answer-items .answer-item,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer .answer-items .answer-item,
+html.forlabs-rounded-interface .passing-item__answer .answer-items .answer-item:first-child,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer .answer-items .answer-item:first-child,
+html.forlabs-rounded-interface .passing-item__answer .answer-items .answer-item:last-child,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer .answer-items .answer-item:last-child {
+  border-radius: 12px !important;
+  margin-bottom: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Matching question row padding & clean rounded select (instead of awkward huge pill) */
+html.forlabs-rounded-interface .passing-item__answer .answer-items .answer-item > .row,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer .answer-items .answer-item > .row {
+  display: flex !important;
+  align-items: center !important;
+  padding: 5px 8px !important;
+  margin: 0 !important;
+}
+
+html.forlabs-rounded-interface .passing-item__answer select.form-control,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer select.form-control,
+html.forlabs-rounded-interface .passing-item__answer input.form-control,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer input.form-control {
+  border-radius: 10px !important;
+}
+
+html.forlabs-rounded-interface .passing-item__answer .input-group-addon.sort-handle,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer .input-group-addon.sort-handle {
+  border-radius: 10px 0 0 10px !important;
+}
+
+html.forlabs-rounded-interface .passing-item__answer .form-control-auto,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__answer .form-control-auto,
+html.forlabs-rounded-interface .CodeMirror,
+html.forlabs-rounded-interface.forlabs-ui-fixes .CodeMirror,
+html.forlabs-rounded-interface .passing-item__sample pre,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__sample pre,
+html.forlabs-rounded-interface .passing-item__result,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-item__result,
+html.forlabs-rounded-interface .alert,
+html.forlabs-rounded-interface.forlabs-ui-fixes .alert {
+  border-radius: 12px !important;
+}
+
+/* Question progress boxes & timer progress bar */
+html.forlabs-rounded-interface .passing-boxes .passing-box,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-boxes .passing-box {
+  border-radius: 4px !important;
+}
+
+html.forlabs-rounded-interface .passing-boxes .passing-box.current:before,
+html.forlabs-rounded-interface.forlabs-ui-fixes .passing-boxes .passing-box.current:before {
+  border-radius: 2px !important;
+}
+
+html.forlabs-rounded-interface .lm-dialog-exam .progress,
+html.forlabs-rounded-interface.forlabs-ui-fixes .lm-dialog-exam .progress,
+html.forlabs-rounded-interface .lm-dialog-exam .progress-bar,
+html.forlabs-rounded-interface.forlabs-ui-fixes .lm-dialog-exam .progress-bar {
+  border-radius: 9999px !important;
+  height: 5px !important;
+  overflow: hidden !important;
+}
+
+/* Course Program chapter block buttons */
+html.forlabs-rounded-interface .fl-blocks__list > li > .btn,
+html.forlabs-rounded-interface.forlabs-ui-fixes .fl-blocks__list > li > .btn {
+  border-radius: 10px !important;
+}
+
+/* ==========================================================================
+   8. Cohesive Rounded Sidebar Menu & Header Navigation
+   Replaces sharp edge-to-edge sidebar rectangles & divider lines with sleek
+   inset rounded pills, centered collapsed tiles, and clean vertical spacing.
+   ========================================================================== */
+
+/* 8A. Original Sidebar (Expanded & Desktop-Collapsed) */
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list,
+html.forlabs-rounded-interface.forlabs-ui-fixes:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list {
+  padding: 10px 10px !important;
+}
+
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item,
+html.forlabs-rounded-interface.forlabs-ui-fixes:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item {
+  width: auto !important;
+  border-bottom: none !important;
+  margin-bottom: 6px !important;
+}
+
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-rounded-interface.forlabs-ui-fixes:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 42px !important;
+  border-radius: 12px !important;
+  padding: 10px 14px 10px 48px !important;
+  transition: background-color 0.16s ease, color 0.16s ease !important;
+}
+
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon {
+  position: absolute !important;
+  left: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 22px !important;
+  height: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a,
+html.forlabs-rounded-interface.forlabs-ui-fixes:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a {
+  background: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Inset Rounded Submenu Group */
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.with-sub-menu .lm-menu-sub-list {
+  border-radius: 12px !important;
+  margin: 6px 0 6px 0 !important;
+  padding: 5px !important;
+  overflow: hidden !important;
+}
+
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.with-sub-menu .lm-menu-sub-list .lm-menu-sub-list-item,
+html.forlabs-rounded-interface.forlabs-ui-fixes:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.with-sub-menu .lm-menu-sub-list .lm-menu-sub-list-item {
+  border-bottom: none !important;
+  margin-bottom: 4px !important;
+}
+
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.with-sub-menu .lm-menu-sub-list .lm-menu-sub-list-item:last-child {
+  margin-bottom: 0 !important;
+}
+
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.with-sub-menu .lm-menu-sub-list .lm-menu-sub-list-item > a,
+html.forlabs-rounded-interface.forlabs-ui-fixes:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.with-sub-menu .lm-menu-sub-list .lm-menu-sub-list-item > a {
+  position: relative !important;
+  border-radius: 9px !important;
+  padding: 8px 12px 8px 40px !important;
+}
+
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.with-sub-menu .lm-menu-sub-list .lm-menu-sub-list-item.active > a {
+  background: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Desktop-Collapsed Native Sidebar (50px icon rail, exact centered 40x40 tiles) */
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel.lm-menu-desktop-collapsed .lm-menu .lm-menu-inner .lm-menu-list {
+  padding: 8px 5px !important;
+}
+
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel.lm-menu-desktop-collapsed .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a {
+  width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html.forlabs-rounded-interface:not(.forlabs-menu-compact):not(.forlabs-menu-header) .lm-panel.lm-menu-desktop-collapsed .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+/* 8B. Compact Hover-Expand Sidebar (Exact 5px/40px/5px Centered Tiles -> 240px Pills) */
+html.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list {
+  padding: 8px 0 !important;
+}
+
+html.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item,
+html.forlabs-rounded-interface.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item {
+  border-bottom: none !important;
+  width: 100% !important;
+  height: 42px !important;
+  margin-bottom: 6px !important;
+}
+
+/* position: relative anchors the 40px icon strictly inside the 40px pill (center x = 5 + 20 = 25px = dead center of 50px rail!)
+   padding: 0 when collapsed prevents box-sizing from expanding width past 40px! */
+html.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-rounded-interface.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 42px !important;
+  line-height: 42px !important;
+  margin: 0 5px !important;
+  width: 40px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 11px !important;
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1), padding 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.16s ease !important;
+}
+
+html.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu:hover,
+html.forlabs-rounded-interface.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu:hover {
+  border-top-right-radius: 16px !important;
+  border-bottom-right-radius: 16px !important;
+}
+
+html.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu:hover .lm-menu-inner .lm-menu-list .lm-menu-list-item > a,
+html.forlabs-rounded-interface.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu:hover .lm-menu-inner .lm-menu-list .lm-menu-list-item > a {
+  width: 240px !important;
+  padding: 0 14px 0 48px !important;
+}
+
+html.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 40px !important;
+  height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: left 0.22s ease !important;
+}
+
+html.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu:hover .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon {
+  left: 3px !important;
+}
+
+html.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a .lm-menu-list-item-icon img {
+  max-width: 19px !important;
+  max-height: 19px !important;
+}
+
+html.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item > a:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+}
+
+html.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.active > a {
+  background: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14) !important;
+}
+
+html.forlabs-rounded-interface.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.with-sub-menu .lm-menu-sub-list .lm-menu-sub-list-item > a,
+html.forlabs-rounded-interface.forlabs-ui-fixes.forlabs-menu-compact .lm-panel .lm-menu .lm-menu-inner .lm-menu-list .lm-menu-list-item.with-sub-menu .lm-menu-sub-list .lm-menu-sub-list-item > a {
+  margin: 3px 6px !important;
+  border-radius: 9px !important;
+}
+
+/* 8C. Header Navigation Style 3 */
+html.forlabs-rounded-interface.forlabs-menu-header .lm-panel .lm-container .lm-container-header .lm-control-bar .lm-control-bar-item,
+html.forlabs-rounded-interface.forlabs-menu-header .forlabs-section-btn {
+  width: 38px !important;
+  height: 38px !important;
+  line-height: 38px !important;
+  margin: 0 3px !important;
+  border-radius: 12px !important;
+}
+
+html.forlabs-rounded-interface.forlabs-menu-header .forlabs-header-dropdown {
+  border-radius: 14px !important;
+  padding: 6px !important;
+  overflow: hidden !important;
+}
+
+html.forlabs-rounded-interface.forlabs-menu-header .forlabs-header-dropdown-item {
+  border-radius: 9px !important;
 }

@@ -402,8 +402,89 @@ html.forlabs-ui-fixes .alert-success,
 html.forlabs-ui-fixes .alert-info,
 html.forlabs-ui-fixes .alert-warning,
 html.forlabs-ui-fixes .alert-danger,
-html.forlabs-ui-fixes .well {
+html.forlabs-ui-fixes .well,
+html.forlabs-ui-fixes .passing-item__question,
+html.forlabs-ui-fixes .passing-item__answer,
+html.forlabs-ui-fixes .passing-item__answer .answer-items .answer-item,
+html.forlabs-ui-fixes .passing-item__answer .answer-items .answer-item:first-child,
+html.forlabs-ui-fixes .passing-item__answer .answer-items .answer-item:last-child,
+html.forlabs-ui-fixes .passing-item__result,
+html.forlabs-ui-fixes .passing-boxes .passing-box,
+html.forlabs-ui-fixes .passing-item__answer select.form-control,
+html.forlabs-ui-fixes .passing-item__answer input.form-control,
+html.forlabs-ui-fixes .passing-item__answer .sort-handle,
+html.forlabs-ui-fixes .fl-blocks__list > li > .btn {
   border-radius: 0 !important;
+}
+
+/* Clean vertical alignment for matching rows inside exams & tests */
+html.forlabs-ui-fixes .passing-item__answer .answer-items .answer-item > .row {
+  display: flex !important;
+  align-items: center !important;
+  padding: 4px 6px !important;
+  margin: 0 !important;
+}
+
+/* Soft natural shadow on all modal dialogs (chat, tests, exams) with zero outer clipping */
+html.forlabs-ui-fixes .lm-dialog {
+  overflow: visible !important;
+}
+
+html.forlabs-ui-fixes:not(.forlabs-dark-theme) .lm-dialog .lm-dialog-content,
+html.forlabs-ui-fixes:not(.forlabs-dark-theme) .lm-dialog-content {
+  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.20), 0 4px 14px rgba(0, 0, 0, 0.10) !important;
+}
+
+/* ==========================================================================
+   6. Header & Schedule Weekday Plates Color Unification
+   Matches the top site header (.lm-container-header & .lm-control-bar)
+   1-to-1 with the schedule weekday header plates across ALL themes,
+   dark/light modes, custom palettes, and schedule styles.
+   ========================================================================== */
+
+/* A. Classic Schedule Style (default): weekday plates are #efefef (light) / var(--fl-bg-hover) (dark) */
+html.forlabs-ui-fixes:not(.forlabs-dark-theme):not([class*="forlabs-sched-style-"]) .lm-panel .lm-container .lm-container-header,
+html.forlabs-ui-fixes:not(.forlabs-dark-theme).forlabs-sched-style-default .lm-panel .lm-container .lm-container-header,
+html.forlabs-ui-fixes:not(.forlabs-dark-theme):not([class*="forlabs-sched-style-"]) .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-ui-fixes:not(.forlabs-dark-theme).forlabs-sched-style-default .lm-panel .lm-container .lm-container-header .lm-control-bar {
+  background: #efefef !important;
+  background-color: #efefef !important;
+}
+
+html.forlabs-ui-fixes.forlabs-dark-theme:not([class*="forlabs-sched-style-"]) .lm-panel .lm-container .lm-container-header,
+html.forlabs-ui-fixes.forlabs-dark-theme.forlabs-sched-style-default .lm-panel .lm-container .lm-container-header,
+html.forlabs-ui-fixes.forlabs-dark-theme:not([class*="forlabs-sched-style-"]) .lm-panel .lm-container .lm-container-header .lm-control-bar,
+html.forlabs-ui-fixes.forlabs-dark-theme.forlabs-sched-style-default .lm-panel .lm-container .lm-container-header .lm-control-bar {
+  background: var(--fl-bg-hover) !important;
+  background-color: var(--fl-bg-hover) !important;
+}
+
+html.forlabs-ui-fixes.forlabs-dark-theme:not([class*="forlabs-sched-style-"]) .lm-panel .lm-container .lm-container-header,
+html.forlabs-ui-fixes.forlabs-dark-theme.forlabs-sched-style-default .lm-panel .lm-container .lm-container-header {
+  --fl-bg-header: var(--fl-bg-hover);
+}
+
+/* B. Card / Bento / Minimal Schedule Styles: weekday plates are #ffffff (light) / var(--fl-bg-card) (dark) */
+html.forlabs-ui-fixes:not(.forlabs-dark-theme)[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-panel .lm-container .lm-container-header,
+html.forlabs-ui-fixes:not(.forlabs-dark-theme)[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-panel .lm-container .lm-container-header .lm-control-bar {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+html.forlabs-ui-fixes.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-panel .lm-container .lm-container-header,
+html.forlabs-ui-fixes.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-panel .lm-container .lm-container-header .lm-control-bar {
+  background: var(--fl-bg-card) !important;
+  background-color: var(--fl-bg-card) !important;
+}
+
+html.forlabs-ui-fixes.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-panel .lm-container .lm-container-header {
+  --fl-bg-header: var(--fl-bg-card);
+}
+
+/* Keep control bar transparent in Style 3 (Header Navigation) so unified header background shows cleanly */
+html.forlabs-ui-fixes.forlabs-menu-header .lm-panel .lm-container .lm-container-header .lm-control-bar {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
 

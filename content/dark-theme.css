@@ -324,7 +324,7 @@ html.forlabs-dark-theme .lm-tab-item:hover {
 }
 
 html.forlabs-dark-theme .lm-tab-item.active {
-  color: #0f8dad !important;
+  color: var(--fl-theme-accent, #0f8dad) !important;
 }
 
 /* Classic Tabs (e.g. selected semester in Studies) */
@@ -387,7 +387,7 @@ html.forlabs-dark-theme .schedule-entry__study-name a {
 }
 
 html.forlabs-dark-theme .schedule-entry__type {
-  color: #38bdf8 !important;
+  color: var(--fl-link, #38bdf8) !important;
 }
 
 html.forlabs-dark-theme .schedule-entry__lecturer-name {
@@ -493,14 +493,14 @@ html.forlabs-dark-theme .lm-details-value a,
 html.forlabs-dark-theme .lm-details-field-type-text-editor .lm-details-value a,
 html.forlabs-dark-theme [ng-bind-html] a,
 html.forlabs-dark-theme .lm-index section a {
-  color: #58a6ff !important;
+  color: var(--fl-link, #58a6ff) !important;
 }
 
 html.forlabs-dark-theme .lm-details-value a:hover,
 html.forlabs-dark-theme .lm-details-field-type-text-editor .lm-details-value a:hover,
 html.forlabs-dark-theme [ng-bind-html] a:hover,
 html.forlabs-dark-theme .lm-index section a:hover {
-  color: #79c0ff !important;
+  color: var(--fl-theme-accent-hover, #79c0ff) !important;
 }
 
 /* Blockquotes in assignments and chapters */
@@ -607,11 +607,11 @@ html.forlabs-dark-theme .list-group-item:hover {
 }
 
 html.forlabs-dark-theme .list-group-item a {
-  color: #58a6ff !important;
+  color: var(--fl-link, #58a6ff) !important;
 }
 
 html.forlabs-dark-theme .list-group-item a:hover {
-  color: #79c0ff !important;
+  color: var(--fl-theme-accent-hover, #79c0ff) !important;
 }
 
 html.forlabs-dark-theme .list-group-item b,
@@ -621,7 +621,7 @@ html.forlabs-dark-theme .list-group-item strong {
 
 html.forlabs-dark-theme .list-group-item .filename,
 html.forlabs-dark-theme .list-group-item .filename a {
-  color: #58a6ff !important;
+  color: var(--fl-link, #58a6ff) !important;
 }
 
 html.forlabs-dark-theme .list-group-item .filesize {
@@ -635,8 +635,8 @@ html.forlabs-dark-theme .list-group-item .text-muted {
 html.forlabs-dark-theme .list-group-item.active,
 html.forlabs-dark-theme .list-group-item.active:hover,
 html.forlabs-dark-theme .list-group-item.active:focus {
-  background-color: #0f8dad !important;
-  border-color: #0f8dad !important;
+  background-color: var(--fl-theme-accent, #0f8dad) !important;
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
   color: #ffffff !important;
 }
 
@@ -652,11 +652,18 @@ html.forlabs-dark-theme .list-group-item.active strong {
 html.forlabs-dark-theme .form-control,
 html.forlabs-dark-theme input[type="text"],
 html.forlabs-dark-theme input[type="password"],
+html.forlabs-dark-theme input[type="number"],
+html.forlabs-dark-theme input[type="email"],
 html.forlabs-dark-theme select,
 html.forlabs-dark-theme textarea {
   background-color: var(--fl-bg-page) !important;
   color: var(--fl-text-main) !important;
   border-color: var(--fl-border-grid) !important;
+}
+
+html.forlabs-dark-theme select option {
+  background-color: var(--fl-bg-card) !important;
+  color: var(--fl-text-main) !important;
 }
 
 html.forlabs-dark-theme .btn-default {
@@ -674,8 +681,8 @@ html.forlabs-dark-theme .btn-default:focus {
 
 html.forlabs-dark-theme .btn-default.active,
 html.forlabs-dark-theme .btn-group .btn.active {
-  background-color: #0f8dad !important;
-  border-color: #0f8dad !important;
+  background-color: var(--fl-theme-accent, #0f8dad) !important;
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
   color: #ffffff !important;
 }
 
@@ -698,12 +705,24 @@ html.forlabs-dark-theme .dropdown-menu {
   border-color: var(--fl-border-grid) !important;
 }
 
-/* Bright, legible text for dropdown items */
+/* Bright, legible text for dropdown items & remove native white row hover corners */
+html.forlabs-dark-theme .ui-select-choices-group,
+html.forlabs-dark-theme .ui-select-choices-row,
+html.forlabs-dark-theme .ui-select-choices-row:hover,
+html.forlabs-dark-theme .ui-select-choices-row.active,
+html.forlabs-dark-theme .ui-select-bootstrap .ui-select-choices-row,
+html.forlabs-dark-theme .ui-select-bootstrap .ui-select-choices-row:hover,
+html.forlabs-dark-theme .ui-select-bootstrap .ui-select-choices-row.active {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
 html.forlabs-dark-theme .ui-select-bootstrap .ui-select-choices-row > span,
 html.forlabs-dark-theme .ui-select-choices-row > span,
 html.forlabs-dark-theme .ui-select-choices-row > a,
 html.forlabs-dark-theme .dropdown-menu > li > a {
   color: var(--fl-text-main) !important;
+  background-color: transparent !important;
 }
 
 html.forlabs-dark-theme .ui-select-bootstrap .ui-select-choices-row > span:hover,
@@ -715,12 +734,12 @@ html.forlabs-dark-theme .dropdown-menu > li > a:hover {
 }
 
 html.forlabs-dark-theme .ui-select-bootstrap .ui-select-choices-row.active > span {
-  background-color: #0f8dad !important;
+  background-color: var(--fl-theme-accent, #0f8dad) !important;
   color: #ffffff !important;
 }
 
 html.forlabs-dark-theme .ui-select-highlight {
-  color: #38bdf8 !important;
+  color: var(--fl-link, #38bdf8) !important;
 }
 
 /* ==========================================================================
@@ -736,13 +755,17 @@ html.forlabs-dark-theme .ngdialog-overlay {
   background: transparent !important;
 }
 
-/* Modal window container */
+/* Modal window container (soft natural shadow, zero outer clipping) */
+html.forlabs-dark-theme .lm-dialog {
+  overflow: visible !important;
+}
+
 html.forlabs-dark-theme .lm-dialog .lm-dialog-content,
 html.forlabs-dark-theme .lm-dialog-content {
   background-color: var(--fl-bg-card) !important;
   border: 1px solid var(--fl-border-card) !important;
   color: var(--fl-text-main) !important;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.50), 0 4px 16px rgba(0, 0, 0, 0.28) !important;
 }
 
 /* Dialog Header */
@@ -825,7 +848,7 @@ html.forlabs-dark-theme .task-responses .task-response {
 }
 
 html.forlabs-dark-theme .task-responses .task-response .task-response__author {
-  color: #58a6ff !important;
+  color: var(--fl-link, #58a6ff) !important;
 }
 
 html.forlabs-dark-theme .task-responses .task-response .task-response__message {
@@ -863,7 +886,7 @@ html.forlabs-dark-theme .task-responses .task-response__files .list-group-item {
 
 html.forlabs-dark-theme .task-responses .task-response__files .list-group-item .filename a,
 html.forlabs-dark-theme .task-responses .task-response__files .list-group-item .filename {
-  color: #58a6ff !important;
+  color: var(--fl-link, #58a6ff) !important;
 }
 
 html.forlabs-dark-theme .task-responses .task-response__files .list-group-item .filesize {
@@ -920,7 +943,7 @@ html.forlabs-dark-theme textarea {
 
 html.forlabs-dark-theme .lm-dialog-content.lm-dialog-chat .lm-dialog-footer textarea:focus {
   background-color: var(--fl-bg-page) !important;
-  border-color: var(--fl-border-focus) !important;
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
   color: var(--fl-text-bright) !important;
   outline: none !important;
 }
@@ -1000,4 +1023,195 @@ html.forlabs-dark-theme ::-webkit-scrollbar-track {
 
 html.forlabs-dark-theme ::-webkit-scrollbar-thumb {
   background-color: var(--fl-border-grid);
+}
+
+/* ==========================================================================
+   13. Exams, Course Program Tests & All 8 Question Types (.passing-item)
+   Covers: single choice (1), multi choice (2,3), text (4), ordering (5),
+   matching (6), number (7), CodeRunner/CodeMirror (8), progress & results.
+   ========================================================================== */
+html.forlabs-dark-theme .lm-dialog-exam .exam-dialog-info,
+html.forlabs-dark-theme .lm-dialog-exam .exam-dialog-info b,
+html.forlabs-dark-theme .lm-dialog-exam .exam-dialog-buttons,
+html.forlabs-dark-theme .lm-dialog-exam .exam-dialog-buttons b,
+html.forlabs-dark-theme .lm-dialog-exam .exam-dialog-buttons small {
+  color: var(--fl-text-bright) !important;
+}
+
+html.forlabs-dark-theme .lm-dialog-exam .exam-dialog-close > span {
+  color: var(--fl-text-muted) !important;
+}
+
+html.forlabs-dark-theme .lm-dialog-exam .exam-dialog-close > span:hover {
+  color: var(--fl-text-bright) !important;
+}
+
+/* Progress bar in exam header */
+html.forlabs-dark-theme .lm-dialog-exam .progress,
+html.forlabs-dark-theme .progress {
+  background-color: var(--fl-bg-page) !important;
+  box-shadow: none !important;
+}
+
+html.forlabs-dark-theme .lm-dialog-exam .progress-bar:not(.progress-bar-warning):not(.progress-bar-danger):not(.progress-bar-success) {
+  background-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+/* Question boxes indicator */
+html.forlabs-dark-theme .passing-boxes .passing-box {
+  background-color: var(--fl-bg-page) !important;
+  border-color: var(--fl-border-grid) !important;
+}
+
+html.forlabs-dark-theme .passing-boxes .passing-box.filled {
+  background-color: var(--fl-text-muted) !important;
+  border-color: var(--fl-text-muted) !important;
+}
+
+html.forlabs-dark-theme .passing-boxes .passing-box.current {
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
+  background-color: var(--fl-bg-card) !important;
+}
+
+html.forlabs-dark-theme .passing-boxes .passing-box.current:before {
+  background-color: var(--fl-theme-accent, #0f8dad) !important;
+  border-color: var(--fl-bg-card) !important;
+}
+
+/* Question card top section */
+html.forlabs-dark-theme .passing-item__question {
+  background-color: var(--fl-bg-card) !important;
+  border-color: var(--fl-border-card) !important;
+  color: var(--fl-text-bright) !important;
+}
+
+html.forlabs-dark-theme .passing-item__image,
+html.forlabs-dark-theme .passing-item__sample {
+  background-color: var(--fl-bg-card) !important;
+  border-color: var(--fl-border-card) !important;
+  color: var(--fl-text-main) !important;
+}
+
+/* Answer container (replaces native bright #eee background!) */
+html.forlabs-dark-theme .passing-item__answer {
+  background-color: var(--fl-bg-page) !important;
+  border-color: var(--fl-border-card) !important;
+  color: var(--fl-text-main) !important;
+}
+
+html.forlabs-dark-theme .passing-item__answer .answer-help {
+  color: var(--fl-text-muted) !important;
+  opacity: 0.92 !important;
+}
+
+/* Individual answer option rows (radio, checkbox, ordering, matching) */
+html.forlabs-dark-theme .passing-item__answer .answer-items .answer-item {
+  background-color: var(--fl-bg-card) !important;
+  border-color: var(--fl-border-card) !important;
+  color: var(--fl-text-main) !important;
+}
+
+html.forlabs-dark-theme .passing-item__answer .answer-items .answer-item:hover {
+  background-color: var(--fl-bg-hover) !important;
+  border-color: var(--fl-border-grid) !important;
+}
+
+html.forlabs-dark-theme .passing-item__answer .answer-items .answer-item.selected {
+  background-color: var(--fl-bg-active) !important;
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+html.forlabs-dark-theme .passing-item__answer .answer-items .answer-item .answer-variant,
+html.forlabs-dark-theme .passing-item__answer .answer-items .answer-item .answer-variant p,
+html.forlabs-dark-theme .passing-item__answer .answer-items .answer-item label {
+  color: var(--fl-text-bright) !important;
+}
+
+/* Ordering drag handle (.sort-handle / .input-group-addon) */
+html.forlabs-dark-theme .passing-item__answer .input-group-addon,
+html.forlabs-dark-theme .passing-item__answer .sort-handle,
+html.forlabs-dark-theme .input-group-addon {
+  background-color: var(--fl-bg-hover) !important;
+  border-color: var(--fl-border-grid) !important;
+  color: var(--fl-text-muted) !important;
+}
+
+html.forlabs-dark-theme .passing-item__answer .sort-handle:hover {
+  color: var(--fl-text-bright) !important;
+}
+
+/* Inputs & Selects inside answers (text, number, matching dropdowns) */
+html.forlabs-dark-theme .passing-item__answer input.form-control,
+html.forlabs-dark-theme .passing-item__answer select.form-control,
+html.forlabs-dark-theme .passing-item__answer textarea.form-control {
+  background-color: var(--fl-bg-page) !important;
+  border: 1.5px solid var(--fl-border-grid) !important;
+  color: var(--fl-text-bright) !important;
+}
+
+html.forlabs-dark-theme .passing-item__answer input.form-control::placeholder,
+html.forlabs-dark-theme .passing-item__answer textarea.form-control::placeholder {
+  color: var(--fl-text-muted) !important;
+}
+
+html.forlabs-dark-theme .passing-item__answer input.form-control:focus,
+html.forlabs-dark-theme .passing-item__answer select.form-control:focus,
+html.forlabs-dark-theme .passing-item__answer textarea.form-control:focus {
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+/* CodeRunner / CodeMirror Editor inside Type 8 Questions */
+html.forlabs-dark-theme .passing-item__answer .form-control-auto,
+html.forlabs-dark-theme .CodeMirror {
+  background-color: var(--fl-bg-page) !important;
+  color: #e6edf3 !important;
+  border-color: var(--fl-border-grid) !important;
+}
+
+html.forlabs-dark-theme .CodeMirror-gutters {
+  background-color: var(--fl-bg-header) !important;
+  border-right-color: var(--fl-border-card) !important;
+}
+
+html.forlabs-dark-theme .CodeMirror-linenumber {
+  color: var(--fl-text-muted) !important;
+}
+
+html.forlabs-dark-theme .CodeMirror-cursor {
+  border-left-color: #ffffff !important;
+}
+
+html.forlabs-dark-theme .CodeMirror-selected {
+  background: rgba(56, 189, 248, 0.22) !important;
+}
+
+/* Exam / Block Results & Bootstrap Alerts */
+html.forlabs-dark-theme .alert-info {
+  background-color: rgba(15, 141, 173, 0.16) !important;
+  border-color: rgba(15, 141, 173, 0.35) !important;
+  color: #bae6fd !important;
+}
+
+html.forlabs-dark-theme .alert-success {
+  background-color: rgba(34, 197, 94, 0.15) !important;
+  border-color: rgba(34, 197, 94, 0.35) !important;
+  color: #86efac !important;
+}
+
+html.forlabs-dark-theme .alert-warning {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+  border-color: rgba(245, 158, 11, 0.35) !important;
+  color: #fde68a !important;
+}
+
+html.forlabs-dark-theme .alert-danger {
+  background-color: rgba(239, 68, 68, 0.16) !important;
+  border-color: rgba(239, 68, 68, 0.38) !important;
+  color: #fca5a5 !important;
+}
+
+/* Course Program Block Stubs */
+html.forlabs-dark-theme .fl-blocks__list_stubs .btn {
+  background-color: var(--fl-bg-hover) !important;
+  color: var(--fl-text-muted) !important;
 }

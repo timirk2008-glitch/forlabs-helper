@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Forlabs Helper — Тёмная тема и функции",
-  "version": "1.2",
-  "description": "Тёмная тема и полезные инструменты для портала электронного образования Forlabs (БКИ ИГУ)",
+  "version": "2.0",
+  "description": "Тёмная тема, кастомизация расписания, уведомления, дедлайны, скриншоты тестов и цветовые темы для портала Forlabs (БКИ ИГУ)",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -36,11 +36,19 @@
         "content/menu-customization.css",
         "content/custom-scrollbar.css",
         "content/rounded-interface.css",
-        "content/glassmorphism.css",
-        "content/color-themes.css"
+        "content/color-themes.css",
+        "content/schedule-customizer.css",
+        "content/schedule-styles.css",
+        "content/notifications-deadlines.css",
+        "content/test-screenshot.css",
+        "content/cyberpunk-theme.css"
       ],
       "js": [
-        "content/content.js"
+        "content/forlabs-api.js",
+        "content/content.js",
+        "content/schedule-customizer.js",
+        "content/notifications-deadlines.js",
+        "content/test-screenshot.js"
       ],
       "run_at": "document_start"
     }
@@ -48,10 +56,15 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "content/rounded-interface.css",
-        "content/glassmorphism.css",
-        "content/color-themes.css",
-        "content/IWent.png"
+        "content/IWent.png",
+        "content/fonts/play-400-cyrillic.woff2",
+        "content/fonts/play-400-latin.woff2",
+        "content/fonts/play-700-cyrillic.woff2",
+        "content/fonts/play-700-latin.woff2",
+        "content/fonts/tektur-600-cyrillic.woff2",
+        "content/fonts/tektur-600-latin.woff2",
+        "content/fonts/tektur-700-cyrillic.woff2",
+        "content/fonts/tektur-700-latin.woff2"
       ],
       "matches": [
         "https://bki.forlabs.ru/*"

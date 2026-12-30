@@ -1,300 +1,762 @@
+/* ==========================================================================
+   Forlabs Helper — Authentic Forlabs-Styled Settings Popup
+   Clean, flat, utilitarian Lamotivo/Forlabs UI — zero neon boxes or AI slop.
+   Dynamically mirrors Light/Dark mode, active accent color, and Rounded mode.
+   ========================================================================== */
+
+@font-face {
+  font-family: "CP2077 Body";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../content/fonts/play-400-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "CP2077 Body";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../content/fonts/play-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: "CP2077 Body";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../content/fonts/play-700-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "CP2077 Body";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../content/fonts/play-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: "CP2077 Display";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../content/fonts/tektur-600-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "CP2077 Display";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../content/fonts/tektur-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: "CP2077 Display";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../content/fonts/tektur-700-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "CP2077 Display";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../content/fonts/tektur-700-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+2215;
+}
+
+:root {
+  --p-bg: #f3f4f6;
+  --p-surface: #ffffff;
+  --p-surface-alt: #f8f9fa;
+  --p-border: #dfe3e8;
+  --p-divider: #eceff2;
+  --p-text: #222222;
+  --p-muted: #6c757d;
+  --p-header-bg: #035063;
+  --p-header-border: rgba(0, 0, 0, 0.15);
+  --p-accent: #0c7087;
+  --p-accent-ink: #ffffff;
+  --p-switch-off: #cfd5dc;
+  /* Strict concentric geometry (padding = 8px): R_outer = R_inner + 8px */
+  --p-inner-pad: 8px;
+  --p-inner-radius: 4px;
+  --p-panel-radius: calc(var(--p-inner-radius) + var(--p-inner-pad));
+  --p-swatch-radius: 2px;
+  --p-open-btn-radius: 6px;
+  --p-bottom-radius: calc(var(--p-open-btn-radius) + var(--p-inner-pad));
+}
+
+html.fl-dark,
+body.fl-dark {
+  --p-bg: #141619;
+  --p-surface: #1c1f24;
+  --p-surface-alt: #23272d;
+  --p-border: #2e333b;
+  --p-divider: #262b33;
+  --p-text: #e5e7eb;
+  --p-muted: #848c99;
+  --p-header-bg: #035063;
+  --p-header-border: #2e333b;
+  --p-accent: #0f8dad;
+  --p-accent-ink: #ffffff;
+  --p-switch-off: #343a44;
+}
+
+html.fl-rounded,
+body.fl-rounded {
+  --p-inner-radius: 6px;
+  --p-panel-radius: calc(var(--p-inner-radius) + var(--p-inner-pad));
+  --p-swatch-radius: 3px;
+  --p-open-btn-radius: 8px;
+  --p-bottom-radius: calc(var(--p-open-btn-radius) + var(--p-inner-pad));
+}
+
+html.fl-theme-obsidian,
+body.fl-theme-obsidian {
+  --p-bg: #000000;
+  --p-surface: #151515;
+  --p-surface-alt: #1f1f1f;
+  --p-border: #2b2b2b;
+  --p-divider: #242424;
+  --p-text: #ffffff;
+  --p-muted: #969696;
+  --p-header-bg: #1b1b1b;
+  --p-header-border: #2b2b2b;
+  --p-accent: #f7971d;
+  --p-accent-ink: #000000;
+  --p-switch-off: #333333;
+  --p-inner-radius: 4px;
+  --p-panel-radius: calc(var(--p-inner-radius) + var(--p-inner-pad));
+  --p-swatch-radius: 2px;
+  --p-open-btn-radius: 4px;
+  --p-bottom-radius: calc(var(--p-open-btn-radius) + var(--p-inner-pad));
+}
+
+html.fl-theme-cyberpunk,
+body.fl-theme-cyberpunk {
+  --p-bg: #09090d;
+  --p-surface: #100c14;
+  --p-surface-alt: #16101c;
+  --p-border: rgba(255, 60, 65, 0.44);
+  --p-divider: rgba(255, 60, 65, 0.22);
+  --p-text: #e7e1ea;
+  --p-muted: #9c8c9c;
+  --p-header-bg: #0d0a11;
+  --p-header-border: rgba(255, 60, 65, 0.5);
+  --p-accent: #fcee0a;
+  --p-accent-ink: #09090d;
+  --p-switch-off: #271a29;
+  --p-inner-radius: 0px;
+  --p-panel-radius: 0px;
+  --p-swatch-radius: 0px;
+  --p-open-btn-radius: 0px;
+  --p-bottom-radius: 0px;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+  background-color: var(--p-bg);
+  border-radius: 0 0 var(--p-bottom-radius) var(--p-bottom-radius);
+  overflow: hidden;
 }
 
 body {
-  width: 320px;
-  background-color: #121316;
-  color: #e4e6eb;
-  padding: 16px;
+  width: 340px;
+  max-height: 580px;
+  background-color: var(--p-bg);
+  color: var(--p-text);
+  font-family: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
   user-select: none;
-}
-
-.popup-container {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-/* Header */
-.header {
-  border-bottom: 1px solid #2d3239;
-  padding-bottom: 12px;
-}
-
-.logo-box {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.app-logo {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-}
-
-.title {
-  font-size: 16px;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.2px;
-}
-
-.subtitle {
-  font-size: 11px;
-  color: #727b88;
-  display: block;
-  margin-top: 2px;
-}
-
-/* Sections */
-.section-title {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #8a919e;
-  margin-bottom: 8px;
-}
-
-/* Cards */
-.card {
-  background-color: #1a1d21;
-  border: 1px solid #2d3239;
-  border-radius: 10px;
-  padding: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  transition: all 0.2s ease;
-}
-
-.card + .card {
-  margin-top: 8px;
-}
-
-.module-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.module-icon-wrap {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background-color: rgba(15, 141, 173, 0.15);
-  color: #0f8dad;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-}
-
-.module-icon-wrap.active {
-  background-color: rgba(246, 200, 69, 0.15);
-  color: #f6c845;
-}
-
-.module-icon-wrap.active-tool {
-  background-color: rgba(15, 141, 173, 0.15);
-  color: #0f8dad;
-}
-
-.module-icon-wrap.active-tool.disabled {
-  background-color: rgba(114, 123, 136, 0.15);
-  color: #727b88;
-}
-
-.icon {
-  width: 18px;
-  height: 18px;
+  border-radius: 0 0 var(--p-bottom-radius) var(--p-bottom-radius);
+  overflow: hidden;
 }
 
 .hidden {
   display: none !important;
 }
 
-.module-name {
-  font-size: 13px;
-  font-weight: 600;
+.fl-popup {
+  display: flex;
+  flex-direction: column;
+  max-height: 580px;
+  border-radius: 0 0 var(--p-bottom-radius) var(--p-bottom-radius);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Header (Matches Forlabs Brand Bar — Square Top Corners)
+   ========================================================================== */
+.fl-header {
+  height: 46px;
+  padding: 0 14px;
+  background-color: var(--p-header-bg);
+  border-bottom: 1px solid var(--p-header-border);
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
   color: #ffffff;
 }
 
-.module-desc {
-  font-size: 11px;
-  color: #727b88;
-  margin-top: 1px;
-}
-
-/* Select Card (Dropdown for Menu Style) */
-.select-card {
+.fl-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
+  gap: 7px;
 }
 
-.select-icon-wrap {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background-color: rgba(15, 141, 173, 0.15);
-  color: #0f8dad;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.fl-cap {
+  width: 22px;
+  height: 18px;
+  color: #ffffff;
   flex-shrink: 0;
-  transition: all 0.2s ease;
 }
 
-.select-wrapper {
-  position: relative;
+.fl-cap-dot {
+  fill: #ffffff;
+}
+
+body.fl-theme-obsidian .fl-cap-dot {
+  fill: #f7971d;
+}
+
+.fl-brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.fl-brand-sep {
+  opacity: 0.45;
+  font-size: 14px;
+}
+
+.fl-brand-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.fl-version {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   Scrollable Body & Native Forlabs Panels (.lm-details style)
+   ========================================================================== */
+.fl-body {
   flex: 1;
-  min-width: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.menu-style-select {
+.fl-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.fl-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.fl-body::-webkit-scrollbar-thumb {
+  background: var(--p-border);
+  border-radius: 9999px;
+}
+
+.fl-section-head {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--p-muted);
+  margin-bottom: 5px;
+  padding-left: 2px;
+}
+
+.fl-panel {
+  background-color: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-panel-radius);
+  overflow: hidden;
+}
+
+.fl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--p-divider);
+}
+
+.fl-row:last-child {
+  border-bottom: none;
+}
+
+.fl-row-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 8px var(--p-inner-pad) var(--p-inner-pad) var(--p-inner-pad);
+}
+
+.fl-row-stack > .fl-row-label {
+  padding-left: 3px;
+}
+
+.fl-row-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.fl-row-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--p-text);
+  display: block;
+}
+
+.fl-row-desc {
+  font-size: 11px;
+  color: var(--p-muted);
+  margin-top: 1px;
+  line-height: 1.25;
+}
+
+/* Native Forlabs-style Select Control */
+.fl-select-wrap {
+  position: relative;
+}
+
+.fl-select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  margin-top: -2px;
+  border-top: 4px solid var(--p-muted);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  pointer-events: none;
+}
+
+.fl-select {
   width: 100%;
   appearance: none;
   -webkit-appearance: none;
-  background-color: #1a1d21;
-  color: #ffffff;
-  border: 1px solid #2d3239;
-  border-radius: 8px;
-  padding: 8px 34px 8px 12px;
-  font-size: 13px;
-  font-weight: 500;
+  background-color: var(--p-surface-alt);
+  color: var(--p-text);
+  border: 1px solid var(--p-border);
+  border-radius: var(--p-inner-radius);
+  padding: 6px 26px 6px 9px;
+  font-size: 12.5px;
   font-family: inherit;
   cursor: pointer;
   outline: none;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  box-sizing: border-box;
+  transition: border-color 0.15s ease;
 }
 
-.menu-style-select:hover {
-  border-color: #3e444d;
-  background-color: #202428;
+.fl-select:hover,
+.fl-select:focus {
+  border-color: var(--p-accent);
 }
 
-.menu-style-select:focus {
-  border-color: #0f8dad;
-  background-color: #1a1d21;
-  box-shadow: 0 0 0 2px rgba(15, 141, 173, 0.25);
+.fl-select option {
+  background-color: var(--p-surface);
+  color: var(--p-text);
 }
 
-.menu-style-select option {
-  background-color: #1a1d21;
-  color: #ffffff;
-  padding: 8px 12px;
-}
-
-.select-arrow {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  color: #727b88;
-  width: 14px;
-  height: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.select-arrow .icon {
-  width: 14px;
-  height: 14px;
-}
-
-/* Switch */
-.switch {
+/* Compact Clean Switch */
+.fl-switch {
   position: relative;
   display: inline-block;
-  width: 44px;
-  height: 24px;
+  width: 34px;
+  height: 18px;
   flex-shrink: 0;
 }
 
-.switch input {
+.fl-switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-.slider {
+.fl-slider {
   position: absolute;
+  inset: 0;
   cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #2d3239;
-  transition: 0.25s;
-  border-radius: 24px;
+  background-color: var(--p-switch-off);
+  border-radius: 9999px;
+  transition: background-color 0.18s ease;
 }
 
-.slider:before {
-  position: absolute;
+.fl-slider::before {
   content: "";
-  height: 18px;
-  width: 18px;
-  left: 3px;
-  bottom: 3px;
-  background-color: #ffffff;
-  transition: 0.25s;
-  border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-}
-
-input:checked + .slider {
-  background-color: #0f8dad;
-}
-
-input:checked + .slider:before {
-  transform: translateX(20px);
-}
-
-/* Footer */
-.footer {
-  border-top: 1px solid #2d3239;
-  padding-top: 12px;
-}
-
-.footer-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  width: 100%;
-  background-color: #1a1d21;
-  border: 1px solid #2d3239;
-  border-radius: 8px;
-  padding: 9px 12px;
-  color: #0f8dad;
-  font-size: 12px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.footer-btn:hover {
-  background-color: rgba(15, 141, 173, 0.12);
-  border-color: #0f8dad;
-  color: #13a3c7;
-}
-
-.arrow-icon {
+  position: absolute;
   width: 14px;
   height: 14px;
+  left: 2px;
+  top: 2px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.18s ease;
+}
+
+.fl-switch input:checked + .fl-slider {
+  background-color: var(--p-accent);
+}
+
+.fl-switch input:checked + .fl-slider::before {
+  transform: translateX(16px);
+}
+
+body.fl-theme-obsidian .fl-switch input:checked + .fl-slider::before {
+  background-color: #000000;
+}
+
+/* ==========================================================================
+   Unified Theme & Palette Editor inside "Своя палитра темы"
+   ========================================================================== */
+.fl-palette-editor {
+  padding: var(--p-inner-pad);
+  background-color: var(--p-surface-alt);
+  border-top: 1px solid var(--p-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fl-sublabel {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--p-muted);
+  margin-top: 2px;
+}
+
+.fl-sublabel:first-child {
+  margin-top: 0;
+}
+
+.fl-theme-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+.fl-preset-btn-wide {
+  grid-column: 1 / -1;
+}
+
+.fl-palette-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.fl-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 7px;
+  border-radius: var(--p-inner-radius);
+  border: 1px solid var(--p-border);
+  background-color: var(--p-surface);
+  color: var(--p-text);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.fl-palette-grid-4 .fl-preset-btn {
+  justify-content: center;
+  padding: 5px 4px;
+  gap: 4px;
+}
+
+.fl-preset-btn > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fl-preset-btn:hover {
+  border-color: var(--p-accent);
+}
+
+.fl-preset-btn.active {
+  border-color: var(--p-accent);
+  background-color: var(--p-surface);
+  box-shadow: inset 0 0 0 1px var(--p-accent);
+  font-weight: 600;
+}
+
+.fl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.fl-color-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.fl-color-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: var(--p-inner-radius);
+  background-color: var(--p-surface);
+  border: 1px solid var(--p-border);
+  font-size: 11.5px;
+  color: var(--p-text);
+  cursor: pointer;
+}
+
+.fl-color-field input[type="color"] {
+  width: 22px;
+  height: 18px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.fl-color-field input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.fl-color-field input[type="color"]::-webkit-color-swatch {
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: var(--p-swatch-radius);
+}
+
+.fl-check-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: var(--p-muted);
+  cursor: pointer;
+}
+
+.fl-check-row input[type="checkbox"] {
+  accent-color: var(--p-accent);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.fl-palette-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.fl-btn {
+  flex: 1;
+  padding: 6px 8px;
+  border-radius: var(--p-inner-radius);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--p-border);
+  transition: opacity 0.14s ease, border-color 0.14s ease;
+}
+
+.fl-btn-accent {
+  background-color: var(--p-accent);
+  border-color: var(--p-accent);
+  color: var(--p-accent-ink);
+}
+
+.fl-btn-accent:hover {
+  opacity: 0.9;
+}
+
+.fl-btn-default {
+  background-color: var(--p-surface);
+  color: var(--p-text);
+}
+
+.fl-btn-default:hover {
+  border-color: var(--p-accent);
+}
+
+/* ==========================================================================
+   Footer Action (Native Forlabs .btn-primary look — Concentric Bottom Corners)
+   ========================================================================== */
+.fl-footer {
+  padding: var(--p-inner-pad);
+  background-color: var(--p-surface);
+  border-top: 1px solid var(--p-border);
+  border-radius: 0 0 var(--p-bottom-radius) var(--p-bottom-radius);
+  flex-shrink: 0;
+}
+
+.fl-open-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 7px 12px;
+  border-radius: var(--p-open-btn-radius);
+  background-color: var(--p-accent);
+  color: var(--p-accent-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.fl-open-btn:hover {
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   Cyberpunk 2077 HUD Mirror inside Extension Popup
+   ========================================================================== */
+body.fl-theme-cyberpunk {
+  font-family: "CP2077 Body", "Segoe UI", Arial, sans-serif;
+  background-image:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 60, 65, 0.16), transparent 65%),
+    linear-gradient(rgba(255, 60, 65, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 60, 65, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+body.fl-theme-cyberpunk .fl-header {
+  box-shadow: inset 0 2px 0 0 #fcee0a;
+}
+
+body.fl-theme-cyberpunk .fl-cap {
+  color: #fcee0a;
+}
+
+body.fl-theme-cyberpunk .fl-cap-dot {
+  fill: #ff3c41;
+}
+
+body.fl-theme-cyberpunk .fl-brand-name {
+  font-family: "CP2077 Display", sans-serif;
+  color: #fcee0a;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-shadow: 1px 0 0 rgba(0, 240, 255, 0.55);
+}
+
+body.fl-theme-cyberpunk .fl-brand-sub {
+  font-family: "CP2077 Display", sans-serif;
+  color: #00f0ff;
+}
+
+body.fl-theme-cyberpunk .fl-version {
+  font-family: "CP2077 Display", sans-serif;
+  background: #ff3c41;
+  color: #09090d;
+  font-weight: 700;
+  padding: 1px 6px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%);
+}
+
+body.fl-theme-cyberpunk .fl-section-head,
+body.fl-theme-cyberpunk .fl-sublabel {
+  font-family: "CP2077 Display", sans-serif;
+  color: #ff3c41;
+  letter-spacing: 0.07em;
+}
+
+body.fl-theme-cyberpunk .fl-panel {
+  border-top: 2px solid #ff3c41;
+  background-image:
+    linear-gradient(135deg, #fcee0a 0 6px, transparent 6.5px),
+    linear-gradient(-45deg, #ff3c41 0 6px, transparent 6.5px);
+  background-repeat: no-repeat;
+}
+
+body.fl-theme-cyberpunk .fl-switch .fl-slider,
+body.fl-theme-cyberpunk .fl-switch .fl-slider::before {
+  border-radius: 0;
+}
+
+body.fl-theme-cyberpunk .fl-switch input:checked + .fl-slider::before {
+  background-color: #09090d;
+}
+
+body.fl-theme-cyberpunk .fl-preset-btn:hover,
+body.fl-theme-cyberpunk .fl-select:hover,
+body.fl-theme-cyberpunk .fl-select:focus,
+body.fl-theme-cyberpunk .fl-btn-default:hover {
+  border-color: #00f0ff;
+  color: #00f0ff;
+}
+
+body.fl-theme-cyberpunk .fl-preset-btn.active {
+  border-color: #fcee0a;
+  box-shadow: inset 3px 0 0 0 #fcee0a;
+  color: #fcee0a;
+}
+
+body.fl-theme-cyberpunk .fl-btn,
+body.fl-theme-cyberpunk .fl-preset-btn {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
+}
+
+body.fl-theme-cyberpunk .fl-open-btn {
+  font-family: "CP2077 Display", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+}
+
+body.fl-theme-cyberpunk .fl-open-btn:hover {
+  background-color: #00f0ff;
+  color: #09090d;
+  opacity: 1;
+}
+
+body.fl-theme-cyberpunk .fl-body::-webkit-scrollbar-thumb {
+  border-radius: 0;
+  background: #ff3c41;
+}
+
+body.fl-theme-cyberpunk .fl-dot {
+  border-radius: 0;
 }

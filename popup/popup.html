@@ -1,194 +1,273 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="fl-dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Forlabs Helper</title>
   <link rel="stylesheet" href="popup.css">
 </head>
-<body>
-  <div class="popup-container">
-    <!-- Header -->
-    <header class="header">
-      <div class="logo-box">
-        <svg class="app-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="45" fill="#0f8dad" />
-          <path d="M50 24 L82 40 L50 56 L18 40 Z" fill="#ffffff" />
-          <path d="M30 46 L30 64 C30 72 70 72 70 64 L70 46" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
-          <line x1="78" y1="42" x2="78" y2="62" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
-          <circle cx="78" cy="64" r="3" fill="#ffffff" />
+<body class="fl-dark">
+  <div class="fl-popup">
+    <!-- Native Forlabs-style Top Brand Header -->
+    <header class="fl-header">
+      <div class="fl-brand">
+        <svg class="fl-cap" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 100" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d="M245.548,453.218a2.337,2.337,0,0,1-1.157,2.02l-32.189,18.8a2.344,2.344,0,0,1-2.354,0l-32.189-18.8a2.338,2.338,0,0,1-1.159-2.02l.051-27.708,33.173,19.374a2.582,2.582,0,0,0,2.6,0L245.5,425.51Z" transform="translate(-155.548 -374.996)"/>
+          <path fill="currentColor" fill-rule="evenodd" d="M110.953,33.374a2.337,2.337,0,0,1-1.159,2.017L56.653,66.429a2.344,2.344,0,0,1-2.354,0L1.159,35.391a2.336,2.336,0,0,1,0-4.035L54.3.32a2.338,2.338,0,0,1,2.354,0l53.141,31.036a2.338,2.338,0,0,1,1.159,2.018h0Z"/>
+          <circle class="fl-cap-dot" cx="6.771" cy="6.771" r="6.771" transform="translate(93.7 48.555)"/>
         </svg>
-        <div>
-          <h1 class="title">Forlabs Helper</h1>
-          <span class="subtitle">БКИ ИГУ • v1.2</span>
-        </div>
+        <span class="fl-brand-name">forlabs</span>
+        <span class="fl-brand-sep">·</span>
+        <span class="fl-brand-sub">helper</span>
       </div>
+      <span class="fl-version">v2.0</span>
     </header>
 
-    <!-- Main Module Section: Appearance -->
-    <section class="section">
-      <div class="section-title">Внешний вид</div>
-      <div class="card module-card">
-        <div class="module-info">
-          <div class="module-icon-wrap" id="theme-icon-wrap">
-            <svg id="moon-icon" class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-            </svg>
-            <svg id="sun-icon" class="icon hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-            </svg>
+    <!-- Scrollable settings body -->
+    <main class="fl-body">
+      <!-- Group 1: Interface -->
+      <section class="fl-section">
+        <div class="fl-section-head">Внешний вид</div>
+        <div class="fl-panel">
+          <div class="fl-row">
+            <div class="fl-row-text">
+              <div class="fl-row-label">Тёмная тема</div>
+              <div class="fl-row-desc">Тёмное оформление портала</div>
+            </div>
+            <label class="fl-switch">
+              <input type="checkbox" id="theme-toggle" aria-label="Переключить тёмную тему">
+              <span class="fl-slider"></span>
+            </label>
           </div>
-          <div>
-            <div class="module-name">Тёмная тема</div>
-            <div class="module-desc">Комфортно для глаз в любое время</div>
-          </div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="theme-toggle" aria-label="Переключить тёмную тему">
-          <span class="slider"></span>
-        </label>
-      </div>
 
-      <div class="card module-card">
-        <div class="module-info">
-          <div class="module-icon-wrap active-tool" id="scrollbar-icon-wrap">
-            <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <rect x="5" y="3" width="14" height="18" rx="3" stroke-width="2" />
-              <line x1="15" y1="7" x2="15" y2="13" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
+          <div class="fl-row">
+            <div class="fl-row-text">
+              <div class="fl-row-label">Кастомный скроллбар</div>
+              <div class="fl-row-desc">Тонкий ползунок в цвет темы</div>
+            </div>
+            <label class="fl-switch">
+              <input type="checkbox" id="scrollbar-toggle" aria-label="Переключить кастомный скроллбар">
+              <span class="fl-slider"></span>
+            </label>
           </div>
-          <div>
-            <div class="module-name">Кастомный скроллбар</div>
-            <div class="module-desc">Прозрачный трек и стильный ползунок</div>
-          </div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="scrollbar-toggle" aria-label="Переключить кастомный скроллбар">
-          <span class="slider"></span>
-        </label>
-      </div>
 
-      <div class="card module-card">
-        <div class="module-info">
-          <div class="module-icon-wrap active-tool" id="rounded-icon-wrap">
-            <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <rect x="4" y="4" width="16" height="16" rx="6" stroke-width="2" />
-            </svg>
+          <div class="fl-row">
+            <div class="fl-row-text">
+              <div class="fl-row-label">Скруглённый интерфейс</div>
+              <div class="fl-row-desc">Плавные углы карточек, меню и кнопок</div>
+            </div>
+            <label class="fl-switch">
+              <input type="checkbox" id="rounded-toggle" aria-label="Переключить скругленный интерфейс">
+              <span class="fl-slider"></span>
+            </label>
           </div>
-          <div>
-            <div class="module-name">Скругленный интерфейс</div>
-            <div class="module-desc">Суперскругленные плашки, кнопки и элементы</div>
-          </div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="rounded-toggle" aria-label="Переключить скругленный интерфейс">
-          <span class="slider"></span>
-        </label>
-      </div>
 
-      <div class="card module-card">
-        <div class="module-info">
-          <div class="module-icon-wrap active-tool" id="glassmorphism-icon-wrap">
-            <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <rect x="3" y="3" width="14" height="14" rx="3" stroke-width="2" />
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17l10-10M12 21h5a3 3 0 003-3v-5" />
-            </svg>
+          <div class="fl-row fl-row-stack">
+            <label class="fl-row-label" for="menu-style-select">Стиль меню</label>
+            <div class="fl-select-wrap">
+              <select id="menu-style-select" class="fl-select" aria-label="Выбор стиля меню">
+                <option value="original">Оригинальное (боковая панель)</option>
+                <option value="compact">Компактное (Hover)</option>
+                <option value="header">В шапке сайта (без бокового меню)</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <div class="module-name">Глассморфизм</div>
-            <div class="module-desc">Эффект матового стекла для шапки и бокового меню</div>
-          </div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="glassmorphism-toggle" aria-label="Переключить глассморфизм">
-          <span class="slider"></span>
-        </label>
-      </div>
-    </section>
 
-    <!-- Main Module Section: Navigation Style -->
-    <section class="section">
-      <div class="section-title">Стиль меню</div>
-      <div class="card select-card">
-        <div class="module-icon-wrap select-icon-wrap" id="menu-style-icon-wrap">
-          <svg id="menu-icon-original" class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="menu-icon-compact" class="icon hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7M4 5v14" />
-          </svg>
-          <svg id="menu-icon-header" class="icon hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zM4 14h16M4 18h16" />
-          </svg>
-        </div>
-        <div class="select-wrapper">
-          <select id="menu-style-select" class="menu-style-select" aria-label="Выбор стиля меню">
-            <option value="original">Оригинальное (боковая панель)</option>
-            <option value="compact">Компактное (Hover)</option>
-            <option value="header">В шапке сайта (без бокового меню)</option>
-          </select>
-          <div class="select-arrow">
-            <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
+          <div class="fl-row fl-row-stack">
+            <label class="fl-row-label" for="schedule-style-select">Стиль расписания и предметов</label>
+            <div class="fl-select-wrap">
+              <select id="schedule-style-select" class="fl-select" aria-label="Выбор стиля расписания и предметов">
+                <option value="default">Оригинальный (классические таблицы)</option>
+                <option value="cards">Карточная сетка (плитки с зазорами)</option>
+                <option value="bento">Bento-карточки (без решётки)</option>
+                <option value="minimal">Минимализм (плашки, строки без фона)</option>
+              </select>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Main Module Section: Color Themes -->
-    <section class="section">
-      <div class="section-title">Цветовая тема</div>
-      <div class="card select-card">
-        <div class="module-icon-wrap select-icon-wrap" id="color-theme-icon-wrap">
-          <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 4 4 0 014-4c.7 0 1.34.18 1.9.5A4.98 4.98 0 0113 9c0-1.72-.88-3.24-2.2-4.13A6 6 0 1119 14.5c0 .17-.01.33-.03.5A4 4 0 0115 19h-1a2 2 0 01-2-2v-1a2 2 0 00-2-2h-1a2 2 0 00-2 2v1a4 4 0 01-4 4z" />
-          </svg>
-        </div>
-        <div class="select-wrapper">
-          <select id="color-theme-select" class="menu-style-select" aria-label="Выбор цветовой темы">
-            <option value="default">Стандартная (Бирюзовая)</option>
-            <option value="purple">Аметист (Фиолетовая)</option>
-            <option value="vkusno">Я хочу Вкусно и точка</option>
-          </select>
-          <div class="select-arrow">
-            <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
+      <!-- Group 2: Unified Color Themes & Custom User Palette -->
+      <section class="fl-section">
+        <div class="fl-section-head">Оформление и палитра</div>
+        <div class="fl-panel">
+          <div class="fl-row">
+            <div class="fl-row-text">
+              <div class="fl-row-label">Своя палитра темы</div>
+              <div class="fl-row-desc" id="palette-status-desc">Готовые темы и ручной подбор цветов</div>
+            </div>
+            <label class="fl-switch">
+              <input type="checkbox" id="custom-palette-toggle" aria-label="Переключить свою палитру темы">
+              <span class="fl-slider"></span>
+            </label>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Main Module Section: Tools & UI Fixes -->
-    <section class="section">
-      <div class="section-title">Инструменты</div>
-      <div class="card module-card">
-        <div class="module-info">
-          <div class="module-icon-wrap active-tool" id="uifixes-icon-wrap">
-            <svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-            </svg>
-          </div>
-          <div>
-            <div class="module-name">Фиксы интерфейса</div>
-            <div class="module-desc">Плавные списки и исправление верстки</div>
+          <div class="fl-palette-editor hidden" id="custom-palette-editor">
+            <div class="fl-sublabel">Готовые темы</div>
+            <div class="fl-theme-grid">
+              <button type="button" class="fl-preset-btn" data-theme="default">
+                <span class="fl-dot" style="background:#0c7087"></span>
+                <span>Стандартная</span>
+              </button>
+              <button type="button" class="fl-preset-btn" data-theme="purple">
+                <span class="fl-dot" style="background:#8b5cf6"></span>
+                <span>Аметист</span>
+              </button>
+              <button type="button" class="fl-preset-btn" data-theme="obsidian">
+                <span class="fl-dot" style="background:#f7971d"></span>
+                <span>Чёрно-оранжевый Forlabs</span>
+              </button>
+              <button type="button" class="fl-preset-btn" data-theme="vkusno">
+                <span class="fl-dot" style="background:#ee7203"></span>
+                <span>Я хочу Вкусно и точка</span>
+              </button>
+              <button type="button" class="fl-preset-btn fl-preset-btn-wide" data-theme="cyberpunk">
+                <span class="fl-dot" style="background:linear-gradient(135deg,#fcee0a 50%,#ff3c41 50%)"></span>
+                <span>Cyberpunk 2077</span>
+              </button>
+            </div>
+
+            <div class="fl-sublabel">Палитры</div>
+            <div class="fl-palette-grid-4">
+              <button type="button" class="fl-preset-btn" data-preset="emerald">
+                <span class="fl-dot" style="background:#10b981"></span>
+                <span>Изумруд</span>
+              </button>
+              <button type="button" class="fl-preset-btn" data-preset="sunset">
+                <span class="fl-dot" style="background:#f97316"></span>
+                <span>Закат</span>
+              </button>
+              <button type="button" class="fl-preset-btn" data-preset="sakura">
+                <span class="fl-dot" style="background:#ec4899"></span>
+                <span>Сакура</span>
+              </button>
+              <button type="button" class="fl-preset-btn" data-preset="cyber">
+                <span class="fl-dot" style="background:#3b82f6"></span>
+                <span>Кибер</span>
+              </button>
+            </div>
+
+            <div class="fl-sublabel">Ручная настройка</div>
+            <div class="fl-color-grid">
+              <label class="fl-color-field">
+                <span>Акцент</span>
+                <input type="color" id="cp-primary" value="#10b981">
+              </label>
+              <label class="fl-color-field">
+                <span>Боковое меню</span>
+                <input type="color" id="cp-sidebar" value="#064e3b">
+              </label>
+              <label class="fl-color-field">
+                <span>Ссылки</span>
+                <input type="color" id="cp-link" value="#34d399">
+              </label>
+              <label class="fl-color-field">
+                <span>Скроллбар</span>
+                <input type="color" id="cp-scrollbar" value="#10b981">
+              </label>
+            </div>
+
+            <label class="fl-check-row">
+              <input type="checkbox" id="cp-custom-bg">
+              <span>Свой фон страницы</span>
+            </label>
+
+            <div class="fl-color-grid hidden" id="cp-bg-grid">
+              <label class="fl-color-field">
+                <span>Тёмный фон</span>
+                <input type="color" id="cp-dark-bg" value="#111615">
+              </label>
+              <label class="fl-color-field">
+                <span>Светлый фон</span>
+                <input type="color" id="cp-light-bg" value="#f3f8f6">
+              </label>
+            </div>
+
+            <div class="fl-palette-actions">
+              <button type="button" class="fl-btn fl-btn-accent" id="cp-auto-btn">Авто-подбор</button>
+              <button type="button" class="fl-btn fl-btn-default" id="cp-reset-btn">Сбросить</button>
+            </div>
           </div>
         </div>
-        <label class="switch">
-          <input type="checkbox" id="uifixes-toggle" aria-label="Переключить фиксы интерфейса">
-          <span class="slider"></span>
-        </label>
-      </div>
-    </section>
+      </section>
 
-    <!-- Quick Navigation -->
-    <footer class="footer">
-      <a href="https://bki.forlabs.ru/app" target="_blank" rel="noopener noreferrer" class="footer-btn">
-        <span>Открыть Личный Кабинет</span>
-        <svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-        </svg>
+      <!-- Group 3: Learning, Notifications & Fixes -->
+      <section class="fl-section">
+        <div class="fl-section-head">Учёба и инструменты</div>
+        <div class="fl-panel">
+          <div class="fl-row">
+            <div class="fl-row-text">
+              <div class="fl-row-label">Кастомизация расписания</div>
+              <div class="fl-row-desc">Скрытие, цвета, заметки и переименование</div>
+            </div>
+            <label class="fl-switch">
+              <input type="checkbox" id="sched-custom-toggle" aria-label="Переключить кастомизацию расписания">
+              <span class="fl-slider"></span>
+            </label>
+          </div>
+
+          <div class="fl-row">
+            <div class="fl-row-text">
+              <div class="fl-row-label">Уведомления о сообщениях</div>
+              <div class="fl-row-desc">Звоночек в шапке с ответами преподавателей</div>
+            </div>
+            <label class="fl-switch">
+              <input type="checkbox" id="teacher-notif-toggle" aria-label="Переключить уведомления о сообщениях">
+              <span class="fl-slider"></span>
+            </label>
+          </div>
+
+          <div class="fl-row">
+            <div class="fl-row-text">
+              <div class="fl-row-label">Уведомления о дедлайнах</div>
+              <div class="fl-row-desc">Задания со сроком 1–2 дня в звоночке</div>
+            </div>
+            <label class="fl-switch">
+              <input type="checkbox" id="deadline-notif-toggle" aria-label="Переключить уведомления о дедлайнах">
+              <span class="fl-slider"></span>
+            </label>
+          </div>
+
+          <div class="fl-row">
+            <div class="fl-row-text">
+              <div class="fl-row-label">Дедлайны в расписании</div>
+              <div class="fl-row-desc">Метки горящих заданий прямо на парах</div>
+            </div>
+            <label class="fl-switch">
+              <input type="checkbox" id="sched-deadlines-toggle" aria-label="Переключить дедлайны в расписании">
+              <span class="fl-slider"></span>
+            </label>
+          </div>
+
+          <div class="fl-row">
+            <div class="fl-row-text">
+              <div class="fl-row-label">Ускорение самопроверки на тестах</div>
+              <div class="fl-row-desc">Полный скриншот вопроса с открытыми списками</div>
+            </div>
+            <label class="fl-switch">
+              <input type="checkbox" id="test-screenshot-toggle" aria-label="Переключить ускорение самопроверки на тестах">
+              <span class="fl-slider"></span>
+            </label>
+          </div>
+
+          <div class="fl-row">
+            <div class="fl-row-text">
+              <div class="fl-row-label">Фиксы интерфейса</div>
+              <div class="fl-row-desc">Списки, выравнивание и единая шапка</div>
+            </div>
+            <label class="fl-switch">
+              <input type="checkbox" id="uifixes-toggle" aria-label="Переключить фиксы интерфейса">
+              <span class="fl-slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Native Forlabs-style Footer Action -->
+    <footer class="fl-footer">
+      <a href="https://bki.forlabs.ru/app" target="_blank" rel="noopener noreferrer" class="fl-open-btn">
+        Открыть личный кабинет
       </a>
     </footer>
   </div>

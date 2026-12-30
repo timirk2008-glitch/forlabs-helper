@@ -1,0 +1,1058 @@
+/* ==========================================================================
+   Forlabs Helper — Schedule & Subjects Styles Engine
+   Clean, disciplined typography and layout across BOTH Schedule and Subjects.
+   4 selectable styles:
+   1. default — Оригинальный (классические таблицы + исправленный sticky)
+   2. cards   — Карточная сетка (чёткие плоские плитки, тихий тайм-рейл)
+   3. bento   — Bento-карточки (модульные карточки, капсульные дни)
+   4. minimal — Минимализм (чистая редакционная сетка без рамок, переключатель Bento)
+
+   STRICT ROUNDING RULE:
+   - Rounded Interface OFF (:not(.forlabs-rounded-interface)): ALL corners 0px.
+   - Rounded Interface ON (.forlabs-rounded-interface): tasteful, crisp radii.
+   - PH Theme (.forlabs-theme-obsidian): always crisp PH 5px/4px corners.
+   ========================================================================== */
+
+/* 1. Radius Tokens */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) {
+  --fl-sched-r: 0px;
+  --fl-sched-pill: 0px;
+  --fl-sched-inner-r: 0px;
+  --fl-sched-item-r: 0px;
+}
+
+html.forlabs-rounded-interface.forlabs-sched-style-cards {
+  --fl-sched-r: 10px;
+  --fl-sched-pill: 10px;
+  --fl-sched-inner-r: 8px;
+  --fl-sched-item-r: 7px;
+}
+
+html.forlabs-rounded-interface.forlabs-sched-style-bento {
+  --fl-sched-r: 14px;
+  --fl-sched-pill: 9999px;
+  --fl-sched-inner-r: 9999px;
+  --fl-sched-item-r: 9px;
+}
+
+html.forlabs-rounded-interface.forlabs-sched-style-minimal {
+  --fl-sched-r: 10px;
+  --fl-sched-pill: 9999px;
+  --fl-sched-inner-r: 9999px;
+  --fl-sched-item-r: 8px;
+}
+
+/* PH Theme overrides corners on top of all other visual settings */
+html.forlabs-theme-obsidian[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default),
+html.forlabs-theme-obsidian.forlabs-rounded-interface[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) {
+  --fl-sched-r: 5px;
+  --fl-sched-pill: 5px;
+  --fl-sched-inner-r: 4px;
+  --fl-sched-item-r: 4px;
+}
+
+/* ==========================================================================
+   2. Sticky Weekday Header Row (ALL Styles including Original)
+   - Never use overflow: hidden on .schedule-grid (use overflow: clip in default
+     and overflow: visible in custom styles) so position: sticky always works.
+   - Detaches cleanly 10px below the top header bar while scrolling.
+   ========================================================================== */
+html:not([class*="forlabs-sched-style-"]) .fl-schedule .schedule-grid,
+html.forlabs-sched-style-default .fl-schedule .schedule-grid {
+  overflow: clip !important;
+}
+
+html .fl-schedule .schedule-grid .fl-week-header,
+html .fl-schedule .schedule-grid .fl-time-col.fl-week-header,
+html .fl-schedule .schedule-grid .fl-week-col.fl-week-header {
+  position: sticky !important;
+  top: 10px !important;
+  z-index: 15 !important;
+}
+
+/* Subtle separation shadow on default sticky header so scrolled lessons pass cleanly underneath */
+html:not([class*="forlabs-sched-style-"]) .fl-schedule .schedule-grid .fl-week-header,
+html.forlabs-sched-style-default .fl-schedule .schedule-grid .fl-week-header {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+html.forlabs-dark-theme:not([class*="forlabs-sched-style-"]) .fl-schedule .schedule-grid .fl-week-header,
+html.forlabs-dark-theme.forlabs-sched-style-default .fl-schedule .schedule-grid .fl-week-header {
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.32);
+}
+
+/* ==========================================================================
+   PART A: SCHEDULE PAGE SHARED ARCHITECTURE (Custom Styles)
+   ========================================================================== */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid {
+  border: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+  box-shadow: none !important;
+}
+
+/* Responsive grid columns with narrow 58px quiet time rail */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid.schedule-grid-1 {
+  grid-template-columns: 58px repeat(1, minmax(0, 1fr)) !important;
+}
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid.schedule-grid-2 {
+  grid-template-columns: 58px repeat(2, minmax(0, 1fr)) !important;
+}
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid.schedule-grid-3 {
+  grid-template-columns: 58px repeat(3, minmax(0, 1fr)) !important;
+}
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid.schedule-grid-4 {
+  grid-template-columns: 58px repeat(4, minmax(0, 1fr)) !important;
+}
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid.schedule-grid-5 {
+  grid-template-columns: 58px repeat(5, minmax(0, 1fr)) !important;
+}
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid.schedule-grid-6 {
+  grid-template-columns: 58px repeat(6, minmax(0, 1fr)) !important;
+}
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid.schedule-grid-7 {
+  grid-template-columns: 58px repeat(7, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 800px) {
+  html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid {
+    grid-template-columns: 56px minmax(0, 1fr) !important;
+  }
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) > ul.schedule-entries {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  flex: 1 1 auto !important;
+}
+
+@media (min-width: 801px) {
+  html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
+@media (max-width: 800px) {
+  html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .fl-week-col.fl-week-col-visible-xs:not(.fl-week-header) {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .fl-position-active:after {
+  display: none !important;
+}
+
+/* Crisp, uniform typography & vertical rhythm inside every schedule entry */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .schedule-entry {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  flex: 1 0 auto !important;
+  min-height: 76px;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .schedule-entry__study-name {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.32 !important;
+  white-space: normal !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  margin-bottom: 1px !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .schedule-entry__type {
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  opacity: 0.9;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .schedule-entry__lecturer-name {
+  font-size: 11.5px !important;
+  line-height: 1.28 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .schedule-entry__room-name {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  margin-top: auto !important;
+  padding-top: 3px !important;
+}
+
+/* Weekday header clean typography */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .fl-week-col.fl-week-header .fl-week-name {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .fl-week-col.fl-week-header .fl-week-day-date {
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+  margin-top: 1px !important;
+  opacity: 0.72;
+}
+
+/* Quiet typographic time rail shared base */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .fl-time-col.fl-time-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.3 !important;
+  padding: 6px 4px !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   3. Top Schedule Controls (.schedule-selector) — Pixel-Locked 38px Baseline
+   ========================================================================== */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector {
+  margin-bottom: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .form-group {
+  margin-bottom: 0 !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap > .ui-select-match > .btn,
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap .form-control.ui-select-search,
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn {
+  background-image: none !important;
+  text-shadow: none !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap > .ui-select-match > .btn,
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap .form-control.ui-select-search {
+  height: 38px !important;
+  min-height: 38px !important;
+  line-height: 20px !important;
+  padding: 8px 32px 8px 14px !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 38px !important;
+  box-sizing: border-box !important;
+  vertical-align: middle !important;
+  box-shadow: none !important;
+}
+
+/* inline-block preserves space before <span class="hidden-xs">неделя</span> */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn {
+  float: none !important;
+  margin-left: 0 !important;
+  display: inline-block !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  padding: 0 14px !important;
+  white-space: nowrap !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn strong {
+  font-weight: 600 !important;
+  color: inherit !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-choices.dropdown-menu {
+  margin-top: 6px !important;
+  padding: 5px !important;
+  border: 1px solid var(--fl-theme-accent, #0f8dad) !important;
+  border-radius: var(--fl-sched-r) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14) !important;
+}
+
+html.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-choices.dropdown-menu {
+  background-color: var(--fl-bg-card, #1c1f24) !important;
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-choices-group,
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-choices-row,
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-choices-row:hover,
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-choices-row.active {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-choices-row > span,
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-choices-row > a {
+  border-radius: var(--fl-sched-item-r) !important;
+  padding: 6px 10px !important;
+}
+
+/* Shared segmented switcher geometry (used by cards, bento AND minimal!) */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap > .ui-select-match > .btn,
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap .form-control.ui-select-search,
+html.forlabs-rounded-interface[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap > .ui-select-match > .btn,
+html.forlabs-ui-fixes[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap > .ui-select-match > .btn,
+html.forlabs-rounded-interface.forlabs-ui-fixes[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap > .ui-select-match > .btn,
+html.forlabs-rounded-interface[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap .form-control.ui-select-search,
+html.forlabs-ui-fixes[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap .form-control.ui-select-search,
+html.forlabs-rounded-interface.forlabs-ui-fixes[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap .form-control.ui-select-search {
+  border-radius: var(--fl-sched-pill) !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group,
+html.forlabs-rounded-interface[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group,
+html.forlabs-rounded-interface.forlabs-ui-fixes[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group {
+  border-radius: var(--fl-sched-pill) !important;
+  padding: 3px !important;
+  gap: 3px !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn,
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:first-child,
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:last-child,
+html.forlabs-rounded-interface[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:first-child,
+html.forlabs-rounded-interface[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:last-child,
+html.forlabs-ui-fixes[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:first-child,
+html.forlabs-ui-fixes[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:last-child,
+html.forlabs-rounded-interface.forlabs-ui-fixes[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:first-child,
+html.forlabs-rounded-interface.forlabs-ui-fixes[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:last-child {
+  border-radius: var(--fl-sched-inner-r) !important;
+  border: none !important;
+  padding: 0 15px !important;
+}
+
+/* Shared Light Controls Colors (clean, flat, zero glow) */
+html:not(.forlabs-dark-theme)[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap > .ui-select-match > .btn,
+html:not(.forlabs-dark-theme)[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap .form-control.ui-select-search,
+html:not(.forlabs-dark-theme)[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group {
+  background-color: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.11) !important;
+  color: #0f172a !important;
+  box-shadow: none !important;
+}
+
+html:not(.forlabs-dark-theme)[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:not(.active) {
+  background-color: transparent !important;
+  color: #475569 !important;
+}
+
+html:not(.forlabs-dark-theme)[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:not(.active):hover {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+  color: #0f172a !important;
+}
+
+/* Shared Dark Controls Colors (clean, flat, zero glow) */
+html.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap > .ui-select-match > .btn,
+html.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap .form-control.ui-select-search,
+html.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group {
+  background-color: var(--fl-bg-card, #1c1f24) !important;
+  border: 1px solid var(--fl-border-card, #2e333b) !important;
+  color: var(--fl-text-bright, #ffffff) !important;
+  box-shadow: none !important;
+}
+
+html.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:not(.active) {
+  background-color: transparent !important;
+  color: var(--fl-text-muted, #94a3b8) !important;
+}
+
+html.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn:not(.active):hover {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+}
+
+/* Active week button across ALL custom styles (Bento-unified, ZERO glow!) */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn.active {
+  background-color: var(--fl-theme-primary, #0c7087) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap > .ui-select-match > .btn:hover,
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .ui-select-bootstrap .form-control.ui-select-search:focus {
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+/* ==========================================================================
+   STYLE 2: cards — Чёткая карточная сетка (Disciplined Flat Tiles)
+   ========================================================================== */
+html.forlabs-sched-style-cards .fl-schedule .schedule-grid {
+  gap: 6px !important;
+}
+
+html.forlabs-sched-style-cards .fl-schedule .schedule-grid .fl-week-col.fl-week-header {
+  border-radius: var(--fl-sched-r) !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+  padding: 8px 8px !important;
+}
+
+html.forlabs-dark-theme.forlabs-sched-style-cards .fl-schedule .schedule-grid .fl-week-col.fl-week-header {
+  background: var(--fl-bg-card, #1c1f24) !important;
+  border-color: var(--fl-border-card, #2e333b) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.forlabs-sched-style-cards .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active {
+  background: var(--fl-theme-accent-light, rgba(15, 141, 173, 0.14)) !important;
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+/* Quiet borderless time rail — no bulky time boxes */
+html.forlabs-sched-style-cards .fl-schedule .schedule-grid .fl-time-col.fl-time-header {
+  background: transparent !important;
+  border: none !important;
+  color: #64748b !important;
+}
+
+html.forlabs-dark-theme.forlabs-sched-style-cards .fl-schedule .schedule-grid .fl-time-col.fl-time-header {
+  color: var(--fl-text-muted, #848c99) !important;
+}
+
+html.forlabs-sched-style-cards .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* Subtle quiet empty slots — ZERO noisy dashed wireframe borders */
+html.forlabs-sched-style-cards .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header):not(:has(.schedule-entry)) {
+  border-radius: var(--fl-sched-r) !important;
+  background: rgba(15, 23, 42, 0.022) !important;
+  border: none !important;
+  min-height: 76px;
+}
+
+html.forlabs-dark-theme.forlabs-sched-style-cards .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header):not(:has(.schedule-entry)) {
+  background: rgba(255, 255, 255, 0.016) !important;
+}
+
+html.forlabs-sched-style-cards .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) > ul.schedule-entries {
+  gap: 5px !important;
+}
+
+html.forlabs-sched-style-cards .fl-schedule .schedule-grid .schedule-entry {
+  border-radius: var(--fl-sched-r) !important;
+  border: 1px solid rgba(15, 23, 42, 0.09) !important;
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+  padding: 9px 11px !important;
+}
+
+html.forlabs-dark-theme.forlabs-sched-style-cards .fl-schedule .schedule-grid .schedule-entry {
+  background-color: var(--fl-bg-card, #1c1f24) !important;
+  border-color: var(--fl-border-card, #2e333b) !important;
+}
+
+html.forlabs-sched-style-cards .fl-schedule .schedule-grid .fl-week-col.fl-position-active .schedule-entry {
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
+  box-shadow: inset 0 0 0 1px var(--fl-theme-accent, #0f8dad) !important;
+}
+
+html.forlabs-sched-style-cards .fl-schedule .schedule-grid .schedule-entry.fl-sc-bordered {
+  border-color: transparent !important;
+  box-shadow: inset 0 0 0 2.5px var(--fl-sc-border-color) !important;
+}
+
+/* ==========================================================================
+   STYLE 3: bento — Bento-карточки (Modular Tonal Surface)
+   ========================================================================== */
+html.forlabs-sched-style-bento .fl-schedule .schedule-grid {
+  gap: 8px !important;
+}
+
+html.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header {
+  border-radius: var(--fl-sched-pill) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+  padding: 8px 12px !important;
+}
+
+html.forlabs-dark-theme.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header {
+  background: var(--fl-bg-card, #1c1f24) !important;
+  border-color: var(--fl-border-card, #2e333b) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+}
+
+html.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active {
+  background: var(--fl-theme-primary, #0c7087) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+
+html.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active .fl-week-name,
+html.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active .fl-week-day-date {
+  color: #ffffff !important;
+  opacity: 0.92 !important;
+}
+
+/* Soft recessed tonal time pills (borderless, quiet) */
+html.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-time-col.fl-time-header {
+  border-radius: var(--fl-sched-r) !important;
+  border: none !important;
+  background: rgba(15, 23, 42, 0.035) !important;
+  color: #64748b !important;
+}
+
+html.forlabs-dark-theme.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-time-col.fl-time-header {
+  background: rgba(255, 255, 255, 0.032) !important;
+  color: var(--fl-text-muted, #848c99) !important;
+}
+
+html.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+html.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) > ul.schedule-entries {
+  gap: 6px !important;
+}
+
+html.forlabs-sched-style-bento .fl-schedule .schedule-grid .schedule-entry {
+  border-radius: var(--fl-sched-r) !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06) !important;
+  padding: 10px 12px !important;
+}
+
+html.forlabs-dark-theme.forlabs-sched-style-bento .fl-schedule .schedule-grid .schedule-entry {
+  background-color: var(--fl-bg-card, #1c1f24) !important;
+  border-color: rgba(255, 255, 255, 0.07) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28) !important;
+}
+
+html.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-position-active .schedule-entry {
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
+  box-shadow: inset 0 0 0 1.5px var(--fl-theme-accent, #0f8dad) !important;
+}
+
+html.forlabs-sched-style-bento .fl-schedule .schedule-grid .schedule-entry.fl-sc-bordered {
+  border-color: transparent !important;
+  box-shadow: inset 0 0 0 2.5px var(--fl-sc-border-color) !important;
+}
+
+/* ==========================================================================
+   STYLE 4: minimal — Минимализм (Editorial / Linear Clean + Bento Switcher)
+   ========================================================================== */
+html.forlabs-sched-style-minimal .fl-schedule .schedule-grid {
+  gap: 6px 12px !important;
+}
+
+html.forlabs-sched-style-minimal .fl-schedule .schedule-grid .fl-week-col.fl-week-header {
+  border-radius: var(--fl-sched-r) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  padding: 8px 8px !important;
+}
+
+html.forlabs-dark-theme.forlabs-sched-style-minimal .fl-schedule .schedule-grid .fl-week-col.fl-week-header {
+  background: var(--fl-bg-card, #1c1f24) !important;
+  border-color: var(--fl-border-card, #2e333b) !important;
+}
+
+html.forlabs-sched-style-minimal .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active {
+  background: var(--fl-theme-accent-light, rgba(15, 141, 173, 0.14)) !important;
+  border-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+/* Editorial right-aligned quiet time rail */
+html.forlabs-sched-style-minimal .fl-schedule .schedule-grid .fl-time-col.fl-time-header {
+  background: transparent !important;
+  border: none !important;
+  color: #64748b !important;
+  align-items: flex-end !important;
+  padding-right: 8px !important;
+}
+
+html.forlabs-dark-theme.forlabs-sched-style-minimal .fl-schedule .schedule-grid .fl-time-col.fl-time-header {
+  color: var(--fl-text-muted, #848c99) !important;
+}
+
+html.forlabs-sched-style-minimal .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+html.forlabs-sched-style-minimal .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) > ul.schedule-entries {
+  gap: 8px !important;
+}
+
+/* Clean frameless editorial lesson with crisp 2px left guide line */
+html.forlabs-sched-style-minimal .fl-schedule .schedule-grid .schedule-entry {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-left: 2px solid rgba(148, 163, 184, 0.28) !important;
+  box-shadow: none !important;
+  border-radius: 0 var(--fl-sched-r) var(--fl-sched-r) 0 !important;
+  padding: 6px 8px 6px 10px !important;
+  transition: background-color 0.15s ease, border-left-color 0.15s ease !important;
+}
+
+html.forlabs-sched-style-minimal:not(.forlabs-dark-theme) .fl-schedule .schedule-grid .schedule-entry:hover {
+  background-color: rgba(15, 23, 42, 0.03) !important;
+  border-left-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+html.forlabs-dark-theme.forlabs-sched-style-minimal .fl-schedule .schedule-grid .schedule-entry:hover {
+  background-color: rgba(255, 255, 255, 0.035) !important;
+  border-left-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+html.forlabs-sched-style-minimal .fl-schedule .schedule-grid .fl-week-col.fl-position-active .schedule-entry {
+  border-left-color: var(--fl-theme-accent, #0f8dad) !important;
+  background-color: var(--fl-theme-accent-light, rgba(15, 141, 173, 0.09)) !important;
+}
+
+html.forlabs-sched-style-minimal .fl-schedule .schedule-grid .schedule-entry.fl-sc-bordered {
+  border-left: none !important;
+  border-radius: var(--fl-sched-r) !important;
+  box-shadow: inset 0 0 0 2.5px var(--fl-sc-border-color) !important;
+}
+
+html.forlabs-sched-style-minimal .fl-schedule .schedule-grid .schedule-entry.fl-sc-filled {
+  background-image: linear-gradient(var(--fl-sc-fill-color), var(--fl-sc-fill-color)) !important;
+}
+
+/* FINAL SCHEDULE OVERRIDE: Hide empty top-left corner cube in all custom styles */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .fl-time-col.fl-week-header,
+html.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-grid .fl-time-col.fl-week-header {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Keep customizer toolbar corners synced with Rounded Interface / PH */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-sc-toolbar {
+  border-radius: var(--fl-sched-r) !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-sc-toolbar-btn {
+  border-radius: var(--fl-sched-item-r) !important;
+}
+
+/* ==========================================================================
+   PART B: SUBJECTS PAGE STYLING (html.forlabs-page-studies)
+   Fixes native .lm-tabs_classic height:40px / .lm-tab-container height:100px
+   vertical clipping and mirrors cards / bento / minimal cleanly!
+   ========================================================================== */
+
+/* Shared container cleanup on Subjects page */
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-index {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-grid {
+  background: transparent !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-grid table.table {
+  border-collapse: separate !important;
+  border-spacing: 0 6px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  margin-top: 0 !important;
+}
+
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-grid table.table > thead > tr > th {
+  padding-top: 9px !important;
+  padding-bottom: 9px !important;
+  font-size: 11.5px !important;
+  letter-spacing: 0.03em !important;
+  vertical-align: middle !important;
+}
+
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-grid table.table > tbody > tr > td {
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+  vertical-align: middle !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+/* CRITICAL FIX: Override native height:40px and .lm-tab-container height:100px so semester tabs NEVER clip! */
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  border-bottom: none !important;
+  padding: 0 !important;
+  margin: 12px 0 8px 0 !important;
+}
+
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  border-radius: var(--fl-sched-pill) !important;
+  padding: 3px !important;
+  gap: 3px !important;
+  box-shadow: none !important;
+}
+
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default):not(.forlabs-dark-theme) .lm-tabs.lm-tabs_classic .lm-tab-container {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.11) !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container {
+  background: var(--fl-bg-card, #1c1f24) !important;
+  border: 1px solid var(--fl-border-card, #2e333b) !important;
+}
+
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item,
+html.forlabs-page-studies.forlabs-rounded-interface[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item,
+html.forlabs-page-studies.forlabs-rounded-interface.forlabs-ui-fixes[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 30px !important;
+  line-height: 1 !important;
+  padding: 0 14px !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  border-radius: var(--fl-sched-inner-r) !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: background-color 0.16s ease, color 0.16s ease !important;
+}
+
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default):not(.forlabs-dark-theme) .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item:not(.active) {
+  background: transparent !important;
+  color: #475569 !important;
+}
+
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default):not(.forlabs-dark-theme) .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item:not(.active):hover {
+  background: rgba(15, 23, 42, 0.05) !important;
+  color: #0f172a !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item:not(.active) {
+  background: transparent !important;
+  color: var(--fl-text-muted, #94a3b8) !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item:not(.active):hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+}
+
+/* Active semester tab — Bento-unified, crisp, ZERO glow */
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item.active {
+  background: var(--fl-theme-primary, #0c7087) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Outer row corner radii synced with Rounded Interface / PH */
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-grid table.table > thead > tr > th:first-child,
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-grid table.table > tbody > tr > td:first-child {
+  border-top-left-radius: var(--fl-sched-r) !important;
+  border-bottom-left-radius: var(--fl-sched-r) !important;
+  padding-left: 16px !important;
+}
+
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-grid table.table > thead > tr > th:last-child,
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-grid table.table > tbody > tr > td:last-child {
+  border-top-right-radius: var(--fl-sched-r) !important;
+  border-bottom-right-radius: var(--fl-sched-r) !important;
+}
+
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-grid table.table > tbody > tr.fl-sc-row-bordered > td {
+  border-color: transparent !important;
+}
+
+/* ---------- B1. SUBJECTS — CARDS STYLE (Crisp Flat Tiles, Zero Shadow) ---------- */
+html.forlabs-page-studies.forlabs-sched-style-cards:not(.forlabs-dark-theme) .lm-grid table.table > thead > tr > th,
+html.forlabs-page-studies.forlabs-sched-style-cards:not(.forlabs-dark-theme) .lm-grid table.table > tbody > tr > td {
+  background-color: #ffffff !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.09) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.09) !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-cards:not(.forlabs-dark-theme) .lm-grid table.table > thead > tr > th:first-child,
+html.forlabs-page-studies.forlabs-sched-style-cards:not(.forlabs-dark-theme) .lm-grid table.table > tbody > tr > td:first-child {
+  border-left: 1px solid rgba(15, 23, 42, 0.09) !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-cards:not(.forlabs-dark-theme) .lm-grid table.table > thead > tr > th:last-child,
+html.forlabs-page-studies.forlabs-sched-style-cards:not(.forlabs-dark-theme) .lm-grid table.table > tbody > tr > td:last-child {
+  border-right: 1px solid rgba(15, 23, 42, 0.09) !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-cards .lm-grid table.table > thead > tr > th,
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-cards .lm-grid table.table > tbody > tr > td {
+  background-color: var(--fl-bg-card, #1c1f24) !important;
+  border-top: 1px solid var(--fl-border-card, #2e333b) !important;
+  border-bottom: 1px solid var(--fl-border-card, #2e333b) !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-cards .lm-grid table.table > thead > tr > th:first-child,
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-cards .lm-grid table.table > tbody > tr > td:first-child {
+  border-left: 1px solid var(--fl-border-card, #2e333b) !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-cards .lm-grid table.table > thead > tr > th:last-child,
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-cards .lm-grid table.table > tbody > tr > td:last-child {
+  border-right: 1px solid var(--fl-border-card, #2e333b) !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-cards .lm-grid table.table > tbody > tr:not(.fl-sc-row-bordered):hover > td {
+  border-top-color: var(--fl-theme-accent, #0f8dad) !important;
+  border-bottom-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-cards .lm-grid table.table > tbody > tr:not(.fl-sc-row-bordered):hover > td:first-child {
+  border-left-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-cards .lm-grid table.table > tbody > tr:not(.fl-sc-row-bordered):hover > td:last-child {
+  border-right-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+/* ---------- B2. SUBJECTS — BENTO STYLE (Clean Modular Row Cards) ---------- */
+html.forlabs-page-studies.forlabs-sched-style-bento .lm-grid table.table {
+  border-spacing: 0 8px !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-bento .lm-grid table.table > thead > tr > th {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding-top: 4px !important;
+  padding-bottom: 2px !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-bento:not(.forlabs-dark-theme) .lm-grid table.table > tbody > tr > td {
+  background-color: #ffffff !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-left: none !important;
+  border-right: none !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-bento:not(.forlabs-dark-theme) .lm-grid table.table > tbody > tr > td:first-child {
+  border-left: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-bento:not(.forlabs-dark-theme) .lm-grid table.table > tbody > tr > td:last-child {
+  border-right: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-bento .lm-grid table.table > tbody > tr > td {
+  background-color: var(--fl-bg-card, #1c1f24) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  border-left: none !important;
+  border-right: none !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-bento .lm-grid table.table > tbody > tr > td:first-child {
+  border-left: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-bento .lm-grid table.table > tbody > tr > td:last-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-bento .lm-grid table.table > tbody > tr:not(.fl-sc-row-bordered):hover > td {
+  border-top-color: var(--fl-theme-accent, #0f8dad) !important;
+  border-bottom-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-bento .lm-grid table.table > tbody > tr:not(.fl-sc-row-bordered):hover > td:first-child {
+  border-left-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-bento .lm-grid table.table > tbody > tr:not(.fl-sc-row-bordered):hover > td:last-child {
+  border-right-color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-bento .lm-grid table.table > tbody > tr:hover > td {
+  background-color: var(--fl-bg-hover, #252a31) !important;
+}
+
+/* ---------- B3. SUBJECTS — MINIMAL STYLE (Clean Header Plate, Frameless Rows) ---------- */
+html.forlabs-page-studies.forlabs-sched-style-minimal .lm-grid table.table {
+  border-spacing: 0 4px !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-minimal:not(.forlabs-dark-theme) .lm-grid table.table > thead > tr > th {
+  background-color: #ffffff !important;
+  border-top: 1px solid rgba(15, 23, 42, 0.09) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.09) !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-minimal:not(.forlabs-dark-theme) .lm-grid table.table > thead > tr > th:first-child {
+  border-left: 1px solid rgba(15, 23, 42, 0.09) !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-minimal:not(.forlabs-dark-theme) .lm-grid table.table > thead > tr > th:last-child {
+  border-right: 1px solid rgba(15, 23, 42, 0.09) !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-minimal .lm-grid table.table > thead > tr > th {
+  background-color: var(--fl-bg-card, #1c1f24) !important;
+  border-top: 1px solid var(--fl-border-card, #2e333b) !important;
+  border-bottom: 1px solid var(--fl-border-card, #2e333b) !important;
+  border-left: none !important;
+  border-right: none !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-minimal .lm-grid table.table > thead > tr > th:first-child {
+  border-left: 1px solid var(--fl-border-card, #2e333b) !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-minimal .lm-grid table.table > thead > tr > th:last-child {
+  border-right: 1px solid var(--fl-border-card, #2e333b) !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-minimal .lm-grid table.table > tbody > tr > td {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+html.forlabs-page-studies.forlabs-sched-style-minimal:not(.forlabs-dark-theme) .lm-grid table.table > tbody > tr:hover > td {
+  background-color: rgba(15, 23, 42, 0.035) !important;
+}
+
+html.forlabs-page-studies.forlabs-dark-theme.forlabs-sched-style-minimal .lm-grid table.table > tbody > tr:hover > td {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Keep custom user fill & inner border crisp in Minimal Subjects */
+html.forlabs-page-studies.forlabs-sched-style-minimal .lm-grid table.table > tbody > tr.fl-sc-row-filled > td {
+  background-image: linear-gradient(var(--fl-sc-fill-color), var(--fl-sc-fill-color)) !important;
+}
+
+/* ==========================================================================
+   PART C: Forlabs PH Theme (obsidian) Overrides on Schedule & Subjects
+   Ensures #1b1b1b unified header/weekday plates and crisp #000000 bold ink
+   on every solid #f7971d orange active control across ALL styles.
+   ========================================================================== */
+html.forlabs-theme-obsidian .fl-schedule .schedule-grid .fl-week-header,
+html.forlabs-theme-obsidian[class*="forlabs-sched-style-"] .fl-schedule .schedule-grid .fl-week-col.fl-week-header:not(.fl-week-active) {
+  background-color: #1b1b1b !important;
+  border-color: #2b2b2b !important;
+}
+
+html.forlabs-theme-obsidian[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group > .btn.active,
+html.forlabs-theme-obsidian.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active,
+html.forlabs-theme-obsidian.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active .fl-week-name,
+html.forlabs-theme-obsidian.forlabs-sched-style-bento .fl-schedule .schedule-grid .fl-week-col.fl-week-header.fl-week-active .fl-week-day-date,
+html.forlabs-theme-obsidian.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container .lm-tab-item.active {
+  background-color: #f7971d !important;
+  color: #000000 !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   PART D: Smooth Sliding Active Indicator Pill (Week Switcher & Semester Tabs)
+   Pure CSS ::before pill driven by --fl-pill-x/y/w/h (zero extra DOM nodes!)
+   ========================================================================== */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group.fl-has-slider,
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container.fl-has-slider {
+  position: relative !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group.fl-has-slider::before,
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container.fl-has-slider::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: var(--fl-pill-w, 0px) !important;
+  height: var(--fl-pill-h, 0px) !important;
+  transform: translate3d(var(--fl-pill-x, 0px), var(--fl-pill-y, 0px), 0) !important;
+  border-radius: var(--fl-sched-inner-r) !important;
+  background-color: var(--fl-theme-primary, #0c7087) !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  will-change: transform, width !important;
+}
+
+html.forlabs-theme-obsidian[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group.fl-has-slider::before,
+html.forlabs-theme-obsidian.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container.fl-has-slider::before {
+  background-color: #f7971d !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group.fl-has-slider.fl-seg-animated::before,
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container.fl-has-slider.fl-seg-animated::before {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group.fl-has-slider > .btn,
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container.fl-has-slider > .lm-tab-item {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Transparent active button/tab bg so ONLY the smoothly gliding ::before pill shows behind text */
+html[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group.fl-has-slider > .btn.active,
+html.forlabs-theme-obsidian[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .fl-schedule .schedule-selector .btn-group.fl-has-slider > .btn.active,
+html.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container.fl-has-slider > .lm-tab-item.active,
+html.forlabs-theme-obsidian.forlabs-page-studies[class*="forlabs-sched-style-"]:not(.forlabs-sched-style-default) .lm-tabs.lm-tabs_classic .lm-tab-container.fl-has-slider > .lm-tab-item.active {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+

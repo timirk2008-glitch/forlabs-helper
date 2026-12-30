@@ -1,0 +1,685 @@
+/* ==========================================================================
+   Forlabs Helper — Schedule & Subjects Customization Module
+   Scoped under html.forlabs-schedule-customizer
+   Native Forlabs visual styling across Light/Dark mode, Color Themes, and Rounded Interface.
+   ========================================================================== */
+
+/* Flush edge-to-edge layout inside schedule grid cells ONLY in classic default schedule style */
+html.forlabs-schedule-customizer:not([class*="forlabs-sched-style-"]) .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header),
+html.forlabs-schedule-customizer.forlabs-sched-style-default .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) {
+  padding: 0 !important;
+}
+
+@media (min-width: 801px) {
+  html.forlabs-schedule-customizer:not([class*="forlabs-sched-style-"]) .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header),
+  html.forlabs-schedule-customizer.forlabs-sched-style-default .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
+@media (max-width: 800px) {
+  html.forlabs-schedule-customizer:not([class*="forlabs-sched-style-"]) .fl-schedule .schedule-grid .fl-week-col.fl-week-col-visible-xs:not(.fl-week-header),
+  html.forlabs-schedule-customizer.forlabs-sched-style-default .fl-schedule .schedule-grid .fl-week-col.fl-week-col-visible-xs:not(.fl-week-header) {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
+html.forlabs-schedule-customizer:not([class*="forlabs-sched-style-"]) .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) > ul.schedule-entries,
+html.forlabs-schedule-customizer.forlabs-sched-style-default .fl-schedule .schedule-grid .fl-week-col:not(.fl-week-header) > ul.schedule-entries {
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+}
+
+/* Schedule cell positioning & inner visual customization */
+html.forlabs-schedule-customizer .fl-schedule .schedule-grid .schedule-entry {
+  position: relative !important;
+  box-sizing: border-box !important;
+  transition: opacity 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+html.forlabs-schedule-customizer:not([class*="forlabs-sched-style-"]) .fl-schedule .schedule-grid .schedule-entry,
+html.forlabs-schedule-customizer.forlabs-sched-style-default .fl-schedule .schedule-grid .schedule-entry {
+  flex: 1 0 auto !important;
+  padding: 8px !important;
+  border-radius: 0 !important;
+}
+
+html.forlabs-schedule-customizer:not([class*="forlabs-sched-style-"]) .fl-schedule .schedule-grid .schedule-entry:first-child,
+html.forlabs-schedule-customizer.forlabs-sched-style-default .fl-schedule .schedule-grid .schedule-entry:first-child {
+  padding-top: 8px !important;
+}
+
+html.forlabs-schedule-customizer:not([class*="forlabs-sched-style-"]) .fl-schedule .schedule-grid .schedule-entry:last-child,
+html.forlabs-schedule-customizer.forlabs-sched-style-default .fl-schedule .schedule-grid .schedule-entry:last-child {
+  padding-bottom: 8px !important;
+}
+
+/* Inner border (внутренняя обводка) */
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-bordered {
+  box-shadow: inset 0 0 0 2.5px var(--fl-sc-border-color) !important;
+}
+
+/* Translucent fill (полупрозрачная заливка) layered cleanly over any theme bg */
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-filled {
+  background-image: linear-gradient(var(--fl-sc-fill-color), var(--fl-sc-fill-color)) !important;
+}
+
+/* Keep inner cell corners strictly flush with the grid lines ONLY in classic default style */
+html.forlabs-schedule-customizer.forlabs-rounded-interface:not([class*="forlabs-sched-style-"]) .schedule-grid .schedule-entry.fl-sc-bordered,
+html.forlabs-schedule-customizer.forlabs-rounded-interface:not([class*="forlabs-sched-style-"]) .schedule-grid .schedule-entry.fl-sc-filled,
+html.forlabs-schedule-customizer.forlabs-rounded-interface.forlabs-sched-style-default .schedule-grid .schedule-entry.fl-sc-bordered,
+html.forlabs-schedule-customizer.forlabs-rounded-interface.forlabs-sched-style-default .schedule-grid .schedule-entry.fl-sc-filled {
+  border-radius: 0 !important;
+}
+
+/* Hidden schedule cell: completely transparent slot with flat borderless corner icons (eye + reset arrow) */
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-hidden,
+html.forlabs-schedule-customizer[class*="forlabs-sched-style-"] .fl-schedule .schedule-grid .schedule-entry.fl-sc-hidden,
+html.forlabs-schedule-customizer.forlabs-dark-theme[class*="forlabs-sched-style-"] .fl-schedule .schedule-grid .schedule-entry.fl-sc-hidden {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  border-left-color: transparent !important;
+  box-shadow: none !important;
+  min-height: 44px;
+}
+
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-hidden > *:not(.fl-sc-cell-actions) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+/* On hidden cells, show ONLY the eye + reset arrow lying flat directly on the background (no box, no shadow) */
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-hidden .fl-sc-cell-actions {
+  opacity: 0.45;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-hidden:hover .fl-sc-cell-actions {
+  opacity: 1;
+}
+
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-hidden .fl-sc-btn-edit {
+  display: none !important;
+}
+
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-hidden .fl-sc-btn,
+html.forlabs-schedule-customizer.forlabs-dark-theme .schedule-grid .schedule-entry.fl-sc-hidden .fl-sc-btn,
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-hidden .fl-sc-btn:hover,
+html.forlabs-schedule-customizer.forlabs-dark-theme .schedule-grid .schedule-entry.fl-sc-hidden .fl-sc-btn:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-hidden .fl-sc-btn {
+  color: #64748b !important;
+}
+
+html.forlabs-schedule-customizer.forlabs-dark-theme .schedule-grid .schedule-entry.fl-sc-hidden .fl-sc-btn {
+  color: #8b95a5 !important;
+}
+
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-hidden .fl-sc-btn:hover {
+  color: var(--fl-theme-accent, #0f8dad) !important;
+}
+
+html.forlabs-schedule-customizer .schedule-grid .schedule-entry.fl-sc-hidden .fl-sc-btn-reset:hover {
+  color: #ef4444 !important;
+}
+
+/* Collapse completely when user enables "hide completely" toggle */
+html.forlabs-schedule-customizer.forlabs-sc-hide-completely .schedule-grid .schedule-entry.fl-sc-hidden,
+html.forlabs-schedule-customizer.forlabs-sc-hide-completely tr.fl-sc-row-hidden {
+  display: none !important;
+}
+
+/* Floating mini-toolbar positioned cleanly in the BOTTOM-RIGHT corner of each schedule cell */
+.fl-sc-cell-actions {
+  position: absolute;
+  top: auto;
+  bottom: 5px;
+  right: 5px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  transform: translateY(2px);
+}
+
+.schedule-entry:hover .fl-sc-cell-actions,
+.schedule-entry:focus-within .fl-sc-cell-actions,
+.schedule-entry.fl-sc-popover-open .fl-sc-cell-actions,
+.schedule-entry.fl-sc-hidden .fl-sc-cell-actions {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Keep reset icon subtly visible on touched cells even when not hovering */
+.schedule-entry.fl-sc-touched:not(:hover):not(.fl-sc-popover-open):not(.fl-sc-hidden) .fl-sc-cell-actions {
+  opacity: 0.58;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.schedule-entry.fl-sc-touched:not(:hover):not(.fl-sc-popover-open):not(.fl-sc-hidden) .fl-sc-cell-actions .fl-sc-btn:not(.fl-sc-btn-reset) {
+  display: none;
+}
+
+.fl-sc-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.94);
+  color: #555555;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.fl-sc-btn:hover {
+  background: var(--fl-theme-accent, #0f8dad);
+  border-color: var(--fl-theme-accent, #0f8dad);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.fl-sc-btn-reset:hover {
+  background: #d9534f;
+  border-color: #d9534f;
+  color: #ffffff;
+}
+
+.fl-sc-btn svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html.forlabs-dark-theme .fl-sc-btn {
+  background: var(--fl-bg-header, #23272d);
+  border-color: var(--fl-border-card, #363c46);
+  color: var(--fl-text-muted, #9aa4b2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+html.forlabs-dark-theme .fl-sc-btn:hover {
+  background: var(--fl-theme-accent, #0f8dad);
+  border-color: var(--fl-theme-accent, #0f8dad);
+  color: #ffffff;
+}
+
+html.forlabs-dark-theme .fl-sc-btn-reset:hover {
+  background: #d9534f;
+  border-color: #d9534f;
+  color: #ffffff;
+}
+
+html.forlabs-rounded-interface .fl-sc-btn {
+  border-radius: 9999px !important;
+}
+
+/* Custom short note pill (up to 50 chars) */
+.fl-sc-note {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 500;
+  max-width: 100%;
+  word-break: break-word;
+  background: rgba(15, 141, 173, 0.11);
+  border: 1px solid rgba(15, 141, 173, 0.26);
+  color: #333333;
+}
+
+html.forlabs-dark-theme .fl-sc-note {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--fl-border-card, #343b44);
+  color: var(--fl-text-main, #e2e8f0);
+}
+
+.fl-sc-note-icon {
+  flex-shrink: 0;
+  font-size: 10px;
+  opacity: 0.75;
+  margin-top: 1px;
+}
+
+html.forlabs-rounded-interface .fl-sc-note {
+  border-radius: 9999px !important;
+  padding: 2px 9px;
+}
+
+/* ==========================================================================
+   Subjects Table Customization (/app/learning/:id/studies)
+   Action buttons pinned cleanly to the RIGHT EDGE of the table row!
+   ========================================================================== */
+html.forlabs-schedule-customizer table.table > tbody > tr.fl-sc-subject-row > td:last-child {
+  position: relative !important;
+  padding-right: 92px !important;
+}
+
+/* Seamless continuous inner border across all cells of a customized table row */
+html.forlabs-schedule-customizer table.table > tbody > tr.fl-sc-row-bordered > td {
+  box-shadow:
+    inset 0 2.5px 0 0 var(--fl-sc-border-color),
+    inset 0 -2.5px 0 0 var(--fl-sc-border-color) !important;
+}
+
+html.forlabs-schedule-customizer table.table > tbody > tr.fl-sc-row-bordered > td:first-child {
+  box-shadow:
+    inset 2.5px 0 0 0 var(--fl-sc-border-color),
+    inset 0 2.5px 0 0 var(--fl-sc-border-color),
+    inset 0 -2.5px 0 0 var(--fl-sc-border-color) !important;
+}
+
+html.forlabs-schedule-customizer table.table > tbody > tr.fl-sc-row-bordered > td:last-child {
+  box-shadow:
+    inset -2.5px 0 0 0 var(--fl-sc-border-color),
+    inset 0 2.5px 0 0 var(--fl-sc-border-color),
+    inset 0 -2.5px 0 0 var(--fl-sc-border-color) !important;
+}
+
+/* Translucent row fill */
+html.forlabs-schedule-customizer table.table > tbody > tr.fl-sc-row-filled > td {
+  background-image: linear-gradient(var(--fl-sc-fill-color), var(--fl-sc-fill-color)) !important;
+}
+
+/* Hidden subject row */
+html.forlabs-schedule-customizer table.table > tbody > tr.fl-sc-row-hidden > td {
+  opacity: 0.25 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+html.forlabs-schedule-customizer table.table > tbody > tr.fl-sc-row-hidden:hover > td {
+  opacity: 0.72 !important;
+}
+
+html.forlabs-schedule-customizer table.table > tbody > tr.fl-sc-row-hidden > td:last-child {
+  opacity: 1 !important;
+}
+
+/* Pinned flush to the right edge of the table row, centered vertically */
+.fl-sc-row-actions-wrap {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0;
+  transition: opacity 0.16s ease;
+  z-index: 4;
+}
+
+table.table > tbody > tr:hover .fl-sc-row-actions-wrap,
+table.table > tbody > tr.fl-sc-popover-open .fl-sc-row-actions-wrap,
+table.table > tbody > tr.fl-sc-row-hidden .fl-sc-row-actions-wrap {
+  opacity: 1;
+}
+
+table.table > tbody > tr.fl-sc-touched:not(:hover):not(.fl-sc-popover-open):not(.fl-sc-row-hidden) .fl-sc-row-actions-wrap {
+  opacity: 0.65;
+}
+
+table.table > tbody > tr.fl-sc-touched:not(:hover):not(.fl-sc-popover-open):not(.fl-sc-row-hidden) .fl-sc-row-actions-wrap .fl-sc-btn:not(.fl-sc-btn-reset) {
+  display: none;
+}
+
+/* ==========================================================================
+   Toolbar Bar above Schedule / Subjects (hidden counter & quick actions)
+   ========================================================================== */
+.fl-sc-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px 0;
+  padding: 7px 12px;
+  border-radius: 3px;
+  font-size: 12.5px;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  color: #555555;
+}
+
+html.forlabs-dark-theme .fl-sc-toolbar {
+  background: var(--fl-bg-card, #1c1f24);
+  border-color: var(--fl-border-card, #2e333b);
+  color: var(--fl-text-muted, #94a3b8);
+}
+
+html.forlabs-ui-fixes .fl-sc-toolbar {
+  border-radius: 0 !important;
+}
+
+html.forlabs-rounded-interface .fl-sc-toolbar {
+  border-radius: 14px !important;
+}
+
+.fl-sc-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 3px;
+  border: 1px solid #cccccc;
+  background: #ffffff;
+  color: #333333;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fl-sc-toolbar-btn:hover {
+  border-color: var(--fl-theme-accent, #0f8dad);
+  color: var(--fl-theme-accent, #0f8dad);
+}
+
+.fl-sc-toolbar-btn.active {
+  background: var(--fl-theme-accent, #0f8dad);
+  border-color: var(--fl-theme-accent, #0f8dad);
+  color: #ffffff;
+}
+
+.fl-sc-toolbar-btn.danger:hover {
+  border-color: #d9534f;
+  color: #d9534f;
+}
+
+html.forlabs-dark-theme .fl-sc-toolbar-btn {
+  background: var(--fl-bg-page, #141619);
+  border-color: var(--fl-border-grid, #363b44);
+  color: var(--fl-text-main, #d1d5db);
+}
+
+html.forlabs-dark-theme .fl-sc-toolbar-btn:hover {
+  border-color: var(--fl-theme-accent, #0f8dad);
+  color: var(--fl-text-bright, #ffffff);
+}
+
+html.forlabs-dark-theme .fl-sc-toolbar-btn.active {
+  background: var(--fl-theme-accent, #0f8dad);
+  border-color: var(--fl-theme-accent, #0f8dad);
+  color: #ffffff;
+}
+
+html.forlabs-ui-fixes .fl-sc-toolbar-btn {
+  border-radius: 0 !important;
+}
+
+html.forlabs-rounded-interface .fl-sc-toolbar-btn {
+  border-radius: 9999px !important;
+}
+
+/* ==========================================================================
+   Native Forlabs-Styled Popover (#fl-sc-popover)
+   Matches .lm-dialog-content / .lm-dialog-header / .lm-dialog-body / .lm-dialog-footer
+   and automatically adapts to Light/Dark, Color Themes, UI Fixes & Rounded Interface.
+   ========================================================================== */
+#fl-sc-popover {
+  position: fixed;
+  z-index: 10050;
+  width: 294px;
+  border-radius: 3px;
+  background-color: #ffffff;
+  color: #333333;
+  border: 1px solid #d4d4d4;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  font-family: inherit;
+  font-size: 13px;
+  overflow: hidden;
+  animation: flScPopIn 0.15s ease;
+}
+
+@keyframes flScPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+html.forlabs-dark-theme #fl-sc-popover {
+  background-color: var(--fl-bg-card, #1c1f24);
+  color: var(--fl-text-main, #d1d5db);
+  border-color: var(--fl-border-card, #2e333b);
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.6);
+}
+
+html.forlabs-ui-fixes #fl-sc-popover {
+  border-radius: 0 !important;
+}
+
+html.forlabs-rounded-interface #fl-sc-popover,
+html.forlabs-rounded-interface.forlabs-ui-fixes #fl-sc-popover {
+  border-radius: 16px !important;
+}
+
+.fl-sc-pop-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+html.forlabs-dark-theme .fl-sc-pop-header {
+  background-color: var(--fl-bg-header, #23272d);
+  border-bottom-color: var(--fl-border-card, #2e333b);
+}
+
+.fl-sc-pop-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: #222222;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html.forlabs-dark-theme .fl-sc-pop-title {
+  color: var(--fl-text-bright, #ffffff);
+}
+
+.fl-sc-pop-close {
+  background: transparent;
+  border: none;
+  color: #888888;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 2px;
+  transition: color 0.15s ease;
+}
+
+.fl-sc-pop-close:hover {
+  color: #222222;
+}
+
+html.forlabs-dark-theme .fl-sc-pop-close {
+  color: var(--fl-text-muted, #848c99);
+}
+
+html.forlabs-dark-theme .fl-sc-pop-close:hover {
+  color: var(--fl-text-bright, #ffffff);
+}
+
+.fl-sc-pop-body {
+  padding: 12px 14px;
+}
+
+.fl-sc-pop-group {
+  margin-bottom: 12px;
+}
+
+.fl-sc-pop-group:last-child {
+  margin-bottom: 0;
+}
+
+.fl-sc-pop-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+  color: #666666;
+  margin-bottom: 6px;
+}
+
+html.forlabs-dark-theme .fl-sc-pop-label {
+  color: var(--fl-text-muted, #848c99);
+}
+
+/* Single neat row of 10 swatches — zero orphan wrapping onto a second line */
+.fl-sc-swatches {
+  display: grid;
+  grid-template-columns: repeat(10, 20px);
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fl-sc-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+html.forlabs-dark-theme .fl-sc-swatch {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.fl-sc-swatch:hover {
+  transform: scale(1.15);
+}
+
+.fl-sc-swatch.active {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px var(--fl-theme-accent, #0f8dad);
+  transform: scale(1.08);
+}
+
+html.forlabs-dark-theme .fl-sc-swatch.active {
+  box-shadow: 0 0 0 2px var(--fl-bg-card, #1c1f24), 0 0 0 3.5px var(--fl-theme-accent, #0f8dad);
+}
+
+.fl-sc-swatch-none {
+  background: linear-gradient(135deg, transparent 44%, #d9534f 45%, #d9534f 55%, transparent 56%), rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+}
+
+#fl-sc-popover .form-control {
+  height: 32px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  box-shadow: none;
+}
+
+.fl-sc-hint {
+  font-size: 11px;
+  color: #888888;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+html.forlabs-dark-theme .fl-sc-hint {
+  color: var(--fl-text-muted, #848c99);
+}
+
+.fl-sc-pop-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e5e5e5;
+}
+
+html.forlabs-dark-theme .fl-sc-pop-footer {
+  background-color: var(--fl-bg-header, #23272d);
+  border-top-color: var(--fl-border-card, #2e333b);
+}
+
+.fl-sc-pop-footer .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  padding: 5px 12px;
+}
+
+.fl-sc-pop-footer .btn svg {
+  width: 12px;
+  height: 12px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Server update toast notification */
+.fl-sc-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10099;
+  max-width: 340px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: var(--fl-bg-card, #23272d);
+  color: #ffffff;
+  border: 1px solid var(--fl-border-card, #363c46);
+  border-left: 4px solid var(--fl-theme-accent, #0f8dad);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+  line-height: 1.4;
+  animation: flScPopIn 0.2s ease;
+}
+
+html.forlabs-rounded-interface .fl-sc-toast {
+  border-radius: 12px !important;
+}
